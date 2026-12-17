@@ -24,9 +24,20 @@
   "busque_cidade": "Digite para buscar",
   "nome_exemplo": "Seu nome de fazendeiro"
  },
- "brasil_temporario": {
+ "brasil": {
+  "titulo": "MAPA DO BRASIL",
+  "terapeuta": "TERAPEUTA: {nome}",
+  "voce": "VOCÊ",
+  "cidade_npcs": "CIDADE DOS FONEMAS",
+  "dica": "CLIQUE NUM PINO PARA VISITAR  -  ESC: VOLTAR"
+ },
+ "visita": {
+  "titulo": "FAZENDA DE {apelido}",
+  "voltar": "ESC: VOLTAR AO MAPA"
+ },
+ "cidade_temporaria": {
   "linhas": [
-   "MAPA DO BRASIL",
+   "CIDADE DOS FONEMAS",
    "",
    "EM BREVE!",
    "",

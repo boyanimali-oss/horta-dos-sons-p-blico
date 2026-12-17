@@ -9,8 +9,11 @@ import { escrever, medir } from '../ui/fonte.js';
 const DICA = 'ui/tecla_espaco.png';
 const BRILHO = 'itens/brilho_4quadros.png';
 
-export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.mapa_inicial) {
+// opcoes.ajustar(dados): muda o mapa antes de montar (ex.: casa de outra criança na visita)
+// opcoes.so_olhar: visita (anda, mas não usa nada e não sai pelas saídas)
+export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.mapa_inicial, opcoes = {}) {
   const dados = await carregarJSON('dados/mapas/' + nomeMapa + '.json');
+  opcoes.ajustar?.(dados);
   dados.npcs ||= []; dados.objetos ||= [];
   const colisoes = await carregarJSON('dados/colisoes.json');
   const T = manifest.tile;
@@ -74,7 +77,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   let aoSair = null, sobreSaida = null;
   function verSaidas() {
     const s = (dados.saidas || []).find(({ area: [x, y, w, h] }) => jogador.x >= x && jogador.x < x + w && jogador.y >= y && jogador.y < y + h);
-    if (s && s !== sobreSaida && aoSair) { entrada.limparAlvo(); aoSair(s); }
+    if (s && s !== sobreSaida && aoSair && !opcoes.so_olhar) { entrada.limparAlvo(); aoSair(s); }
     sobreSaida = s || null;
   }
 
@@ -99,7 +102,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
 
   // coisa mais perto dos pés do jogador que dá para usar (objeto, NPC ou item)
   function perto() {
-    if (emCena) return null;
+    if (emCena || opcoes.so_olhar) return null;
     let melhor = null, dist = colisoes.alcance_interacao;
     for (const o of [...objetos, ...npcs, ...itens]) {
       if (!o.acao) continue;

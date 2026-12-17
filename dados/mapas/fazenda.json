@@ -738,5 +738,13 @@
     "direita"
    ]
   }
- ]
+ ],
+ "casa_porta": {
+  "x_mundo": 96,
+  "porta_na_imagem": {
+   "1": 52,
+   "2": 57,
+   "3": 73
+  }
+ }
 }

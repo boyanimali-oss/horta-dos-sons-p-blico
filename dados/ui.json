@@ -251,5 +251,33 @@
   "cor_painel": "#ffffff",
   "primeira_linha": 16,
   "passo_linha": 11
+ },
+ "brasil": {
+  "painel": [
+   6,
+   6,
+   308,
+   168
+  ],
+  "titulo_y": 11,
+  "mapa_y": 20,
+  "dica_y": 162,
+  "balao_folga": 5,
+  "balao_linha": 10,
+  "pulo_px": 2,
+  "pulo_velocidade": 8,
+  "balao_y_min": 20
+ },
+ "visita": {
+  "faixa": [
+   60,
+   3,
+   200,
+   25
+  ],
+  "texto_y": [
+   5,
+   14
+  ]
  }
 }

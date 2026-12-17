@@ -1,0 +1,125 @@
+{
+ "_sobre": "Crianças de exemplo para o mapa do Brasil (Etapa 11), até existir o jogo online. Só apelido e cidade, nunca nome completo ou idade.",
+ "jogadores": [
+  {
+   "apelido": "Bia",
+   "terapeuta": "Ana",
+   "cidade": "Manaus",
+   "uf": "AM",
+   "lat": -3.119,
+   "lon": -60.021,
+   "sprite": "personagens/jogador/menina_verde_saia_chapeu.png",
+   "casa": "objetos/casa/casa_nivel2_telhado-azul_porta-madeira.png",
+   "nivel_casa": 2,
+   "moedas": 1800
+  },
+  {
+   "apelido": "Pedrinho",
+   "terapeuta": "Ana",
+   "cidade": "Recife",
+   "uf": "PE",
+   "lat": -8.047,
+   "lon": -34.877,
+   "sprite": "personagens/jogador/menino_vermelha_short_chapeu.png",
+   "casa": "objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png",
+   "nivel_casa": 1,
+   "moedas": 900
+  },
+  {
+   "apelido": "Lulu",
+   "terapeuta": "Carla",
+   "cidade": "Fortaleza",
+   "uf": "CE",
+   "lat": -3.717,
+   "lon": -38.542,
+   "sprite": "personagens/jogador/menina_rosa_jeans_semchapeu.png",
+   "casa": "objetos/casa/casa_nivel3_telhado-verde_porta-madeira.png",
+   "nivel_casa": 3,
+   "moedas": 2700
+  },
+  {
+   "apelido": "Davi",
+   "terapeuta": "Marcos",
+   "cidade": "Salvador",
+   "uf": "BA",
+   "lat": -12.972,
+   "lon": -38.501,
+   "sprite": "personagens/jogador/menino_azul_short_semchapeu.png",
+   "casa": "objetos/casa/casa_nivel1_telhado-marrom_porta-vermelho.png",
+   "nivel_casa": 1,
+   "moedas": 900
+  },
+  {
+   "apelido": "Mel",
+   "terapeuta": "Carla",
+   "cidade": "Goiânia",
+   "uf": "GO",
+   "lat": -16.686,
+   "lon": -49.264,
+   "sprite": "personagens/jogador/menina_vestido-rosa_chapeu.png",
+   "casa": "objetos/casa/casa_nivel2_telhado-vermelho_porta-madeira.png",
+   "nivel_casa": 2,
+   "moedas": 1800
+  },
+  {
+   "apelido": "Theo",
+   "terapeuta": "Juliana",
+   "cidade": "São Paulo",
+   "uf": "SP",
+   "lat": -23.533,
+   "lon": -46.639,
+   "sprite": "personagens/jogador/menino_verde_jeans_chapeu.png",
+   "casa": "objetos/casa/casa_nivel3_telhado-azul_porta-vermelho.png",
+   "nivel_casa": 3,
+   "moedas": 2700
+  },
+  {
+   "apelido": "Nina",
+   "terapeuta": "Juliana",
+   "cidade": "Curitiba",
+   "uf": "PR",
+   "lat": -25.419,
+   "lon": -49.265,
+   "sprite": "personagens/jogador/menina_azul_jeans_chapeu.png",
+   "casa": "objetos/casa/casa_nivel1_telhado-verde_porta-vermelho.png",
+   "nivel_casa": 1,
+   "moedas": 900
+  },
+  {
+   "apelido": "Gui",
+   "terapeuta": "Marcos",
+   "cidade": "Porto Alegre",
+   "uf": "RS",
+   "lat": -30.032,
+   "lon": -51.206,
+   "sprite": "personagens/jogador/menino_vermelha_jeans_semchapeu.png",
+   "casa": "objetos/casa/casa_nivel2_telhado-marrom_porta-madeira.png",
+   "nivel_casa": 2,
+   "moedas": 1800
+  },
+  {
+   "apelido": "Cacá",
+   "terapeuta": "Ana",
+   "cidade": "Belém",
+   "uf": "PA",
+   "lat": -1.455,
+   "lon": -48.49,
+   "sprite": "personagens/jogador/menina_vermelha_saia_semchapeu.png",
+   "casa": "objetos/casa/casa_nivel1_telhado-azul_porta-vermelho.png",
+   "nivel_casa": 1,
+   "moedas": 900
+  },
+  {
+   "apelido": "Zeca",
+   "terapeuta": "Roberta",
+   "cidade": "Cuiabá",
+   "uf": "MT",
+   "lat": -15.601,
+   "lon": -56.097,
+   "sprite": "personagens/jogador/menino_azul_jeans_chapeu.png",
+   "casa": "objetos/casa/casa_nivel2_telhado-verde_porta-vermelho.png",
+   "nivel_casa": 2,
+   "moedas": 1800
+  }
+ ]
+}

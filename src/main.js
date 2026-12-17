@@ -6,6 +6,7 @@ import { criarFazenda } from './cenas/fazenda.js';
 import { criarTitulo } from './cenas/titulo.js';
 import { criarHistoria } from './cenas/historia.js';
 import { criarSelecao } from './cenas/selecao.js';
+import { criarMapaBrasil } from './cenas/brasil.js';
 import * as voz from './fala/voz.js';
 import { calar } from './fala/voz.js';
 import * as mic from './fala/microfone.js';
@@ -290,13 +291,56 @@ async function irAoMapa(nome, [x, y, direcao]) {
 function saiu(saida) {
   if (dialogo.aberto || indo) return;
   cena.pausado = true;
-  if (saida.destino === 'brasil') irPara(telaBrasilTemporaria(saida));
+  if (saida.destino === 'brasil') abrirMapaBrasil(saida);
   else irAoMapa(saida.destino, saida.chegada);
 }
-// tela temporária do mapa do Brasil (a Etapa 11 troca pelo mapa de verdade)
-function telaBrasilTemporaria(saida) {
-  const T = telas.brasil_temporario, L = ui.brasil_temporario;
-  const voltar = () => irAoMapa(cena.nome, saida.chegada);
+// ---- mapa do Brasil (Etapa 11): pinos das crianças, visita só para olhar e a cidade dos NPCs ----
+let voltaDoMapa = null, mapaBrasil = null;
+async function abrirMapaBrasil(saida) {
+  if (saida) voltaDoMapa = saida;
+  const [cfgBrasil, exemplo] = await Promise.all([carregarJSON('dados/brasil.json'), carregarJSON('dados/jogadores_exemplo.json')]);
+  mapaBrasil = await criarMapaBrasil(tela, ui, telas, cfgBrasil, {
+    perfil: estado.perfil, jogadores: exemplo.jogadores,
+    aoVoltar: () => irAoMapa('corredor', voltaDoMapa.chegada),
+    aoVisitar: visitar,
+    aoCidade: () => irPara(telaTemporaria(telas.cidade_temporaria.linhas, () => irPara(mapaBrasil))),
+  });
+  irPara(mapaBrasil);
+}
+// visita: a fazenda da outra criança (casa dela, ela na porta), só para olhar
+async function visitar(j) {
+  const visita = await criarFazenda(tela, jogo, manifest, ui, fazenda.nome, {
+    so_olhar: true,
+    ajustar(d) {
+      const casa = d.objetos.find(o => o.id === 'casa');
+      casa.img = j.casa;
+      casa.x = d.casa_porta.x_mundo - d.casa_porta.porta_na_imagem[j.nivel_casa];
+      d.npcs.push({ id: 'dono', sprite: j.sprite, x: d.casa_porta.x_mundo, y: casa.base + 12, direcao: 'baixo' });
+      delete d.chegada;
+    },
+  });
+  if (estado.perfil) await visita.trocarJogador(estado.perfil.sprite);
+  visita.posicionarJogador(visita.mapa.tile * 6, visita.mapa.tile * 12, 'cima');
+  const T = telas.visita, V = ui.visita, titulo = T.titulo.replace('{apelido}', j.apelido.toUpperCase());
+  const modo = {
+    trilhaFazenda: true,
+    atualizar(dt) { visita.atualizar(dt); },
+    desenhar(ctx) {
+      visita.desenhar(ctx);
+      const [x, y, w, h] = V.faixa;
+      painel(ctx, x, y, w, h);
+      escrever(ctx, titulo, x + w / 2, y + V.texto_y[0], ui.cores.texto, 'centro');
+      escrever(ctx, T.voltar, x + w / 2, y + V.texto_y[1], ui.cores.rotulo, 'centro');
+    },
+    tecla(code) { if (code === 'Escape' || code === 'Backspace') { visita.pausado = true; irPara(mapaBrasil); } },
+    clicar() {},
+    mover() {},
+  };
+  irPara(modo);
+}
+// tela provisória (painel com linhas de texto; Enter, Esc ou clique voltam)
+function telaTemporaria(linhas, voltar) {
+  const L = ui.brasil_temporario;
   return {
     trilhaFazenda: true,
     atualizar() {},
@@ -304,7 +348,7 @@ function telaBrasilTemporaria(saida) {
       ctx.fillStyle = L.fundo; ctx.fillRect(0, 0, tela.W, tela.H);
       const [x, y, w, h] = L.painel;
       painel(ctx, x, y, w, h, L.cor_painel);
-      T.linhas.forEach((l, i) => escrever(ctx, l, tela.W / 2, y + L.primeira_linha + i * L.passo_linha, ui.cores.texto, 'centro'));
+      linhas.forEach((l, i) => escrever(ctx, l, tela.W / 2, y + L.primeira_linha + i * L.passo_linha, ui.cores.texto, 'centro'));
     },
     tecla(code) { if (['Enter', 'Space', 'Escape'].includes(code)) voltar(); return true; },
     clicar() { voltar(); return true; },
@@ -320,7 +364,7 @@ entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(
 addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 cena.pausado = true;
 
-window.__jogo = { armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
+window.__jogo = { get mapaBrasil() { return mapaBrasil; }, abrirMapaBrasil, armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {

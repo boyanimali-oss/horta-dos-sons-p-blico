@@ -3141,6 +3141,25 @@
    ],
    "tipo": "biblioteca_icone",
    "palavra": "bicicleta"
+  },
+  "telas/mapa_brasil.png": {
+   "tamanho": [
+    143,
+    139
+   ],
+   "tipo": "mapa",
+   "obs": "gerado por fonte_geradora/mapa_brasil.py a partir da malha de UFs do IBGE",
+   "projecao": {
+    "tipo": "equirretangular",
+    "lon_min": -74.0,
+    "lon_max": -32.4,
+    "lat_min": -33.75,
+    "lat_max": 5.25,
+    "x0": 1,
+    "y0": 1,
+    "largura": 140,
+    "altura": 135
+   }
   }
  },
  "audio": {
