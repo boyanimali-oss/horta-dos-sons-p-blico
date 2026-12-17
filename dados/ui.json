@@ -96,5 +96,21 @@
   "duracao": 2.5,
   "brilhos": 8,
   "raio": 22
- }
+ },
+ "titulo": {
+  "portal_y": 2,
+  "placa_topo_no_portal": 26,
+  "viga_y_no_portal": 14,
+  "corrente_da_ponta": 16,
+  "placa_inicio_y": -70,
+  "queda_segundos": 1.1,
+  "balanco_graus": 3.5,
+  "balanco_oscilacoes": 3,
+  "balanco_segundos": 1.4,
+  "texto_y": 163,
+  "pisca_segundos": 0.5,
+  "cor_texto": "#ffffff",
+  "cor_contorno": "#2b1d14"
+ },
+ "transicao_segundos": 0.35
 }

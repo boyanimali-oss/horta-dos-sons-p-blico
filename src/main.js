@@ -3,14 +3,15 @@ import { carregarManifest, carregarJSON, carregarImagens } from './motor/assets.
 import { criarTela } from './motor/tela.js';
 import * as entrada from './motor/entrada.js';
 import { criarFazenda } from './cenas/fazenda.js';
+import { criarTitulo } from './cenas/titulo.js';
 import { IMAGENS_PAINEL } from './ui/painel.js';
 import { IMAGENS_FONTE, carregarFonteLonga } from './ui/fonte.js';
 import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
 
 const manifest = await carregarManifest();
-const [jogo, ui, dialogos, personagens, fonemas, treino] = await Promise.all(
-  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino'].map(n => carregarJSON(`dados/${n}.json`)));
+const [jogo, ui, dialogos, personagens, fonemas, treino, telas] = await Promise.all(
+  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino', 'telas'].map(n => carregarJSON(`dados/${n}.json`)));
 const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
 const retratos = Object.values(personagens).map(p => p.retrato).filter(Boolean);
@@ -150,31 +151,44 @@ function usar(o) {
 }
 
 const INTERAGIR = ['Space', 'Enter', 'KeyE'];
-entrada.aoApertar(code => {
-  if (dialogo.tecla(code)) return;
-  if (INTERAGIR.includes(code)) {
-    const o = cena.perto();
-    if (o) usar(o);
-  }
-});
-entrada.ligarMouse(tela, p => { dialogo.clicar(p) || hud.clicar(p); }, p => dialogo.mover(p));
-addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 
-window.__jogo = { cena, tela, estado, dialogo, abrirDialogo };
+// modo fazenda: mapa + HUD + diálogo
+const modoFazenda = {
+  atualizar(dt) { cena.atualizar(dt); hud.atualizar(dt); dialogo.atualizar(dt); },
+  desenhar(ctx) { cena.desenhar(ctx); hud.desenhar(ctx); dialogo.desenhar(ctx); hud.desenharPorCima(ctx); },
+  tecla(code) {
+    if (dialogo.tecla(code)) return;
+    if (INTERAGIR.includes(code)) { const o = cena.perto(); if (o) usar(o); }
+  },
+  clicar(p) { dialogo.clicar(p) || hud.clicar(p); },
+  mover(p) { dialogo.mover(p); },
+};
+
+// troca de tela com escurecimento
+let atual = null, proxima = null, escuro = 1, indo = false;
+function irPara(modo) { proxima = modo; indo = true; }
+const titulo = await criarTitulo(tela, ui, telas, () => irPara(modoFazenda));
+atual = titulo;
+
+entrada.aoApertar(code => { if (!indo) atual.tecla(code); });
+entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(p));
+addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
+cena.pausado = true;
+
+window.__jogo = { cena, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {
   const dt = Math.max(0, Math.min(0.05, (agora - antes) / 1000));
   antes = agora;
-  cena.atualizar(dt);
-  hud.atualizar(dt);
-  dialogo.atualizar(dt);
+  const v = dt / ui.transicao_segundos;
+  if (indo) { escuro = Math.min(1, escuro + v); if (escuro >= 1) { atual = proxima; indo = false; if (atual === modoFazenda) cena.pausado = dialogo.aberto; } }
+  else escuro = Math.max(0, escuro - v);
+  atual.atualizar(dt);
   const ctx = tela.ctx;
   ctx.clearRect(0, 0, tela.W, tela.H);
-  cena.desenhar(ctx);
-  hud.desenhar(ctx);
-  dialogo.desenhar(ctx);
-  hud.desenharPorCima(ctx);
+  atual.desenhar(ctx);
+  if (escuro > 0) { ctx.fillStyle = `rgba(0,0,0,${escuro})`; ctx.fillRect(0, 0, tela.W, tela.H); }
   requestAnimationFrame(laco);
 }
 requestAnimationFrame(laco);
