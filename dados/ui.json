@@ -112,5 +112,22 @@
   "cor_texto": "#ffffff",
   "cor_contorno": "#2b1d14"
  },
- "transicao_segundos": 0.35
+ "transicao_segundos": 0.35,
+ "cinematica": {
+  "velocidade_andar": 40,
+  "agua_troca_ms": 500
+ },
+ "narracao": {
+  "caixa": [
+   10,
+   136,
+   300,
+   40
+  ],
+  "texto": [
+   20,
+   145
+  ],
+  "largura_texto": 280
+ }
 }

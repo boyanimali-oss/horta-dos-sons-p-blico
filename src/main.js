@@ -4,14 +4,15 @@ import { criarTela } from './motor/tela.js';
 import * as entrada from './motor/entrada.js';
 import { criarFazenda } from './cenas/fazenda.js';
 import { criarTitulo } from './cenas/titulo.js';
+import { criarHistoria } from './cenas/historia.js';
 import { IMAGENS_PAINEL } from './ui/painel.js';
 import { IMAGENS_FONTE, carregarFonteLonga } from './ui/fonte.js';
 import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
 
 const manifest = await carregarManifest();
-const [jogo, ui, dialogos, personagens, fonemas, treino, telas] = await Promise.all(
-  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino', 'telas'].map(n => carregarJSON(`dados/${n}.json`)));
+const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia] = await Promise.all(
+  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino', 'telas', 'historia'].map(n => carregarJSON(`dados/${n}.json`)));
 const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
 const retratos = Object.values(personagens).map(p => p.retrato).filter(Boolean);
@@ -167,7 +168,11 @@ const modoFazenda = {
 // troca de tela com escurecimento
 let atual = null, proxima = null, escuro = 1, indo = false;
 function irPara(modo) { proxima = modo; indo = true; }
-const titulo = await criarTitulo(tela, ui, telas, () => irPara(modoFazenda));
+async function comecarHistoria() {
+  const h = await criarHistoria(tela, ui, historia, manifest.tile, () => irPara(modoFazenda));
+  irPara(h);
+}
+const titulo = await criarTitulo(tela, ui, telas, comecarHistoria);
 atual = titulo;
 
 entrada.aoApertar(code => { if (!indo) atual.tecla(code); });

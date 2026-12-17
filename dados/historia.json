@@ -1,0 +1,464 @@
+{
+ "_sobre": "História de abertura. Cada cena tem o chão, objetos, personagens, coisas que se movem, o roteiro (comandos em src/cenas/cinematica.js) e o texto da narração.",
+ "cenas": [
+  {
+   "texto": "Você é uma criança muito divertida, que adora fazer coisas novas.",
+   "chao": {
+    "colunas": 20,
+    "linhas": 12,
+    "semente_grama": 5,
+    "chance_flores": 0.06
+   },
+   "objetos": [
+    {
+     "img": "objetos/casa_fazenda.png",
+     "x": 20,
+     "base": 92
+    },
+    {
+     "img": "objetos/arvore_mangueira.png",
+     "x": 250,
+     "base": 80
+    },
+    {
+     "img": "objetos/arbusto.png",
+     "x": 120,
+     "base": 88
+    }
+   ],
+   "atores": {
+    "pai": {
+     "sprite": "personagens/npcs/pai.png",
+     "x": 150,
+     "y": 120,
+     "direcao": "direita"
+    },
+    "crianca": {
+     "sprite": "personagens/jogador/menino_azul_short_semchapeu.png",
+     "x": 200,
+     "y": 124,
+     "direcao": "direita"
+    }
+   },
+   "coisas": {
+    "bola": {
+     "img": "itens/bola.png",
+     "x": 214,
+     "y": 110
+    }
+   },
+   "repetir": true,
+   "roteiro": [
+    [
+     "andar",
+     "crianca",
+     206,
+     124
+    ],
+    [
+     "mover",
+     "bola",
+     268,
+     110,
+     0.8,
+     10
+    ],
+    [
+     "andar",
+     "crianca",
+     258,
+     124
+    ],
+    [
+     "andar",
+     "crianca",
+     266,
+     134
+    ],
+    [
+     "andar",
+     "crianca",
+     284,
+     124
+    ],
+    [
+     "olhar",
+     "crianca",
+     "esquerda"
+    ],
+    [
+     "esperar",
+     0.3
+    ],
+    [
+     "andar",
+     "crianca",
+     278,
+     124
+    ],
+    [
+     "mover",
+     "bola",
+     214,
+     110,
+     0.8,
+     10
+    ],
+    [
+     "andar",
+     "crianca",
+     226,
+     124
+    ],
+    [
+     "andar",
+     "crianca",
+     218,
+     134
+    ],
+    [
+     "andar",
+     "crianca",
+     200,
+     124
+    ],
+    [
+     "olhar",
+     "crianca",
+     "direita"
+    ],
+    [
+     "esperar",
+     0.3
+    ]
+   ]
+  },
+  {
+   "texto": "Seu pai, que é muito legal, te deu de presente uma fazenda: a Fazenda dos Fonemas!",
+   "chao": {
+    "colunas": 20,
+    "linhas": 12,
+    "semente_grama": 8,
+    "chance_flores": 0.06
+   },
+   "objetos": [
+    {
+     "img": "objetos/casa_fazenda.png",
+     "x": 20,
+     "base": 92
+    },
+    {
+     "img": "objetos/caixa_correio_com_carta.png",
+     "x": 108,
+     "base": 96
+    }
+   ],
+   "atores": {
+    "pai": {
+     "sprite": "personagens/npcs/pai.png",
+     "x": 110,
+     "y": 122,
+     "direcao": "direita"
+    },
+    "crianca": {
+     "sprite": "personagens/jogador/menino_azul_short_semchapeu.png",
+     "x": 184,
+     "y": 122,
+     "direcao": "esquerda"
+    }
+   },
+   "coisas": {
+    "chave": {
+     "img": "itens/chave.png",
+     "x": 114,
+     "y": 100,
+     "visivel": false
+    }
+   },
+   "roteiro": [
+    [
+     "esperar",
+     0.6
+    ],
+    [
+     "andar",
+     "pai",
+     150,
+     122
+    ],
+    [
+     "olhar",
+     "pai",
+     "direita"
+    ],
+    [
+     "mostrar",
+     "chave",
+     true
+    ],
+    [
+     "mover",
+     "chave",
+     156,
+     102,
+     0.3,
+     0
+    ],
+    [
+     "brilho",
+     "chave",
+     true
+    ],
+    [
+     "esperar",
+     0.4
+    ],
+    [
+     "mover",
+     "chave",
+     168,
+     100,
+     0.7,
+     6
+    ],
+    [
+     "esperar",
+     0.5
+    ],
+    [
+     "olhar",
+     "crianca",
+     "baixo"
+    ],
+    [
+     "mover",
+     "chave",
+     176,
+     84,
+     0.5,
+     0
+    ],
+    [
+     "esperar",
+     0.6
+    ],
+    [
+     "olhar",
+     "crianca",
+     "esquerda"
+    ]
+   ]
+  },
+  {
+   "texto": "E lá vai você para a Fazenda dos Fonemas!",
+   "chao": {
+    "colunas": 20,
+    "linhas": 12,
+    "semente_grama": 11,
+    "chance_flores": 0.06,
+    "caminho": [
+     [
+      0,
+      6,
+      19,
+      7
+     ]
+    ]
+   },
+   "objetos": [
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 0,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 16,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 32,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 48,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 64,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 80,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 96,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 112,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 128,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 144,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 160,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 176,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 192,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 208,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 224,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 240,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 256,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 272,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 288,
+     "base": 80
+    },
+    {
+     "img": "objetos/cerca_horizontal.png",
+     "x": 304,
+     "base": 80
+    },
+    {
+     "img": "objetos/arvore_macieira.png",
+     "x": 30,
+     "base": 66
+    },
+    {
+     "img": "objetos/arvore.png",
+     "x": 270,
+     "base": 66
+    }
+   ],
+   "atores": {
+    "crianca": {
+     "sprite": "personagens/jogador/menino_azul_short_semchapeu.png",
+     "x": 250,
+     "y": 124,
+     "direcao": "esquerda"
+    }
+   },
+   "coisas": {
+    "onibus": {
+     "img": "objetos/onibus.png",
+     "outras": [
+      "objetos/onibus_porta_aberta.png"
+     ],
+     "x": -110,
+     "y": 76
+    }
+   },
+   "roteiro": [
+    [
+     "mover",
+     "onibus",
+     150,
+     76,
+     2.2,
+     0
+    ],
+    [
+     "esperar",
+     0.3
+    ],
+    [
+     "imagem",
+     "onibus",
+     "objetos/onibus_porta_aberta.png"
+    ],
+    [
+     "esperar",
+     0.4
+    ],
+    [
+     "andar",
+     "crianca",
+     226,
+     124
+    ],
+    [
+     "olhar",
+     "crianca",
+     "cima"
+    ],
+    [
+     "esperar",
+     0.2
+    ],
+    [
+     "mostrar",
+     "crianca",
+     false
+    ],
+    [
+     "esperar",
+     0.4
+    ],
+    [
+     "imagem",
+     "onibus",
+     "objetos/onibus.png"
+    ],
+    [
+     "esperar",
+     0.3
+    ],
+    [
+     "mover",
+     "onibus",
+     340,
+     76,
+     2.0,
+     0
+    ]
+   ]
+  }
+ ]
+}
