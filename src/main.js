@@ -5,6 +5,7 @@ import * as entrada from './motor/entrada.js';
 import { criarFazenda } from './cenas/fazenda.js';
 import { criarTitulo } from './cenas/titulo.js';
 import { criarHistoria } from './cenas/historia.js';
+import { criarSelecao } from './cenas/selecao.js';
 import * as voz from './fala/voz.js';
 import { calar } from './fala/voz.js';
 import * as mic from './fala/microfone.js';
@@ -208,8 +209,16 @@ const modoFazenda = {
 let atual = null, proxima = null, escuro = 1, indo = false;
 function irPara(modo) { proxima = modo; indo = true; }
 async function comecarHistoria() {
-  const h = await criarHistoria(tela, ui, historia, manifest.tile, () => { calar(); irPara(modoFazenda); }, t => voz.falar(t));
+  const h = await criarHistoria(tela, ui, historia, manifest.tile, () => { calar(); comecarSelecao(); }, t => voz.falar(t));
   irPara(h);
+}
+async function comecarSelecao() {
+  const sel = await criarSelecao(tela, ui, manifest, telas, async perfil => {
+    estado.perfil = perfil;
+    await cena.trocarJogador(perfil.sprite);
+    irPara(modoFazenda);
+  });
+  irPara(sel);
 }
 const titulo = await criarTitulo(tela, ui, telas, comecarHistoria);
 atual = titulo;
@@ -219,7 +228,7 @@ entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(
 addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 cena.pausado = true;
 
-window.__jogo = { cena, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, get atual() { return atual; } };
+window.__jogo = { cena, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {

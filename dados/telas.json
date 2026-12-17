@@ -1,5 +1,19 @@
 {
  "titulo": {
   "aperte": "APERTE ENTER PARA COMEÇAR"
+ },
+ "selecao": {
+  "titulo": "ESCOLHA SEU FAZENDEIRO",
+  "camisa": "CAMISA",
+  "roupa": "ROUPA",
+  "chapeu": "CHAPÉU",
+  "nome": "NOME",
+  "idade": "IDADE",
+  "estado": "ESTADO",
+  "cidade": "CIDADE",
+  "pronto": "PRONTO!",
+  "escolha_estado": "Escolha...",
+  "busque_cidade": "Digite para buscar",
+  "nome_exemplo": "Seu nome de fazendeiro"
  }
 }

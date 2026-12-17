@@ -54,7 +54,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
   let fixos = solidos();
 
   const j = dados.jogador;
-  const jogador = criarPersonagem(j.sprite, j.x, j.y, j.direcao);
+  let jogador = criarPersonagem(j.sprite, j.x, j.y, j.direcao);
 
   function livre(x, y) {
     const c = caixaPes(x, y);
@@ -162,7 +162,12 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
   }
 
   return {
-    atualizar, desenhar, jogador, cam, livre, mapa, perto, espalharItens, removerItem,
+    atualizar, desenhar, cam,
+    get jogador() { return jogador; },
+    async trocarJogador(sprite) {
+      await carregarImagens([sprite]);
+      jogador = criarPersonagem(sprite, jogador.x, jogador.y, jogador.direcao);
+    }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
     set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },

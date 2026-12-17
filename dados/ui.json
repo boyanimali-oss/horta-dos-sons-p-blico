@@ -138,5 +138,73 @@
  "status_ia": [
   4,
   4
- ]
+ ],
+ "selecao": {
+  "painel": [
+   6,
+   6,
+   308,
+   168
+  ],
+  "titulo_y": 14,
+  "cards": [
+   18,
+   30
+  ],
+  "card_passo": 62,
+  "previa": [
+   136,
+   22
+  ],
+  "previa_escala": 3,
+  "setas": [
+   [
+    130,
+    108
+   ],
+   [
+    178,
+    108
+   ]
+  ],
+  "camisa": [
+   18,
+   96
+  ],
+  "cor_passo": 18,
+  "roupa": [
+   18,
+   126
+  ],
+  "chapeu": [
+   80,
+   126
+  ],
+  "slot_passo": 26,
+  "campos": [
+   204,
+   30
+  ],
+  "campo_passo": 28,
+  "campo_tamanho": [
+   99,
+   13
+  ],
+  "pronto": [
+   232,
+   148,
+   70,
+   20
+  ],
+  "cores": {
+   "titulo": "#783c1e",
+   "destaque": "#ffdc50",
+   "destaque2": "#fff6b4",
+   "campo": "#fff8e2",
+   "borda": "#7c4c28",
+   "pronto": "#78be5a",
+   "pronto_off": "#b8b0a0",
+   "branco": "#ffffff"
+  }
+ }
 }
