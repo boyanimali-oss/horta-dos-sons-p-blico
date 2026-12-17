@@ -216,6 +216,7 @@ async function comecarSelecao() {
   const sel = await criarSelecao(tela, ui, manifest, telas, async perfil => {
     estado.perfil = perfil;
     await cena.trocarJogador(perfil.sprite);
+    cena.chegada(); // o ônibus traz a criança; o controle volta quando ele vai embora
     irPara(modoFazenda);
   });
   irPara(sel);

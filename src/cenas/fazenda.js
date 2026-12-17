@@ -13,7 +13,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
   const colisoes = await carregarJSON('dados/colisoes.json');
   const T = manifest.tile;
   await carregarImagens([...IMAGENS_CHAO, ...dados.objetos.map(o => o.img), ...dados.npcs.map(n => n.sprite),
-    dados.jogador.sprite, DICA, BRILHO]);
+    dados.jogador.sprite, DICA, BRILHO, ...(dados.chegada ? [dados.chegada.onibus, dados.chegada.onibus_porta_aberta] : [])]);
 
   const mapa = criarMapa(dados, T);
   const PW = colisoes.personagem.largura, PH = colisoes.personagem.altura;
@@ -74,6 +74,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
 
   // coisa mais perto dos pés do jogador que dá para usar (objeto, NPC ou item)
   function perto() {
+    if (emCena) return null;
     let melhor = null, dist = colisoes.alcance_interacao;
     for (const o of [...objetos, ...npcs, ...itens]) {
       if (!o.acao) continue;
@@ -107,8 +108,56 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
   function removerItem(o) { itens = itens.filter(i => i !== o); }
 
   let tempo = 0, pausado = false, festa = null; // festa: { npc, ate }
+  // cena animada dentro do mapa (chegada do ônibus): veículos no y-sort, jogador escondido, quadro a quadro
+  let emCena = false, jogadorVisivel = true, veiculos = [], esperando = [], dtCena = 0;
+  const quadro = () => new Promise(r => esperando.push(r));
+  async function durante(seg, f) {
+    for (let t = 0; t < seg; t += dtCena) { f(t / seg); await quadro(); }
+    f(1);
+  }
+  function veiculo(imagem, x, base) {
+    const v = {
+      img: imagem, x, base, espelhado: false, get pes() { return this.base; },
+      desenhar(ctx, cx, cy) {
+        const i = img(this.img), X = Math.round(this.x - cx), Y = Math.round(this.base - i.height - cy);
+        if (!this.espelhado) return ctx.drawImage(i, X, Y);
+        ctx.save(); ctx.translate(X + i.width, Y); ctx.scale(-1, 1); ctx.drawImage(i, 0, 0); ctx.restore();
+      },
+    };
+    veiculos.push(v);
+    return v;
+  }
+  // GAME_DESIGN §5: ônibus entra pela esquerda, para, abre a porta, a criança desce, o ônibus vai embora
+  async function chegada() {
+    const c = dados.chegada;
+    emCena = true; jogadorVisivel = false; entrada.limparAlvo();
+    const [fx, fy] = c.crianca_desce_ate, [ax, ay] = c.crianca_aparece;
+    jogador.x = fx; jogador.y = fy; jogador.direcao = 'baixo'; seguirCamera();
+    const bus = veiculo(c.onibus, c.x_inicio, c.base);
+    await durante(c.chegar_segundos, k => { bus.x = c.x_inicio + (c.x_parada - c.x_inicio) * (1 - (1 - k) ** 2); });
+    await durante(c.espera_antes_porta, () => {});
+    bus.img = c.onibus_porta_aberta;
+    await durante(c.espera_porta, () => {});
+    jogador.x = ax; jogador.y = ay; jogadorVisivel = true;
+    await durante((fy - ay) / jogo.velocidade_jogador * 1.5, k => { jogador.y = ay + (fy - ay) * k; jogador.atualizar(dtCena, k < 1); });
+    jogador.atualizar(0, false);
+    await durante(c.espera_porta, () => {});
+    bus.img = c.onibus;
+    await durante(c.espera_antes_sair, () => {});
+    bus.espelhado = true;
+    await durante(c.sair_segundos, k => { bus.x = c.x_parada + (c.x_saida - c.x_parada) * k * k; });
+    veiculos = veiculos.filter(v => v !== bus);
+    entrada.limparAlvo();
+    emCena = false;
+  }
+
   function atualizar(dt) {
     tempo += dt;
+    if (emCena) {
+      dtCena = dt;
+      const w = esperando; esperando = []; w.forEach(r => r());
+      return;
+    }
     if (pausado) { jogador.atualizar(dt, false); return; }
     let { x: dx, y: dy } = entrada.direcao();
     const alvo = entrada.alvo();
@@ -136,7 +185,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
     const quadro = Math.floor((tempo * 1000) / jogo.agua_troca_ms);
     ctx.drawImage(mapa.chao(quadro), -cam.x, -cam.y);
     // y-sort pelos pés
-    const lista = [...objetos, ...npcs, ...itens, jogador].sort((a, b) => a.pes - b.pes);
+    const lista = [...objetos, ...npcs, ...itens, ...veiculos, ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
     for (const s of lista) s.desenhar(ctx, cam.x, cam.y, tempo);
     // comemoração: brilhos girando em volta do NPC
     if (festa && tempo < festa.ate) {
@@ -167,7 +216,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
     async trocarJogador(sprite) {
       await carregarImagens([sprite]);
       jogador = criarPersonagem(sprite, jogador.x, jogador.y, jogador.direcao);
-    }, livre, mapa, perto, espalharItens, removerItem,
+    }, chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
     set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },

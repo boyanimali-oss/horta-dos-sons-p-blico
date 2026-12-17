@@ -26,7 +26,7 @@
    18
   ],
   [
-   5,
+   0,
    6,
    12,
    7
@@ -277,18 +277,8 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 0,
-   "base": 112
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 464,
    "base": 112
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 0,
-   "base": 128
   },
   {
    "img": "objetos/cerca_vertical.png",
@@ -565,5 +555,26 @@
    27,
    11
   ]
- ]
+ ],
+ "chegada": {
+  "onibus": "objetos/onibus.png",
+  "onibus_porta_aberta": "objetos/onibus_porta_aberta.png",
+  "base": 127,
+  "x_inicio": -100,
+  "x_parada": 12,
+  "x_saida": -110,
+  "chegar_segundos": 2.6,
+  "sair_segundos": 2.2,
+  "espera_antes_porta": 0.4,
+  "espera_porta": 0.5,
+  "crianca_aparece": [
+   88,
+   130
+  ],
+  "crianca_desce_ate": [
+   88,
+   148
+  ],
+  "espera_antes_sair": 0.6
+ }
 }
