@@ -1,0 +1,338 @@
+{
+ "nome": "Corredor",
+ "colunas": 50,
+ "linhas": 12,
+ "semente_grama": 7,
+ "chance_flores": 0.05,
+ "agua": [],
+ "caminho": [
+  [
+   0,
+   5,
+   49,
+   6
+  ]
+ ],
+ "solo_arado": [],
+ "ponte": [],
+ "objetos": [
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": -36,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": -24,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": -6,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 6,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 24,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 36,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 54,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 66,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 84,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 96,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 114,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 126,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 144,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 156,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 174,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 186,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 204,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 216,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 234,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 246,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 264,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 276,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 294,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 306,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 324,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 336,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 354,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 366,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 384,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 396,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 414,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 426,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 444,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 456,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 474,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 486,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 504,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 516,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 534,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 546,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 564,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 576,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 594,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 606,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 624,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 636,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 654,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 666,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 684,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 696,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 714,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 726,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 744,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 756,
+   "base": 166
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 774,
+   "base": 74
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 786,
+   "base": 166
+  }
+ ],
+ "npcs": [],
+ "pontos_itens": [],
+ "jogador": {
+  "sprite": "personagens/jogador/menino_azul_jeans_chapeu.png",
+  "x": 20,
+  "y": 100,
+  "direcao": "direita"
+ },
+ "saidas": [
+  {
+   "area": [
+    0,
+    72,
+    6,
+    48
+   ],
+   "destino": "fazenda",
+   "chegada": [
+    224,
+    298,
+    "cima"
+   ]
+  },
+  {
+   "area": [
+    794,
+    72,
+    6,
+    48
+   ],
+   "destino": "brasil",
+   "chegada": [
+    780,
+    100,
+    "esquerda"
+   ]
+  }
+ ]
+}

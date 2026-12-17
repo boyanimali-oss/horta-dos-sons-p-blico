@@ -62,13 +62,16 @@ export function criarHud(tela, ui, estado) {
       const [qw, qh] = m.quadro;
       ctx.drawImage(img(MOEDA), q * qw, 0, qw, qh, xr(cfgM.icone[0]), cfgM.icone[1], qw, qh);
       escrever(ctx, String(estado.moedas), xr(cfgM.texto[0]), cfgM.texto[1], ui.cores.texto);
-      // bolsa
+      // bolsa (fica transparente quando o jogador ou uma porteira estão atrás dela)
+      ctx.save();
+      if (this.atras?.({ x: x0, y: y0 - cfgB.margem_transparencia, w: total, h: tela.H - y0 + cfgB.margem_transparencia })) ctx.globalAlpha = cfgB.transparencia;
       for (let i = 0; i < cfgB.slots; i++) {
         const x = x0 + i * (sw + cfgB.espaco);
         ctx.drawImage(img(i === estado.selecionado ? SLOT_SEL : SLOT), x, y0);
         const item = estado.bolsa[i];
         if (item) ctx.drawImage(img(item), x + cfgB.item[0], y0 + cfgB.item[1]);
       }
+      ctx.restore();
     },
     // por cima de tudo (até da caixa de diálogo)
     desenharPorCima(ctx) {

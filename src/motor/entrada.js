@@ -26,10 +26,15 @@ export function direcao() {
 
 export function aoApertar(f) { ouvintes.push(f); }
 
+// o último mapa que chamou é o que vale (cada mapa tem sua câmera)
+let paraMundoAtual = null, cliqueLigado = false;
 export function ligarCliqueDireito(tela, paraMundo) {
+  paraMundoAtual = paraMundo;
+  if (cliqueLigado) return;
+  cliqueLigado = true;
   tela.cv.addEventListener('contextmenu', e => {
     e.preventDefault();
-    alvoClique = paraMundo(tela.paraBase(e));
+    alvoClique = paraMundoAtual(tela.paraBase(e));
   });
 }
 export function alvo() { return alvoClique; }

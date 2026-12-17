@@ -23,5 +23,14 @@
   "escolha_estado": "Escolha...",
   "busque_cidade": "Digite para buscar",
   "nome_exemplo": "Seu nome de fazendeiro"
+ },
+ "brasil_temporario": {
+  "linhas": [
+   "MAPA DO BRASIL",
+   "",
+   "EM BREVE!",
+   "",
+   "APERTE ENTER PARA VOLTAR"
+  ]
  }
 }

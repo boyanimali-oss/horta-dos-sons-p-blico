@@ -10,7 +10,7 @@ import * as voz from './fala/voz.js';
 import { calar } from './fala/voz.js';
 import * as mic from './fala/microfone.js';
 import { escrever } from './ui/fonte.js';
-import { IMAGENS_PAINEL } from './ui/painel.js';
+import { IMAGENS_PAINEL, painel } from './ui/painel.js';
 import { IMAGENS_FONTE, carregarFonteLonga } from './ui/fonte.js';
 import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
@@ -29,8 +29,12 @@ await Promise.all([
 
 const tela = criarTela(manifest.resolucao_base, document.getElementById('jogo'));
 const estado = { ...structuredClone(jogo.estado_inicial), selecionado: 0, fonema: null, rodada: null };
-const cena = await criarFazenda(tela, jogo, manifest, ui);
+// a fazenda fica sempre carregada (rodada e itens); os outros mapas são carregados na primeira visita
+const fazenda = await criarFazenda(tela, jogo, manifest, ui);
+const mapas = { [fazenda.nome]: fazenda };
+let cena = fazenda;
 const hud = criarHud(tela, ui, estado);
+hud.atras = r => cena.atras(r);
 const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.texto));
 voz.configurarVoz(ui.voz);
 // IA de fonemas: só carrega se o site tiver o modelo
@@ -70,10 +74,10 @@ async function falarComTioDavid() {
     if (!f) return;
     estado.fonema = f.id;
     estado.rodada = { fonema: f.id };
-    cena.espalharItens(f.palavras.map(p => ({ ...p })));
+    fazenda.espalharItens(f.palavras.map(p => ({ ...p })));
     await abrirDialogo('tio_david_busca', { fonema: f.rotulo });
-  } else if (cena.itens.length) {
-    await abrirDialogo('tio_david_faltam', { faltam: cena.itens.length });
+  } else if (fazenda.itens.length) {
+    await abrirDialogo('tio_david_faltam', { faltam: fazenda.itens.length });
   } else {
     await entregarETreinar();
   }
@@ -171,7 +175,7 @@ async function entregarETreinar() {
     estado.bolsa[i] = null; // o item foi entregue ao Tio David
   }
   estado.selecionado = 0;
-  cena.comemorar('tio_david');
+  fazenda.comemorar('tio_david');
   await abrirDialogo('rodada_fim');
   estado.rodada = null;
 }
@@ -180,7 +184,7 @@ async function pegarItem(o) {
   await ouvirAteAcertar(vars, { texto: dialogos.item_pergunta.falas[0].texto, rigor: jogo.rigor });
   const vaga = estado.bolsa.indexOf(null);
   if (vaga >= 0) estado.bolsa[vaga] = o.item;
-  cena.removerItem(o);
+  fazenda.removerItem(o);
   await abrirDialogo('item_acertou', vars);
 }
 function usar(o) {
@@ -208,7 +212,8 @@ const modoFazenda = {
 
 // troca de tela com escurecimento
 let atual = null, proxima = null, escuro = 1, indo = false;
-function irPara(modo) { proxima = modo; indo = true; }
+let aoEscurecer = null;
+function irPara(modo, quandoEscuro = null) { proxima = modo; indo = true; aoEscurecer = quandoEscuro; }
 async function comecarHistoria() {
   const h = await criarHistoria(tela, ui, historia, manifest.tile, () => { calar(); comecarSelecao(); }, t => voz.falar(t));
   irPara(h);
@@ -216,7 +221,8 @@ async function comecarHistoria() {
 async function comecarSelecao() {
   const sel = await criarSelecao(tela, ui, manifest, telas, async perfil => {
     estado.perfil = perfil;
-    await cena.trocarJogador(perfil.sprite);
+    await fazenda.trocarJogador(perfil.sprite);
+    cena = fazenda;
     cena.chegada(); // o ônibus traz a criança; o controle volta quando ele vai embora
     irPara(modoFazenda);
   });
@@ -231,7 +237,7 @@ function fotografia() {
   return {
     versao: 1, perfil: estado.perfil, moedas: estado.moedas, bolsa: [...estado.bolsa],
     fonema: estado.fonema, rodada: estado.rodada,
-    itens: cena.itens.map(i => ({ item: i.item, pos: i.pos })),
+    itens: fazenda.itens.map(i => ({ item: i.item, pos: i.pos })), mapa: cena.nome,
     jogador: { x: Math.round(j.x), y: Math.round(j.y), direcao: j.direcao },
   };
 }
@@ -245,17 +251,53 @@ addEventListener('visibilitychange', () => { if (document.hidden) salvarAgora();
 async function continuarJogo() {
   const s = jogoSalvo;
   Object.assign(estado, { perfil: s.perfil, moedas: s.moedas, bolsa: s.bolsa, fonema: s.fonema, rodada: s.rodada, selecionado: 0 });
-  await cena.trocarJogador(s.perfil.sprite);
-  cena.posicionarJogador(s.jogador.x, s.jogador.y, s.jogador.direcao);
   const palavras = fonemas.fonemas.flatMap(f => f.palavras);
-  cena.espalharItens((s.itens || []).map(i => ({ ...palavras.find(p => p.item === i.item), pos: i.pos })).filter(i => i.item));
-  irPara(modoFazenda);
+  fazenda.espalharItens((s.itens || []).map(i => ({ ...palavras.find(p => p.item === i.item), pos: i.pos })).filter(i => i.item));
+  const m = await carregarMapa(s.mapa || fazenda.nome);
+  irPara(modoFazenda, () => { cena = m; m.posicionarJogador(s.jogador.x, s.jogador.y, s.jogador.direcao); });
 }
 async function novoJogo() {
   await armazem.apagar();
   jogoSalvo = null;
   Object.assign(estado, structuredClone(jogo.estado_inicial), { selecionado: 0, fonema: null, rodada: null, perfil: null });
-  cena.reiniciar();
+  fazenda.reiniciar();
+  cena = fazenda;
+}
+
+// ---- troca de mapa pelas saídas (porteira -> corredor -> mapa do Brasil) ----
+async function carregarMapa(nome) {
+  const m = mapas[nome] ||= await criarFazenda(tela, jogo, manifest, ui, nome);
+  m.aoSair = saiu;
+  if (estado.perfil) await m.trocarJogador(estado.perfil.sprite);
+  return m;
+}
+fazenda.aoSair = saiu;
+async function irAoMapa(nome, [x, y, direcao]) {
+  const m = await carregarMapa(nome);
+  irPara(modoFazenda, () => { cena = m; m.posicionarJogador(x, y, direcao); });
+}
+function saiu(saida) {
+  if (dialogo.aberto || indo) return;
+  cena.pausado = true;
+  if (saida.destino === 'brasil') irPara(telaBrasilTemporaria(saida));
+  else irAoMapa(saida.destino, saida.chegada);
+}
+// tela temporária do mapa do Brasil (a Etapa 11 troca pelo mapa de verdade)
+function telaBrasilTemporaria(saida) {
+  const T = telas.brasil_temporario, L = ui.brasil_temporario;
+  const voltar = () => irAoMapa(cena.nome, saida.chegada);
+  return {
+    atualizar() {},
+    desenhar(ctx) {
+      ctx.fillStyle = L.fundo; ctx.fillRect(0, 0, tela.W, tela.H);
+      const [x, y, w, h] = L.painel;
+      painel(ctx, x, y, w, h, L.cor_painel);
+      T.linhas.forEach((l, i) => escrever(ctx, l, tela.W / 2, y + L.primeira_linha + i * L.passo_linha, ui.cores.texto, 'centro'));
+    },
+    tecla(code) { if (['Enter', 'Space', 'Escape'].includes(code)) voltar(); return true; },
+    clicar() { voltar(); return true; },
+    mover() {},
+  };
 }
 const titulo = await criarTitulo(tela, ui, telas, () => (jogoSalvo ? continuarJogo() : comecarHistoria()),
   { temJogo: !!jogoSalvo, aoNovoJogo: novoJogo });
@@ -266,14 +308,14 @@ entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(
 addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 cena.pausado = true;
 
-window.__jogo = { armazem, fotografia, cena, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
+window.__jogo = { armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {
   const dt = Math.max(0, Math.min(0.05, (agora - antes) / 1000));
   antes = agora;
   const v = dt / ui.transicao_segundos;
-  if (indo) { escuro = Math.min(1, escuro + v); if (escuro >= 1) { atual = proxima; indo = false; if (atual === modoFazenda) cena.pausado = dialogo.aberto; } }
+  if (indo) { escuro = Math.min(1, escuro + v); if (escuro >= 1) { aoEscurecer?.(); aoEscurecer = null; atual = proxima; indo = false; if (atual === modoFazenda) cena.pausado = dialogo.aberto; } }
   else escuro = Math.max(0, escuro - v);
   atual.atualizar(dt);
   const ctx = tela.ctx;

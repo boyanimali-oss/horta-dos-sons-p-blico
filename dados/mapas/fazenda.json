@@ -223,7 +223,9 @@
    "img": "objetos/porteira_fechada.png",
    "x": 208,
    "base": 318,
-   "id": "porteira"
+   "id": "porteira",
+   "aberta": "objetos/porteira_aberta.png",
+   "perto_px": 30
   },
   {
    "img": "objetos/cerca_vertical.png",
@@ -576,5 +578,21 @@
    148
   ],
   "espera_antes_sair": 0.6
- }
+ },
+ "saidas": [
+  {
+   "area": [
+    208,
+    313,
+    32,
+    7
+   ],
+   "destino": "corredor",
+   "chegada": [
+    20,
+    100,
+    "direita"
+   ]
+  }
+ ]
 }

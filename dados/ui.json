@@ -38,7 +38,9 @@
   "item": [
    3,
    3
-  ]
+  ],
+  "transparencia": 0.35,
+  "margem_transparencia": 4
  },
  "dialogo": {
   "caixa": [
@@ -231,5 +233,17 @@
    "pronto_off": "#b8b0a0",
    "branco": "#ffffff"
   }
+ },
+ "brasil_temporario": {
+  "fundo": "#2b1d14",
+  "painel": [
+   70,
+   50,
+   180,
+   80
+  ],
+  "cor_painel": "#ffffff",
+  "primeira_linha": 16,
+  "passo_linha": 11
  }
 }

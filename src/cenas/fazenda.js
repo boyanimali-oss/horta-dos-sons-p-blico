@@ -1,4 +1,5 @@
-// Cena da fazenda: mapa, objetos com colisão, NPCs, itens com brilho, jogador andando e câmera.
+// Cena de mapa (fazenda, corredor...): mapa, objetos com colisão, NPCs, itens com brilho, jogador andando,
+// câmera, porteiras que abrem quando o jogador chega perto e saídas para outros mapas.
 import { carregarImagens, carregarJSON, info, img, ancora } from '../motor/assets.js';
 import { criarMapa, IMAGENS_CHAO } from '../motor/mapa.js';
 import { criarPersonagem } from '../motor/personagem.js';
@@ -8,11 +9,12 @@ import { escrever, medir } from '../ui/fonte.js';
 const DICA = 'ui/tecla_espaco.png';
 const BRILHO = 'itens/brilho_4quadros.png';
 
-export async function criarFazenda(tela, jogo, manifest, ui) {
-  const dados = await carregarJSON('dados/mapas/' + jogo.mapa_inicial + '.json');
+export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.mapa_inicial) {
+  const dados = await carregarJSON('dados/mapas/' + nomeMapa + '.json');
+  dados.npcs ||= []; dados.objetos ||= [];
   const colisoes = await carregarJSON('dados/colisoes.json');
   const T = manifest.tile;
-  await carregarImagens([...IMAGENS_CHAO, ...dados.objetos.map(o => o.img), ...dados.npcs.map(n => n.sprite),
+  await carregarImagens([...IMAGENS_CHAO, ...dados.objetos.flatMap(o => [o.img, o.aberta].filter(Boolean)), ...dados.npcs.map(n => n.sprite),
     dados.jogador.sprite, DICA, BRILHO, ...(dados.chegada ? [dados.chegada.onibus, dados.chegada.onibus_porta_aberta] : [])]);
 
   const mapa = criarMapa(dados, T);
@@ -29,6 +31,12 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
     const caixa = c ? { x: o.x + c[0], y: topo + c[1], w: c[2], h: c[3] } : null;
     // pés = âncora do manifest; sem âncora, a base da colisão; sem colisão, a base da imagem
     const pes = i.ancora || i.ancora_pes ? topo + ancora(o.img)[1] : caixa ? caixa.y + caixa.h : o.base;
+    // porteira: troca para a imagem aberta (e deixa passar) quando o jogador chega perto
+    if (o.aberta) return {
+      x: o.x, w, h, topo, pes, aberta: false, perto_px: o.perto_px,
+      get caixa() { return this.aberta ? null : caixa; }, acao: null,
+      desenhar(ctx, cx, cy) { ctx.drawImage(img(this.aberta ? o.aberta : o.img), Math.round(o.x - cx), Math.round(topo - cy)); },
+    };
     return {
       x: o.x, w, h, topo, pes, caixa, acao: o.dialogo ? { tipo: 'dialogo', id: o.dialogo } : null,
       desenhar(ctx, cx, cy) { ctx.drawImage(img(o.img), Math.round(o.x - cx), Math.round(topo - cy)); },
@@ -52,6 +60,23 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
 
   const solidos = () => [...objetos, ...npcs].filter(o => o.caixa).map(o => o.caixa);
   let fixos = solidos();
+  const porteiras = objetos.filter(o => 'aberta' in o);
+  function abrirPorteiras() {
+    let mudou = false;
+    for (const p of porteiras) {
+      const d = Math.hypot(jogador.x - (p.x + p.w / 2), jogador.y - p.pes);
+      const aberta = d <= p.perto_px;
+      if (aberta !== p.aberta) { p.aberta = aberta; mudou = true; }
+    }
+    if (mudou) fixos = solidos();
+  }
+  // saídas: retângulos em pixels; ao pisar, avisa quem controla o jogo (uma vez até sair de cima)
+  let aoSair = null, sobreSaida = null;
+  function verSaidas() {
+    const s = (dados.saidas || []).find(({ area: [x, y, w, h] }) => jogador.x >= x && jogador.x < x + w && jogador.y >= y && jogador.y < y + h);
+    if (s && s !== sobreSaida && aoSair) { entrada.limparAlvo(); aoSair(s); }
+    sobreSaida = s || null;
+  }
 
   const j = dados.jogador;
   let jogador = criarPersonagem(j.sprite, j.x, j.y, j.direcao);
@@ -179,6 +204,8 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
       if (!moveu && alvo) entrada.limparAlvo(); // travou num obstáculo
     }
     jogador.atualizar(dt, !!anda);
+    abrirPorteiras();
+    verSaidas();
     seguirCamera();
   }
 
@@ -218,7 +245,19 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
       await carregarImagens([sprite]);
       jogador = criarPersonagem(sprite, jogador.x, jogador.y, jogador.direcao);
     },
-    posicionarJogador(x, y, direcao) { jogador.x = x; jogador.y = y; if (direcao) jogador.direcao = direcao; seguirCamera(); },
+    posicionarJogador(x, y, direcao) {
+      jogador.x = x; jogador.y = y; if (direcao) jogador.direcao = direcao;
+      seguirCamera(); abrirPorteiras();
+      sobreSaida = (dados.saidas || []).find(({ area: [sx, sy, w, h] }) => x >= sx && x < sx + w && y >= sy && y < sy + h) || null;
+      entrada.ligarCliqueDireito(tela, p => ({ x: p.x + cam.x, y: p.y + cam.y }));
+    },
+    nome: nomeMapa,
+    // algo importante (jogador ou porteira) está neste retângulo da tela?
+    atras(r) {
+      const toca2 = (x, y, w, h) => x - cam.x < r.x + r.w && x - cam.x + w > r.x && y - cam.y < r.y + r.h && y - cam.y + h > r.y;
+      return toca2(jogador.x - 8, jogador.y - 24, 16, 24) || porteiras.some(p => toca2(p.x, p.topo, p.w, p.h));
+    },
+    set aoSair(f) { aoSair = f; },
     reiniciar() { itens = []; festa = null; this.posicionarJogador(j.x, j.y, j.direcao); },
     chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
