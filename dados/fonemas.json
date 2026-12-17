@@ -1,0 +1,165 @@
+{
+ "_sobre": "Fonemas do jogo e 5 palavras de cada um, ligadas aos desenhos de arte/assets/itens/. tem_o_som=false marca palavra provisória que NÃO tem o som (ainda falta desenhar itens com ele).",
+ "fonemas": [
+  {
+   "id": "R",
+   "rotulo": "/R/",
+   "nome": "R",
+   "palavras": [
+    {
+     "item": "itens/cenoura.png",
+     "palavra": "cenoura",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/uva.png",
+     "palavra": "uva",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/ovo.png",
+     "palavra": "ovo",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/banana.png",
+     "palavra": "banana",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/pa.png",
+     "palavra": "pá",
+     "tem_o_som": false
+    }
+   ]
+  },
+  {
+   "id": "L",
+   "rotulo": "/L/",
+   "nome": "L",
+   "palavras": [
+    {
+     "item": "itens/bola.png",
+     "palavra": "bola",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/balde.png",
+     "palavra": "balde",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/sino.png",
+     "palavra": "sino",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/uva.png",
+     "palavra": "uva",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/ovo.png",
+     "palavra": "ovo",
+     "tem_o_som": false
+    }
+   ]
+  },
+  {
+   "id": "S",
+   "rotulo": "/S/",
+   "nome": "S",
+   "palavras": [
+    {
+     "item": "itens/sino.png",
+     "palavra": "sino",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/maca.png",
+     "palavra": "maçã",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/cenoura.png",
+     "palavra": "cenoura",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/bola.png",
+     "palavra": "bola",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/pa.png",
+     "palavra": "pá",
+     "tem_o_som": false
+    }
+   ]
+  },
+  {
+   "id": "CH",
+   "rotulo": "/CH/",
+   "nome": "CH",
+   "palavras": [
+    {
+     "item": "itens/chave.png",
+     "palavra": "chave",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/peixe.png",
+     "palavra": "peixe",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/banana.png",
+     "palavra": "banana",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/uva.png",
+     "palavra": "uva",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/balde.png",
+     "palavra": "balde",
+     "tem_o_som": false
+    }
+   ]
+  },
+  {
+   "id": "LH",
+   "rotulo": "/LH/",
+   "nome": "LH",
+   "palavras": [
+    {
+     "item": "itens/milho.png",
+     "palavra": "milho",
+     "tem_o_som": true
+    },
+    {
+     "item": "itens/ovo.png",
+     "palavra": "ovo",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/bola.png",
+     "palavra": "bola",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/sino.png",
+     "palavra": "sino",
+     "tem_o_som": false
+    },
+    {
+     "item": "itens/maca.png",
+     "palavra": "maçã",
+     "tem_o_som": false
+    }
+   ]
+  }
+ ]
+}

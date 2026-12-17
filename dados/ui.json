@@ -69,12 +69,15 @@
   "seta": [
    294,
    140
-  ]
+  ],
+  "imagem_escala": 2,
+  "imagem_espaco": 6
  },
  "dica_interagir": {
   "acima_do_objeto": 4,
   "texto": "ESPAÇO",
   "ponta_tecla": 4,
   "texto_y": 2
- }
+ },
+ "brilho_fps": 6
 }

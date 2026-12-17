@@ -13,13 +13,18 @@ export function criarDialogo(tela, ui) {
 
   function montarPagina(d) {
     const fala = d.falas[d.indice];
-    const linhas = quebrarLinhas(tela.ctx, fala.texto, c.largura_texto);
+    const linhas = quebrarLinhas(tela.ctx, fala.texto, c.largura_texto - (fala.imagem ? larguraImagem(fala.imagem) : 0));
     const max = fala.escolhas ? Math.min(2, c.linhas_max) : c.linhas_max;
     d.paginas = [];
     for (let i = 0; i < linhas.length; i += max) d.paginas.push(linhas.slice(i, i + max));
-    d.pagina = 0; d.letras = 0; d.sel = 0;
+    d.pagina = 0; d.letras = 0;
     d.escolhas = fala.escolhas || null;
+    d.soTeclas = !!fala.so_teclas;   // escolha só pelas teclas/clique (o terapeuta decide)
+    d.sel = d.soTeclas ? -1 : 0;
+    d.imagem = fala.imagem || null;
   }
+  const larguraImagem = (im) => info(im).tamanho[0] * c.imagem_escala + c.imagem_espaco;
+  const xTexto = d => (d.retrato ? c.texto[0] : c.caixa[0] + 10) + (d.imagem ? larguraImagem(d.imagem) : 0);
   const textoPagina = d => d.paginas[d.pagina].join('\n');
   const paginaCompleta = d => d.letras >= textoPagina(d).length;
   const ultimaPagina = d => d.pagina === d.paginas.length - 1;
@@ -27,7 +32,7 @@ export function criarDialogo(tela, ui) {
   function botoes(d) {
     if (!d.escolhas || !ultimaPagina(d) || !paginaCompleta(d)) return [];
     const y = c.texto[1] + d.paginas[d.pagina].length * alturaLinha() + 4;
-    let x = c.texto[0];
+    let x = xTexto(d);
     return d.escolhas.map((e, i) => {
       const w = Math.max(c.botao_largura_min, medir(e.rotulo) + c.botao_folga);
       const b = { x, y: Math.max(y, c.caixa[1] + 26), w, h: c.botao_altura, i };
@@ -40,7 +45,7 @@ export function criarDialogo(tela, ui) {
     const d = atual;
     if (!paginaCompleta(d)) { d.letras = textoPagina(d).length; return; }
     if (!ultimaPagina(d)) { d.pagina++; d.letras = 0; return; }
-    if (d.escolhas) { escolher(d.sel); return; }
+    if (d.escolhas) { if (d.sel >= 0) escolher(d.sel); return; }
     proxima();
   }
   function escolher(i) {
@@ -70,8 +75,11 @@ export function criarDialogo(tela, ui) {
     tecla(code) {
       if (!atual) return false;
       const d = atual;
-      if (code === 'Space' || code === 'Enter' || code === 'KeyE') avancar();
-      else if (d.escolhas && paginaCompleta(d) && ultimaPagina(d)) {
+      const prontas = d.escolhas && paginaCompleta(d) && ultimaPagina(d);
+      const atalho = prontas && d.escolhas.findIndex(e => e.tecla === code);
+      if (prontas && atalho >= 0) { d.sel = atalho; escolher(atalho); }
+      else if (code === 'Space' || code === 'Enter' || code === 'KeyE') { if (!(prontas && d.soTeclas)) avancar(); }
+      else if (prontas) {
         if (code === 'ArrowRight' || code === 'KeyD') d.sel = (d.sel + 1) % d.escolhas.length;
         if (code === 'ArrowLeft' || code === 'KeyA') d.sel = (d.sel + d.escolhas.length - 1) % d.escolhas.length;
       }
@@ -106,8 +114,13 @@ export function criarDialogo(tela, ui) {
         painel(ctx, ex, ey, w, eh, cores.etiqueta);
         escrever(ctx, d.nome, ex + w / 2, ey + 5, cores.nome, 'centro');
       }
-      // texto letra por letra (sem retrato, o texto começa mais à esquerda)
-      const tx = d.retrato ? c.texto[0] : bx + 10;
+      // imagem do item (ampliada por fator inteiro) ao lado do retrato
+      const tx = xTexto(d);
+      if (d.imagem) {
+        const [iw, ih] = info(d.imagem).tamanho, k = c.imagem_escala;
+        ctx.drawImage(img(d.imagem), tx - larguraImagem(d.imagem), Math.round(by + (bh - ih * k) / 2), iw * k, ih * k);
+      }
+      // texto letra por letra
       estiloLonga(ctx);
       ctx.fillStyle = cores.texto;
       const visivel = textoPagina(d).slice(0, Math.floor(d.letras)).split('\n');

@@ -12,36 +12,86 @@
   "quem": "tio_david",
   "falas": [
    {
-    "texto": "Oi! Deixei esta cartinha para você. Estou te esperando aqui na fazenda para treinarmos juntos."
+    "texto": "Uma cartinha do Tio David: \"Oi! Venha me encontrar perto da horta. Vamos treinar uns sons bem divertidos!\""
+   }
+  ]
+ },
+ "tio_david_oi": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Oi! Que bom que você chegou na fazenda!"
    },
    {
     "texto": "Qual som vamos treinar hoje?",
+    "escolhas": "fonemas"
+   }
+  ]
+ },
+ "tio_david_busca": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Ótimo! Escondi 5 objetos com o som {fonema} pela fazenda. Procure os brilhos e me diga o nome de cada um!"
+   }
+  ]
+ },
+ "tio_david_faltam": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Ainda faltam {faltam} objetos. Procure os brilhos pela fazenda!"
+   }
+  ]
+ },
+ "tio_david_completo": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Você achou todos os objetos! Muito bem! Logo, logo vamos treinar cada palavra."
+   }
+  ]
+ },
+ "item_pergunta": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Como se chama isso?",
+    "imagem": "{item}",
+    "so_teclas": true,
     "escolhas": [
      {
-      "rotulo": "/R/",
-      "valor": "R"
+      "rotulo": "1 ACERTOU",
+      "valor": "acertou",
+      "tecla": "Digit1"
      },
      {
-      "rotulo": "/L/",
-      "valor": "L"
-     },
-     {
-      "rotulo": "/S/",
-      "valor": "S"
-     },
-     {
-      "rotulo": "/CH/",
-      "valor": "CH"
-     },
-     {
-      "rotulo": "/LH/",
-      "valor": "LH"
+      "rotulo": "2 DE NOVO",
+      "valor": "de_novo",
+      "tecla": "Digit2"
      }
     ]
-   },
-   {
-    "texto": "Ótima escolha! Logo, logo eu venho te ensinar o som {escolha}."
    }
+  ]
+ },
+ "item_acertou": {
+  "quem": "tio_david",
+  "imagem": "{item}",
+  "variantes": [
+   "Isso! {palavra}! Foi para a sua bolsa.",
+   "Muito bem! Você falou {palavra}!",
+   "Que lindo! {palavra} está na bolsa.",
+   "Arrasou! {palavra}, certinho!",
+   "Uhul! Mais um: {palavra}!"
+  ]
+ },
+ "item_de_novo": {
+  "quem": "tio_david",
+  "imagem": "{item}",
+  "variantes": [
+   "Quase! Vamos tentar de novo? Escute: {palavra}.",
+   "Vamos mais uma vez? {palavra}.",
+   "Tente de novo, com calma: {palavra}."
   ]
  }
 }
