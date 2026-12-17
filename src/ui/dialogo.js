@@ -5,7 +5,8 @@ import { painel } from './painel.js';
 import { escrever, medir, estiloLonga, quebrarLinhas, alturaLinha } from './fonte.js';
 
 const SETA = 'ui/seta_direita.png';
-export const IMAGENS_DIALOGO = [SETA];
+const CHEIA = 'ui/estrela_cheia.png', VAZIA = 'ui/estrela_vazia.png', ENGRACADO = 'ui/icone_modo_engracado.png';
+export const IMAGENS_DIALOGO = [SETA, CHEIA, VAZIA, ENGRACADO];
 
 export function criarDialogo(tela, ui) {
   const c = ui.dialogo, cores = ui.cores;
@@ -17,7 +18,9 @@ export function criarDialogo(tela, ui) {
     const max = fala.escolhas ? Math.min(2, c.linhas_max) : c.linhas_max;
     d.paginas = [];
     for (let i = 0; i < linhas.length; i += max) d.paginas.push(linhas.slice(i, i + max));
-    d.pagina = 0; d.letras = 0;
+    d.pagina = 0; d.letras = fala.instantaneo ? Infinity : 0;
+    d.treino = fala.treino || null;     // { cheias, total, engracado }
+    d.escolhasTopo = !!fala.escolhas_no_topo;
     d.escolhas = fala.escolhas || null;
     d.soTeclas = !!fala.so_teclas;   // escolha só pelas teclas/clique (o terapeuta decide)
     d.sel = d.soTeclas ? -1 : 0;
@@ -27,10 +30,16 @@ export function criarDialogo(tela, ui) {
   const xTexto = d => (d.retrato ? c.texto[0] : c.caixa[0] + 10) + (d.imagem ? larguraImagem(d.imagem) : 0);
   const textoPagina = d => d.paginas[d.pagina].join('\n');
   const paginaCompleta = d => d.letras >= textoPagina(d).length;
+  const prontas = d => d.escolhas && ultimaPagina(d) && paginaCompleta(d);
   const ultimaPagina = d => d.pagina === d.paginas.length - 1;
 
   function botoes(d) {
-    if (!d.escolhas || !ultimaPagina(d) || !paginaCompleta(d)) return [];
+    if (!prontas(d)) return [];
+    if (d.escolhasTopo) { // abas em cima da caixa, à direita (o treino ocupa a caixa toda)
+      const ws = d.escolhas.map(e => Math.max(c.botao_largura_min, medir(e.rotulo) + c.botao_folga));
+      let x = c.caixa[0] + c.caixa[2] - ws.reduce((a, b) => a + b + c.botao_espaco, -c.botao_espaco) - 6;
+      return ws.map((w, i) => { const b = { x, y: c.etiqueta[1], w, h: c.botao_altura, i }; x += w + c.botao_espaco; return b; });
+    }
     const y = c.texto[1] + d.paginas[d.pagina].length * alturaLinha() + 4;
     let x = xTexto(d);
     return d.escolhas.map((e, i) => {
@@ -65,6 +74,7 @@ export function criarDialogo(tela, ui) {
 
   return {
     get aberto() { return !!atual; },
+    fechar() { if (atual) { const d = atual; atual = null; d.resolver(d.resultado); } },
     // falas: [{texto, escolhas?:[{rotulo, valor}]}]. Devolve a lista de valores escolhidos.
     abrir({ nome = '', retrato = null, falas }) {
       return new Promise(resolver => {
@@ -123,8 +133,17 @@ export function criarDialogo(tela, ui) {
       // texto letra por letra
       estiloLonga(ctx);
       ctx.fillStyle = cores.texto;
-      const visivel = textoPagina(d).slice(0, Math.floor(d.letras)).split('\n');
+      const visivel = textoPagina(d).slice(0, Math.floor(Math.min(d.letras, 1e6))).split('\n');
       visivel.forEach((l, i) => ctx.fillText(l, tx, c.texto[1] + i * alturaLinha()));
+      // treino: estrelas, ícone do modo engraçado e contador
+      if (d.treino) {
+        const t = c.treino, y = c.texto[1] + d.paginas[d.pagina].length * alturaLinha() + t.estrelas_dy;
+        let x = tx;
+        for (let i = 0; i < d.treino.total; i++, x += t.estrela_passo) ctx.drawImage(img(i < d.treino.cheias ? CHEIA : VAZIA), x, y);
+        x += t.icone_dx;
+        if (d.treino.engracado) ctx.drawImage(img(ENGRACADO), x, y - 1);
+        escrever(ctx, `${d.treino.cheias}/${d.treino.total}`, x + info(ENGRACADO).tamanho[0] + 4, y + 2, cores.texto);
+      }
       // botões de escolha
       for (const b of botoes(d)) {
         painel(ctx, b.x, b.y, b.w, b.h, b.i === d.sel ? cores.botao_selecionado : cores.botao);

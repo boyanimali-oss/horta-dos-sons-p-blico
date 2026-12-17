@@ -106,7 +106,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
   }
   function removerItem(o) { itens = itens.filter(i => i !== o); }
 
-  let tempo = 0, pausado = false;
+  let tempo = 0, pausado = false, festa = null; // festa: { npc, ate }
   function atualizar(dt) {
     tempo += dt;
     if (pausado) { jogador.atualizar(dt, false); return; }
@@ -138,6 +138,15 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
     // y-sort pelos pés
     const lista = [...objetos, ...npcs, ...itens, jogador].sort((a, b) => a.pes - b.pes);
     for (const s of lista) s.desenhar(ctx, cam.x, cam.y, tempo);
+    // comemoração: brilhos girando em volta do NPC
+    if (festa && tempo < festa.ate) {
+      const c = ui.comemoracao, [qw, qh] = brilho.quadro, n = festa.npc;
+      for (let i = 0; i < c.brilhos; i++) {
+        const a = (i / c.brilhos) * Math.PI * 2 + tempo * 2, q = Math.floor(tempo * ui.brilho_fps + i) % brilho.quadros;
+        const x = n.x + n.w / 2 + Math.cos(a) * c.raio - qw / 2, y = n.topo + n.h / 2 + Math.sin(a) * c.raio - qh / 2;
+        ctx.drawImage(img(BRILHO), q * qw, 0, qw, qh, Math.round(x - cam.x), Math.round(y - cam.y), qw, qh);
+      }
+    }
     // dica da tecla Espaço em cima do que dá para usar
     const o = !pausado && perto();
     if (o) {
@@ -154,6 +163,7 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
 
   return {
     atualizar, desenhar, jogador, cam, livre, mapa, perto, espalharItens, removerItem,
+    comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
     set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },
     get pausado() { return pausado; },

@@ -5,7 +5,8 @@
   "nome": "#5a2814",
   "etiqueta": "#fad66e",
   "botao": "#fff8e2",
-  "botao_selecionado": "#ffe278"
+  "botao_selecionado": "#ffe278",
+  "texto_moedas": "#fff3b0"
  },
  "fonte_longa": {
   "familia": "Pixelify Sans",
@@ -71,7 +72,12 @@
    140
   ],
   "imagem_escala": 2,
-  "imagem_espaco": 6
+  "imagem_espaco": 6,
+  "treino": {
+   "estrelas_dy": 3,
+   "estrela_passo": 11,
+   "icone_dx": 4
+  }
  },
  "dica_interagir": {
   "acima_do_objeto": 4,
@@ -79,5 +85,16 @@
   "ponta_tecla": 4,
   "texto_y": 2
  },
- "brilho_fps": 6
+ "brilho_fps": 6,
+ "moeda_voando": {
+  "duracao": 0.8,
+  "altura_arco": 30,
+  "texto_mais": "+{valor}",
+  "tempo_texto": 0.8
+ },
+ "comemoracao": {
+  "duracao": 2.5,
+  "brilhos": 8,
+  "raio": 22
+ }
 }

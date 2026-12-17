@@ -44,14 +44,6 @@
    }
   ]
  },
- "tio_david_completo": {
-  "quem": "tio_david",
-  "falas": [
-   {
-    "texto": "Você achou todos os objetos! Muito bem! Logo, logo vamos treinar cada palavra."
-   }
-  ]
- },
  "item_pergunta": {
   "quem": "tio_david",
   "falas": [
@@ -92,6 +84,68 @@
    "Quase! Vamos tentar de novo? Escute: {palavra}.",
    "Vamos mais uma vez? {palavra}.",
    "Tente de novo, com calma: {palavra}."
+  ]
+ },
+ "entrega_inicio": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Uau, você achou todos os objetos! Agora me diga o nome de cada um, e depois vamos treinar."
+   }
+  ]
+ },
+ "entrega_pergunta": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Como se chama isso?",
+    "imagem": "{item}",
+    "so_teclas": true,
+    "escolhas": [
+     {
+      "rotulo": "1 ACERTOU",
+      "valor": "acertou",
+      "tecla": "Digit1"
+     },
+     {
+      "rotulo": "2 DE NOVO",
+      "valor": "de_novo",
+      "tecla": "Digit2"
+     }
+    ]
+   }
+  ]
+ },
+ "entrega_acertou": {
+  "quem": "tio_david",
+  "imagem": "{item}",
+  "variantes": [
+   "Isso! {palavra}! Agora vamos treinar essa palavra.",
+   "Muito bem, {palavra}! Bora treinar?"
+  ]
+ },
+ "entrega_de_novo": {
+  "quem": "tio_david",
+  "imagem": "{item}",
+  "variantes": [
+   "Quase! Vamos tentar de novo? Escute: {palavra}.",
+   "Vamos mais uma vez? {palavra}.",
+   "Tente de novo, com calma: {palavra}."
+  ]
+ },
+ "treino_fim_item": {
+  "quem": "tio_david",
+  "imagem": "{item}",
+  "variantes": [
+   "Parabéns! Você treinou {palavra} 20 vezes!",
+   "Que show! {palavra} ficou craque!"
+  ]
+ },
+ "rodada_fim": {
+  "quem": "tio_david",
+  "variantes": [
+   "Uhuuul! Você treinou todos os objetos! Estou muito orgulhoso de você! Fale comigo para treinar de novo.",
+   "Que dia incrível na fazenda! Você é um campeão dos sons! Quando quiser, fale comigo de novo."
   ]
  }
 }

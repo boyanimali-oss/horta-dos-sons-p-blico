@@ -9,8 +9,8 @@ import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
 
 const manifest = await carregarManifest();
-const [jogo, ui, dialogos, personagens, fonemas] = await Promise.all(
-  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas'].map(n => carregarJSON(`dados/${n}.json`)));
+const [jogo, ui, dialogos, personagens, fonemas, treino] = await Promise.all(
+  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino'].map(n => carregarJSON(`dados/${n}.json`)));
 const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
 const retratos = Object.values(personagens).map(p => p.retrato).filter(Boolean);
@@ -60,11 +60,76 @@ async function falarComTioDavid() {
   } else if (cena.itens.length) {
     await abrirDialogo('tio_david_faltam', { faltam: cena.itens.length });
   } else {
-    await abrirDialogo('tio_david_completo');
-    // a entrega e o treino entram na próxima etapa; por enquanto a rodada recomeça
-    estado.bolsa = estado.bolsa.map(() => null);
-    estado.rodada = null;
+    await entregarETreinar();
   }
+}
+
+// ---- entrega e treino DTTC ----
+const sortear = l => l[Math.floor(Math.random() * l.length)];
+const embaralhar = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
+const BOTOES_TERAPEUTA = dialogos.item_pergunta.falas[0].escolhas;
+
+// uma repetição: mostra a palavra, estrelas e espera a tecla 1 ou 2 do terapeuta
+async function repeticao(vars, linha2, cheias, engracado) {
+  const p = personagens.tio_david;
+  cena.pausado = true;
+  const [r] = await dialogo.abrir({ nome: p.nome, retrato: p.retrato, falas: [{
+    texto: preencher(treino.fale, vars) + '\n' + preencher(linha2, vars), imagem: vars.item, instantaneo: true,
+    so_teclas: true, escolhas_no_topo: true, escolhas: BOTOES_TERAPEUTA,
+    treino: { cheias, total: treino.repeticoes, engracado },
+  }] });
+  cena.pausado = false;
+  return r;
+}
+
+// um bloco de 10 repetições = uma tarefa (+moedas)
+async function blocoDeRepeticoes(vars, engracado) {
+  const jeitos = embaralhar(treino.jeitos);
+  const linhaDoJeito = n => preencher(treino.jeito, { jeito: jeitos[n % jeitos.length] });
+  let cheias = 0, linha2 = engracado ? linhaDoJeito(0) : treino.inicio_normal;
+  while (cheias < treino.repeticoes) {
+    const r = await repeticao(vars, linha2, cheias, engracado);
+    if (r === 'acertou') {
+      cheias++;
+      linha2 = engracado ? linhaDoJeito(cheias) : sortear(treino.acerto);
+    } else {
+      linha2 = sortear(treino.erro);
+    }
+  }
+  // tela cheia de estrelas por um instante, e a moeda voa da figura até o contador
+  const fim = repeticao(vars, sortear(treino.acerto), cheias, engracado);
+  const c = ui.dialogo;
+  await hud.voarMoeda({ x: c.texto[0] + 8, y: c.caixa[1] + c.caixa[3] / 2 - 8 }, treino.moedas_por_tarefa);
+  dialogo.fechar();
+  await fim;
+}
+
+async function entregarETreinar() {
+  await abrirDialogo('entrega_inicio');
+  for (let i = 0; i < estado.bolsa.length; i++) {
+    const item = estado.bolsa[i];
+    if (!item) continue;
+    estado.selecionado = i;
+    const palavra = fonemas.fonemas.flatMap(f => f.palavras).find(p => p.item === item).palavra;
+    const vars = { item, palavra };
+    // o Tio David pergunta o nome até a criança acertar
+    for (;;) {
+      const [r] = await abrirDialogo('entrega_pergunta', vars);
+      if (r === 'acertou') break;
+      await abrirDialogo('entrega_de_novo', vars);
+    }
+    await abrirDialogo('entrega_acertou', vars);
+    await blocoDeRepeticoes(vars, false);
+    await dialogo.abrir({ nome: personagens.tio_david.nome, retrato: personagens.tio_david.retrato,
+      falas: [{ texto: preencher(treino.inicio_engracado, vars), imagem: item }] });
+    await blocoDeRepeticoes(vars, true);
+    await abrirDialogo('treino_fim_item', vars);
+    estado.bolsa[i] = null; // o item foi entregue ao Tio David
+  }
+  estado.selecionado = 0;
+  cena.comemorar('tio_david');
+  await abrirDialogo('rodada_fim');
+  estado.rodada = null;
 }
 async function pegarItem(o) {
   const vars = { item: o.item, palavra: o.palavra };
@@ -109,6 +174,7 @@ function laco(agora) {
   cena.desenhar(ctx);
   hud.desenhar(ctx);
   dialogo.desenhar(ctx);
+  hud.desenharPorCima(ctx);
   requestAnimationFrame(laco);
 }
 requestAnimationFrame(laco);

@@ -1,0 +1,42 @@
+{
+ "_sobre": "Treino DTTC: repetições, moedas e as falas do Tio David durante o treino.",
+ "repeticoes": 10,
+ "moedas_por_tarefa": 100,
+ "_tarefas": "Cada bloco de 10 repetições (normal e engraçado) é uma tarefa: +100 moedas cada.",
+ "fale": "Fale: {palavra}",
+ "inicio_normal": "Vamos falar 10 vezes!",
+ "inicio_engracado": "Agora de um jeito engraçado!",
+ "acerto": [
+  "Isso!",
+  "Muito bem!",
+  "Mais uma!",
+  "Que lindo!",
+  "Arrasou!",
+  "Perfeito!",
+  "Continue assim!",
+  "Show!"
+ ],
+ "erro": [
+  "Quase! De novo.",
+  "Vamos mais uma vez?",
+  "Com calma, de novo.",
+  "Escute e repita: {palavra}."
+ ],
+ "jeito": "Agora fale {jeito}!",
+ "jeitos": [
+  "como um robô",
+  "sussurrando",
+  "bem devagar",
+  "cantando",
+  "com voz grossa",
+  "com voz fininha",
+  "bem rápido",
+  "como um leão",
+  "tapando o nariz",
+  "dando risada",
+  "como um bebê",
+  "bem alto",
+  "como um fantasma",
+  "bocejando"
+ ]
+}

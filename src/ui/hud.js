@@ -10,6 +10,8 @@ export const IMAGENS_HUD = [MOEDA, SLOT, SLOT_SEL];
 
 export function criarHud(tela, ui, estado) {
   let tempo = 0;
+  let voando = []; // moedas a caminho do contador: { de, t, valor, chegou }
+  let textos = []; // "+100" subindo perto do contador
   const cfgM = ui.moedas, cfgB = ui.bolsa;
   const [sw, sh] = info(SLOT).tamanho;
   const total = cfgB.slots * sw + (cfgB.slots - 1) * cfgB.espaco;
@@ -24,7 +26,26 @@ export function criarHud(tela, ui, estado) {
   };
 
   return {
-    atualizar(dt) { tempo += dt; },
+    atualizar(dt) {
+      tempo += dt;
+      const mv = ui.moeda_voando;
+      for (const m of voando) {
+        m.t += dt / mv.duracao;
+        if (m.t >= 1 && !m.chegou) {
+          m.chegou = true;
+          estado.moedas += m.valor;
+          textos.push({ t: 0, texto: mv.texto_mais.replace('{valor}', m.valor) });
+          m.fim?.();
+        }
+      }
+      voando = voando.filter(m => !m.chegou);
+      for (const t of textos) t.t += dt / mv.tempo_texto;
+      textos = textos.filter(t => t.t < 1);
+    },
+    // moeda sai de "de" (pixels da tela) e voa até o contador; o valor entra quando ela chega
+    voarMoeda(de, valor) {
+      return new Promise(fim => voando.push({ de, t: 0, valor, chegou: false, fim }));
+    },
     // clique na bolsa seleciona o slot; devolve true se usou o clique
     clicar(p) {
       const i = slotEm(p);
@@ -47,6 +68,21 @@ export function criarHud(tela, ui, estado) {
         ctx.drawImage(img(i === estado.selecionado ? SLOT_SEL : SLOT), x, y0);
         const item = estado.bolsa[i];
         if (item) ctx.drawImage(img(item), x + cfgB.item[0], y0 + cfgB.item[1]);
+      }
+    },
+    // por cima de tudo (até da caixa de diálogo)
+    desenharPorCima(ctx) {
+      // moedas voando (arco até o ícone do contador)
+      const m = info(MOEDA), [qw2, qh2] = m.quadro, alvo = { x: xr(cfgM.icone[0]), y: cfgM.icone[1] };
+      for (const v of voando) {
+        const t = Math.min(1, v.t), e = 1 - (1 - t) * (1 - t);
+        const x = v.de.x + (alvo.x - v.de.x) * e, y = v.de.y + (alvo.y - v.de.y) * e - Math.sin(Math.PI * t) * ui.moeda_voando.altura_arco;
+        ctx.drawImage(img(MOEDA), (Math.floor(tempo * m.fps * 2) % m.quadros) * qw2, 0, qw2, qh2, Math.round(x), Math.round(y), qw2, qh2);
+      }
+      for (const t of textos) {
+        const x = xr(cfgM.texto[0]), y = cfgM.painel[1] + cfgM.painel[3] + 3 - Math.round(t.t * 6);
+        escrever(ctx, t.texto, x + 1, y + 1, ui.cores.texto);
+        escrever(ctx, t.texto, x, y, ui.cores.texto_moedas);
       }
     },
   };
