@@ -54,6 +54,7 @@ export function ouvir(palavra, { pid, rigor, aoEstado } = {}) {
 
 // carrega o modelo da IA se o site tiver os arquivos (no Claude eles não existem e nada acontece)
 export async function prepararIA(cfgIA, aoProgresso) {
+  if (window.claude?.use) return false; // dentro do Claude: o modelo não está lá, usa o ditado
   try {
     const r = await fetch(cfgIA.ipa, { method: 'HEAD' });
     if (!r.ok) return false;
