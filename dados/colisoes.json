@@ -245,5 +245,47 @@
   12,
   32,
   10
+ ],
+ "objetos/cidade/loja_padaria.png": [
+  6,
+  60,
+  100,
+  34
+ ],
+ "objetos/cidade/loja_mercado.png": [
+  6,
+  60,
+  100,
+  34
+ ],
+ "objetos/cidade/loja_roupas.png": [
+  6,
+  60,
+  100,
+  34
+ ],
+ "objetos/cidade/chafariz.png": [
+  3,
+  22,
+  42,
+  16
+ ],
+ "objetos/cidade/poste.png": [
+  3,
+  34,
+  6,
+  5
+ ],
+ "objetos/cidade/banco.png": [
+  1,
+  8,
+  30,
+  11
+ ],
+ "objetos/cidade/canteiro.png": [
+  1,
+  6,
+  30,
+  9
  ]
 }

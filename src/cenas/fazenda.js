@@ -46,12 +46,21 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     };
   });
 
-  // NPCs: personagens parados, com colisão nos pés
+  // portas de loja: área invisível na frente da porta (porta_x do manifest) que dá para usar
+  for (const o of dados.objetos) if (o.porta) {
+    const px = o.x + info(o.img).porta_x, larg = info(o.img).porta_largura || 16;
+    objetos.push({ x: px - larg / 2, w: larg, topo: o.base - 30, h: 26, pes: o.base - 6, caixa: null,
+      acao: { tipo: 'porta', id: o.porta }, desenhar() {} });
+  }
+
+  // NPCs: colisão nos pés; quem tem "passeio" [x, y, largura, altura] anda sozinho por essa área
   const npcs = dados.npcs.map(n => {
     const p = criarPersonagem(n.sprite, n.x, n.y, n.direcao);
     const [qw, qh] = info(n.sprite).quadro, [ax, ay] = info(n.sprite).ancora_pes;
     return {
-      id: n.id, x: n.x - ax, w: qw, topo: n.y - ay, h: qh, pes: n.y, caixa: caixaPes(n.x, n.y),
+      id: n.id, p, passeio: n.passeio, alvo: null, espera: Math.random() * 2, w: qw, h: qh,
+      get x() { return p.x - ax; }, get topo() { return p.y - ay; }, get pes() { return p.y; },
+      get caixa() { return caixaPes(p.x, p.y); },
       acao: { tipo: 'npc', id: n.id },
       desenhar: (ctx, cx, cy) => p.desenhar(ctx, cx, cy),
     };
@@ -61,7 +70,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   let itens = [];
   const brilho = info(BRILHO);
 
-  const solidos = () => [...objetos, ...npcs].filter(o => o.caixa).map(o => o.caixa);
+  const solidos = () => objetos.filter(o => o.caixa).map(o => o.caixa); // NPCs andam: vistos à parte em livre()
   let fixos = solidos();
   const porteiras = objetos.filter(o => 'aberta' in o);
   function abrirPorteiras() {
@@ -84,12 +93,41 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   const j = dados.jogador;
   let jogador = criarPersonagem(j.sprite, j.x, j.y, j.direcao);
 
-  function livre(x, y) {
+  // quem = NPC que está andando (não bate em si mesmo, mas bate no jogador)
+  function livre(x, y, quem = null) {
     const c = caixaPes(x, y);
     const tx0 = Math.floor(c.x / T), tx1 = Math.floor((c.x + c.w - 0.01) / T);
     const ty0 = Math.floor(c.y / T), ty1 = Math.floor((c.y + c.h - 0.01) / T);
     for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) if (mapa.bloqueado(tx, ty)) return false;
-    return !fixos.some(s => toca(c, s));
+    if (fixos.some(s => toca(c, s))) return false;
+    if (npcs.some(n => n !== quem && toca(c, n.caixa))) return false;
+    return !(quem && toca(c, caixaPes(jogador.x, jogador.y)));
+  }
+
+  // NPCs passeando: escolhem um ponto da área, andam até lá, esperam um pouco; param e olham quando o jogador chega perto
+  function olharParaJogador(n) {
+    const ax = jogador.x - n.p.x, ay = jogador.y - n.p.y;
+    n.p.direcao = Math.abs(ax) >= Math.abs(ay) ? (ax < 0 ? 'esquerda' : 'direita') : (ay < 0 ? 'cima' : 'baixo');
+  }
+  function passear(dt) {
+    for (const n of npcs) {
+      if (!n.passeio) continue;
+      const p = n.p;
+      if (Math.hypot(jogador.x - p.x, jogador.y - p.y) < (jogo.npc_para_perto_px || 24)) {
+        olharParaJogador(n); n.alvo = null; n.espera = 1; p.atualizar(dt, false); continue;
+      }
+      if (n.espera > 0) { n.espera -= dt; p.atualizar(dt, false); continue; }
+      if (!n.alvo) { const [x, y, w, h] = n.passeio; n.alvo = { x: x + Math.random() * w, y: y + Math.random() * h }; }
+      const ax = n.alvo.x - p.x, ay = n.alvo.y - p.y, d = Math.hypot(ax, ay);
+      if (d < 1.5) { n.alvo = null; n.espera = 1 + Math.random() * 2.5; p.atualizar(dt, false); continue; }
+      const v = Math.min(d, (jogo.npc_velocidade || 22) * dt), nx = p.x + (ax / d) * v, ny = p.y + (ay / d) * v;
+      let moveu = false;
+      if (livre(nx, p.y, n)) { p.x = nx; moveu = true; }
+      if (livre(p.x, ny, n)) { p.y = ny; moveu = true; }
+      if (!moveu) { n.alvo = null; n.espera = 0.5 + Math.random(); }
+      p.direcao = Math.abs(ax) >= Math.abs(ay) ? (ax < 0 ? 'esquerda' : 'direita') : (ay < 0 ? 'cima' : 'baixo');
+      p.atualizar(dt, moveu);
+    }
   }
 
   const cam = { x: 0, y: 0 };
@@ -188,6 +226,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
       return;
     }
     if (pausado) { jogador.atualizar(dt, false); return; }
+    passear(dt);
     let { x: dx, y: dy } = entrada.direcao();
     const alvo = entrada.alvo();
     if (!dx && !dy && alvo) {
@@ -265,6 +304,8 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
+    get _npcs() { return npcs; },
+    virarNpc(id) { const n = npcs.find(n => n.id === id); if (n) olharParaJogador(n); },
     set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },
     get pausado() { return pausado; },
   };

@@ -1,0 +1,65 @@
+{
+ "_sobre": "Cidade dos NPCs (etapa 12). Cada NPC tem conversas; a cada vez que o jogador fala com ele, vem a próxima conversa (e depois recomeça). {nome} vira o nome da criança. Portas das lojas ainda fechadas.",
+ "npcs": {
+  "seu_ze": {
+   "nome": "Seu Zé",
+   "retrato": "ui/retrato_seu_ze.png",
+   "conversas": [
+    [
+     "Bom dia, {nome}! Que bom ver você aqui na praça!",
+     "Eu adoro ouvir o barulhinho da água do chafariz. Faz: chuá, chuá!"
+    ],
+    [
+     "Você sabia que eu também planto na minha roça?",
+     "Lá tem milho, feijão e abóbora. Quando você treina seus sons, a sua horta também cresce!"
+    ],
+    [
+     "Ufa, cansei de passear!",
+     "Vou sentar um pouquinho no banco. Volte sempre, viu?"
+    ]
+   ]
+  },
+  "dona_rosa": {
+   "nome": "Dona Rosa",
+   "retrato": "ui/retrato_dona_rosa.png",
+   "conversas": [
+    [
+     "Olá, {nome}! Eu sou a Dona Rosa, dona da loja de roupas.",
+     "Estou arrumando a loja com roupas novas e chapéus bem coloridos!"
+    ],
+    [
+     "A loja ainda não abriu, mas falta pouquinho!",
+     "Quando abrir, você vai poder trocar suas moedas por roupas novas."
+    ],
+    [
+     "Que roupa bonita a sua!",
+     "Rosa, vermelho, azul... de qual cor você mais gosta?"
+    ]
+   ]
+  },
+  "padeiro": {
+   "nome": "Padeiro",
+   "retrato": "ui/retrato_padeiro.png",
+   "conversas": [
+    [
+     "Oi, {nome}! Sente esse cheirinho? É pão quentinho saindo do forno!",
+     "Eu acordo bem cedinho para fazer pão, bolo e biscoito."
+    ],
+    [
+     "Pão de queijo, pão doce, pãozinho francês...",
+     "Tenta falar comigo: PÃO! Isso mesmo, muito bem!"
+    ],
+    [
+     "A padaria vai abrir em breve.",
+     "Junte suas moedas que eu vou guardar um bolo de cenoura para você!"
+    ]
+   ]
+  }
+ },
+ "lojas": {
+  "padaria": "PADARIA",
+  "mercado": "MERCADO",
+  "roupas": "LOJA DE ROUPAS"
+ },
+ "porta_fechada": "Em breve!"
+}

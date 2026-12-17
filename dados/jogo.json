@@ -32,5 +32,7 @@
   "transicao_segundos": 0.25,
   "troca_segundos": 1,
   "ligada": true
- }
+ },
+ "npc_velocidade": 22,
+ "npc_para_perto_px": 24
 }

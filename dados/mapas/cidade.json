@@ -1,0 +1,256 @@
+{
+ "nome": "Cidade",
+ "colunas": 30,
+ "linhas": 20,
+ "semente_grama": 11,
+ "chance_flores": 0.06,
+ "agua": [],
+ "caminho": [
+  [
+   0,
+   8,
+   29,
+   9
+  ],
+  [
+   9,
+   11,
+   20,
+   16
+  ],
+  [
+   14,
+   10,
+   15,
+   19
+  ],
+  [
+   0,
+   13,
+   8,
+   14
+  ],
+  [
+   21,
+   13,
+   29,
+   14
+  ]
+ ],
+ "solo_arado": [],
+ "ponte": [],
+ "objetos": [
+  {
+   "img": "objetos/cidade/loja_padaria.png",
+   "x": 16,
+   "base": 128,
+   "porta": "padaria"
+  },
+  {
+   "img": "objetos/cidade/loja_mercado.png",
+   "x": 184,
+   "base": 128,
+   "porta": "mercado"
+  },
+  {
+   "img": "objetos/cidade/loja_roupas.png",
+   "x": 352,
+   "base": 128,
+   "porta": "roupas"
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 136,
+   "base": 122
+  },
+  {
+   "img": "objetos/arvore.png",
+   "x": 296,
+   "base": 122
+  },
+  {
+   "img": "objetos/cidade/chafariz.png",
+   "x": 216,
+   "base": 240
+  },
+  {
+   "img": "objetos/cidade/banco.png",
+   "x": 168,
+   "base": 204
+  },
+  {
+   "img": "objetos/cidade/banco.png",
+   "x": 280,
+   "base": 204
+  },
+  {
+   "img": "objetos/cidade/canteiro.png",
+   "x": 168,
+   "base": 266
+  },
+  {
+   "img": "objetos/cidade/canteiro.png",
+   "x": 280,
+   "base": 266
+  },
+  {
+   "img": "objetos/cidade/poste.png",
+   "x": 146,
+   "base": 196
+  },
+  {
+   "img": "objetos/cidade/poste.png",
+   "x": 322,
+   "base": 196
+  },
+  {
+   "img": "objetos/cidade/poste.png",
+   "x": 146,
+   "base": 270
+  },
+  {
+   "img": "objetos/cidade/poste.png",
+   "x": 322,
+   "base": 270
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": -20,
+   "base": 214
+  },
+  {
+   "img": "objetos/arvore.png",
+   "x": -20,
+   "base": 316
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 28,
+   "base": 316
+  },
+  {
+   "img": "objetos/arvore.png",
+   "x": 76,
+   "base": 316
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 452,
+   "base": 214
+  },
+  {
+   "img": "objetos/arvore.png",
+   "x": 452,
+   "base": 316
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 404,
+   "base": 316
+  },
+  {
+   "img": "objetos/arvore.png",
+   "x": 356,
+   "base": 316
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 96,
+   "base": 250
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 48,
+   "base": 262
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 384,
+   "base": 250
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 420,
+   "base": 262
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 120,
+   "base": 300
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 336,
+   "base": 300
+  },
+  {
+   "img": "objetos/pedra.png",
+   "x": 60,
+   "base": 200
+  },
+  {
+   "img": "objetos/pedra.png",
+   "x": 410,
+   "base": 190
+  }
+ ],
+ "npcs": [
+  {
+   "id": "padeiro",
+   "sprite": "personagens/npcs/padeiro.png",
+   "x": 72,
+   "y": 150,
+   "direcao": "baixo",
+   "passeio": [
+    24,
+    138,
+    96,
+    20
+   ]
+  },
+  {
+   "id": "dona_rosa",
+   "sprite": "personagens/npcs/dona_rosa.png",
+   "x": 408,
+   "y": 150,
+   "direcao": "baixo",
+   "passeio": [
+    360,
+    138,
+    96,
+    20
+   ]
+  },
+  {
+   "id": "seu_ze",
+   "sprite": "personagens/npcs/seu_ze.png",
+   "x": 200,
+   "y": 225,
+   "direcao": "baixo",
+   "passeio": [
+    152,
+    212,
+    170,
+    48
+   ]
+  }
+ ],
+ "pontos_itens": [],
+ "jogador": {
+  "sprite": "personagens/jogador/menino_azul_jeans_chapeu.png",
+  "x": 240,
+  "y": 296,
+  "direcao": "cima"
+ },
+ "saidas": [
+  {
+   "area": [
+    224,
+    312,
+    32,
+    8
+   ],
+   "destino": "brasil"
+  }
+ ]
+}

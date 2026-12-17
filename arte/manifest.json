@@ -3160,6 +3160,85 @@
     "largura": 140,
     "altura": 135
    }
+  },
+  "objetos/cidade/loja_padaria.png": {
+   "tamanho": [
+    112,
+    100
+   ],
+   "tipo": "objeto",
+   "porta_x": 56,
+   "porta_largura": 16,
+   "obs": "fachada de comércio; porta no x indicado (centro)"
+  },
+  "objetos/cidade/loja_mercado.png": {
+   "tamanho": [
+    112,
+    100
+   ],
+   "tipo": "objeto",
+   "porta_x": 56,
+   "porta_largura": 16,
+   "obs": "fachada de comércio; porta no x indicado (centro)"
+  },
+  "objetos/cidade/loja_roupas.png": {
+   "tamanho": [
+    112,
+    100
+   ],
+   "tipo": "objeto",
+   "porta_x": 56,
+   "porta_largura": 16,
+   "obs": "fachada de comércio; porta no x indicado (centro)"
+  },
+  "objetos/cidade/chafariz.png": {
+   "tamanho": [
+    48,
+    40
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/cidade/poste.png": {
+   "tamanho": [
+    12,
+    40
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/cidade/banco.png": {
+   "tamanho": [
+    32,
+    20
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/cidade/canteiro.png": {
+   "tamanho": [
+    32,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "ui/retrato_seu_ze.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
+  },
+  "ui/retrato_dona_rosa.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
+  },
+  "ui/retrato_padeiro.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
   }
  },
  "audio": {

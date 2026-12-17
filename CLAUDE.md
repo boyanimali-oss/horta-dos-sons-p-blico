@@ -43,3 +43,9 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 ## Pastas que não devem ser alteradas à toa
 - `model/`, `ort/`, `ipa.json`: modelo de fonemas e onnxruntime-web (arquivos grandes, licenças no README).
 - `arte/`: arte original do David. Só mudar a pedido dele.
+
+## Cidade dos NPCs (etapa 12)
+- Mapa `dados/mapas/cidade.json`; entra pelo ícone da cidade no mapa do Brasil, sai pela rua de baixo (volta ao mapa).
+- Arte gerada por `arte/fonte_geradora/cidade.py` (fachadas em `objetos/cidade/`, porta_x no manifest; retratos dos NPCs).
+- NPC com `passeio` [x,y,l,a] anda sozinho na área e para quando o jogador chega perto. Falas em `dados/npcs.json` (conversas em ordem).
+- Objeto com `porta` cria área de interação na porta; por enquanto mostra "Em breve!".

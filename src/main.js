@@ -23,7 +23,8 @@ const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textos
   ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino', 'telas', 'historia', 'fala', 'ia'].map(n => carregarJSON(`dados/${n}.json`)));
 const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
-const retratos = Object.values(personagens).map(p => p.retrato).filter(Boolean);
+const npcsCidade = await carregarJSON('dados/npcs.json');
+const retratos = [...Object.values(personagens), ...Object.values(npcsCidade.npcs)].map(p => p.retrato).filter(Boolean);
 await Promise.all([
   carregarImagens([...IMAGENS_PAINEL, ...IMAGENS_FONTE, ...IMAGENS_HUD, ...IMAGENS_DIALOGO, ...retratos, ...imagensItens]),
   carregarFonteLonga(ui.fonte_longa),
@@ -202,7 +203,27 @@ async function pegarItem(o) {
 function usar(o) {
   if (o.acao.tipo === 'dialogo') abrirDialogo(o.acao.id);
   else if (o.acao.tipo === 'npc' && o.acao.id === 'tio_david') falarComTioDavid();
+  else if (o.acao.tipo === 'npc' && npcsCidade.npcs[o.acao.id]) falarComNpc(o.acao.id);
+  else if (o.acao.tipo === 'porta') portaFechada(o.acao.id);
   else if (o.acao.tipo === 'item') pegarItem(o);
+}
+
+// ---- cidade dos NPCs (Etapa 12): conversas em dados/npcs.json, uma de cada vez, em ordem ----
+const conversasVistas = {};
+async function falarComNpc(id) {
+  const n = npcsCidade.npcs[id];
+  const k = (conversasVistas[id] = (conversasVistas[id] ?? -1) + 1) % n.conversas.length;
+  cena.virarNpc?.(id);
+  cena.pausado = true;
+  const nome = estado.perfil?.nome || '';
+  await dialogo.abrir({ nome: n.nome, retrato: n.retrato,
+    falas: n.conversas[k].map(t => ({ texto: preencher(t, { nome }).replace(/, !/g, '!').replace(/ ,/g, ',') })) });
+  cena.pausado = false;
+}
+async function portaFechada(id) {
+  cena.pausado = true;
+  await dialogo.abrir({ nome: npcsCidade.lojas[id] || '', retrato: null, falas: [{ texto: npcsCidade.porta_fechada }] });
+  cena.pausado = false;
 }
 
 const INTERAGIR = ['Space', 'Enter', 'KeyE'];
@@ -291,7 +312,7 @@ async function irAoMapa(nome, [x, y, direcao]) {
 function saiu(saida) {
   if (dialogo.aberto || indo) return;
   cena.pausado = true;
-  if (saida.destino === 'brasil') abrirMapaBrasil(saida);
+  if (saida.destino === 'brasil') abrirMapaBrasil(cena.nome === 'corredor' ? saida : null);
   else irAoMapa(saida.destino, saida.chegada);
 }
 // ---- mapa do Brasil (Etapa 11): pinos das crianças, visita só para olhar e a cidade dos NPCs ----
@@ -301,9 +322,9 @@ async function abrirMapaBrasil(saida) {
   const [cfgBrasil, exemplo] = await Promise.all([carregarJSON('dados/brasil.json'), carregarJSON('dados/jogadores_exemplo.json')]);
   mapaBrasil = await criarMapaBrasil(tela, ui, telas, cfgBrasil, {
     perfil: estado.perfil, jogadores: exemplo.jogadores,
-    aoVoltar: () => irAoMapa('corredor', voltaDoMapa.chegada),
+    aoVoltar: () => irAoMapa('corredor', voltaDoMapa?.chegada || cfgBrasil.volta_corredor),
     aoVisitar: visitar,
-    aoCidade: () => irPara(telaTemporaria(telas.cidade_temporaria.linhas, () => irPara(mapaBrasil))),
+    aoCidade: () => irAoMapa('cidade', cfgBrasil.cidade_npcs.chegada),
   });
   irPara(mapaBrasil);
 }
