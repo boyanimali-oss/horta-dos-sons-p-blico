@@ -111,7 +111,32 @@
   "texto_y": 163,
   "pisca_segundos": 0.5,
   "cor_texto": "#ffffff",
-  "cor_contorno": "#2b1d14"
+  "cor_contorno": "#2b1d14",
+  "novo_jogo": {
+   "botao": [
+    126,
+    161,
+    68,
+    15
+   ],
+   "cor_botao": "#c8783c",
+   "confirmar": [
+    50,
+    58,
+    220,
+    62
+   ],
+   "botao_confirmar": [
+    44,
+    16
+   ],
+   "cor_painel": "#ffffff",
+   "cor_sim": "#d0583c",
+   "cor_nao": "#78be5a",
+   "cor_desligado": "#b8b0a0",
+   "sombra": "rgba(0,0,0,0.45)",
+   "texto_continuar_y": 149
+  }
  },
  "transicao_segundos": 0.35,
  "cinematica": {

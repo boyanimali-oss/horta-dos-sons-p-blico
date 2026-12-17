@@ -14,6 +14,7 @@ import { IMAGENS_PAINEL } from './ui/painel.js';
 import { IMAGENS_FONTE, carregarFonteLonga } from './ui/fonte.js';
 import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
+import { abrirArmazem } from './motor/salvar.js';
 
 const manifest = await carregarManifest();
 const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textosFala, cfgIA] = await Promise.all(
@@ -221,7 +222,43 @@ async function comecarSelecao() {
   });
   irPara(sel);
 }
-const titulo = await criarTitulo(tela, ui, telas, comecarHistoria);
+// ---- salvamento automático: perfil, moedas, bolsa, rodada (itens no mapa) e posição ----
+const armazem = await abrirArmazem(jogo.chave_salvamento);
+let jogoSalvo = await armazem.ler();
+if (jogoSalvo?.versao !== 1 || !jogoSalvo.perfil) jogoSalvo = null;
+function fotografia() {
+  const j = cena.jogador;
+  return {
+    versao: 1, perfil: estado.perfil, moedas: estado.moedas, bolsa: [...estado.bolsa],
+    fonema: estado.fonema, rodada: estado.rodada,
+    itens: cena.itens.map(i => ({ item: i.item, pos: i.pos })),
+    jogador: { x: Math.round(j.x), y: Math.round(j.y), direcao: j.direcao },
+  };
+}
+function salvarAgora() {
+  if (estado.perfil && !cena.emCena && atual === modoFazenda) armazem.gravar(fotografia());
+}
+setInterval(salvarAgora, jogo.salvar_a_cada_segundos * 1000);
+addEventListener('pagehide', salvarAgora);
+addEventListener('visibilitychange', () => { if (document.hidden) salvarAgora(); });
+
+async function continuarJogo() {
+  const s = jogoSalvo;
+  Object.assign(estado, { perfil: s.perfil, moedas: s.moedas, bolsa: s.bolsa, fonema: s.fonema, rodada: s.rodada, selecionado: 0 });
+  await cena.trocarJogador(s.perfil.sprite);
+  cena.posicionarJogador(s.jogador.x, s.jogador.y, s.jogador.direcao);
+  const palavras = fonemas.fonemas.flatMap(f => f.palavras);
+  cena.espalharItens((s.itens || []).map(i => ({ ...palavras.find(p => p.item === i.item), pos: i.pos })).filter(i => i.item));
+  irPara(modoFazenda);
+}
+async function novoJogo() {
+  await armazem.apagar();
+  jogoSalvo = null;
+  Object.assign(estado, structuredClone(jogo.estado_inicial), { selecionado: 0, fonema: null, rodada: null, perfil: null });
+  cena.reiniciar();
+}
+const titulo = await criarTitulo(tela, ui, telas, () => (jogoSalvo ? continuarJogo() : comecarHistoria()),
+  { temJogo: !!jogoSalvo, aoNovoJogo: novoJogo });
 atual = titulo;
 
 entrada.aoApertar(code => { if (!indo) atual.tecla(code); });
@@ -229,7 +266,7 @@ entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(
 addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 cena.pausado = true;
 
-window.__jogo = { cena, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
+window.__jogo = { armazem, fotografia, cena, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {

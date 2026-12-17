@@ -14,5 +14,7 @@
   ]
  },
  "rigor": "medio",
- "rigor_engracado": "leve"
+ "rigor_engracado": "leve",
+ "chave_salvamento": "fazenda_dos_fonemas",
+ "salvar_a_cada_segundos": 2
 }

@@ -1,6 +1,14 @@
 {
  "titulo": {
-  "aperte": "APERTE ENTER PARA COMEÇAR"
+  "aperte": "APERTE ENTER PARA COMEÇAR",
+  "continuar": "APERTE ENTER PARA CONTINUAR",
+  "novo_jogo": "NOVO JOGO",
+  "confirmar": [
+   "COMEÇAR UM NOVO JOGO?",
+   "O JOGO SALVO VAI SER APAGADO."
+  ],
+  "sim": "SIM",
+  "nao": "NÃO"
  },
  "selecao": {
   "titulo": "ESCOLHA SEU FAZENDEIRO",

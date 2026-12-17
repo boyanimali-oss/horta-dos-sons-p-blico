@@ -93,10 +93,11 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
       .filter(p => livre(p.x, p.y) && Math.hypot(p.x - jogador.x, p.y - jogador.y) > T * 3);
     for (let i = pontos.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [pontos[i], pontos[k]] = [pontos[k], pontos[i]]; }
     itens = lista.map((it, n) => {
-      const p = pontos[n % pontos.length];
+      // item salvo volta no mesmo lugar
+      const p = it.pos ? { x: it.pos[0], y: it.pos[1] } : pontos[n % pontos.length];
       const [w, h] = info(it.item).tamanho;
       return {
-        ...it, x: p.x - w / 2, w, h, topo: p.y - h, pes: p.y, caixa: null, acao: { tipo: 'item' },
+        ...it, pos: [p.x, p.y], x: p.x - w / 2, w, h, topo: p.y - h, pes: p.y, caixa: null, acao: { tipo: 'item' },
         desenhar(ctx, cx, cy, t) {
           ctx.drawImage(img(it.item), Math.round(this.x - cx), Math.round(this.topo - cy));
           const [qw, qh] = brilho.quadro, q = Math.floor(t * ui.brilho_fps + n) % brilho.quadros;
@@ -216,7 +217,10 @@ export async function criarFazenda(tela, jogo, manifest, ui) {
     async trocarJogador(sprite) {
       await carregarImagens([sprite]);
       jogador = criarPersonagem(sprite, jogador.x, jogador.y, jogador.direcao);
-    }, chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
+    },
+    posicionarJogador(x, y, direcao) { jogador.x = x; jogador.y = y; if (direcao) jogador.direcao = direcao; seguirCamera(); },
+    reiniciar() { itens = []; festa = null; this.posicionarJogador(j.x, j.y, j.direcao); },
+    chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
     set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },
