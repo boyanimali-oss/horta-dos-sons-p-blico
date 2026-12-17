@@ -1,0 +1,14 @@
+{
+ "tio_david": {
+  "nome": "Tio David",
+  "retrato": "ui/retrato_tio_david.png"
+ },
+ "narrador": {
+  "nome": "",
+  "retrato": null
+ },
+ "pai": {
+  "nome": "Pai",
+  "retrato": "ui/retrato_pai.png"
+ }
+}

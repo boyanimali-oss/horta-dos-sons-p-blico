@@ -1,0 +1,80 @@
+{
+ "_sobre": "Posições e cores da interface, em pixels da resolução base (320x180). Medidas das imagens vêm do manifest.",
+ "cores": {
+  "texto": "#3c2818",
+  "nome": "#5a2814",
+  "etiqueta": "#fad66e",
+  "botao": "#fff8e2",
+  "botao_selecionado": "#ffe278"
+ },
+ "fonte_longa": {
+  "familia": "Pixelify Sans",
+  "arquivo": "fontes/PixelifySans-400.woff2",
+  "tamanho": 10,
+  "altura_linha": 11
+ },
+ "moedas": {
+  "painel": [
+   -66,
+   4,
+   62,
+   20
+  ],
+  "icone": [
+   -63,
+   6
+  ],
+  "texto": [
+   -44,
+   9
+  ]
+ },
+ "bolsa": {
+  "slots": 5,
+  "distancia_fundo": 26,
+  "espaco": 2,
+  "item": [
+   3,
+   3
+  ]
+ },
+ "dialogo": {
+  "caixa": [
+   10,
+   92,
+   300,
+   62
+  ],
+  "retrato": [
+   16,
+   95
+  ],
+  "etiqueta": [
+   16,
+   80,
+   62,
+   18
+  ],
+  "texto": [
+   78,
+   100
+  ],
+  "largura_texto": 222,
+  "linhas_max": 4,
+  "botao_altura": 18,
+  "botao_largura_min": 36,
+  "botao_espaco": 4,
+  "botao_folga": 12,
+  "letras_por_segundo": 40,
+  "seta": [
+   294,
+   140
+  ]
+ },
+ "dica_interagir": {
+  "acima_do_objeto": 4,
+  "texto": "ESPAÇO",
+  "ponta_tecla": 4,
+  "texto_y": 2
+ }
+}

@@ -413,12 +413,14 @@
   {
    "img": "objetos/caixa_correio_com_carta.png",
    "x": 160,
-   "base": 100
+   "base": 100,
+   "dialogo": "caixa_correio"
   },
   {
    "img": "objetos/placa.png",
    "x": 240,
-   "base": 272
+   "base": 272,
+   "dialogo": "placa_fazenda"
   },
   {
    "img": "objetos/arvore.png",

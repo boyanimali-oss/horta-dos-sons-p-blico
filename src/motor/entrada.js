@@ -34,3 +34,9 @@ export function ligarCliqueDireito(tela, paraMundo) {
 }
 export function alvo() { return alvoClique; }
 export function limparAlvo() { alvoClique = null; }
+
+// Clique esquerdo e movimento do mouse, em pixels da resolução base.
+export function ligarMouse(tela, aoClicar, aoMover) {
+  tela.cv.addEventListener('mousedown', e => { if (e.button === 0) aoClicar(tela.paraBase(e)); });
+  tela.cv.addEventListener('mousemove', e => aoMover(tela.paraBase(e)));
+}

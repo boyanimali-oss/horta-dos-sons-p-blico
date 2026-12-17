@@ -1,0 +1,47 @@
+{
+ "_sobre": "Diálogos do jogo. Cada diálogo tem quem fala (personagens.json) e falas. Uma fala pode ter escolhas; 'depois' diz o diálogo que vem a seguir conforme a escolha.",
+ "placa_fazenda": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Fazenda dos Fonemas. Aqui cada palavrinha bem falada faz a horta crescer!"
+   }
+  ]
+ },
+ "caixa_correio": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Oi! Deixei esta cartinha para você. Estou te esperando aqui na fazenda para treinarmos juntos."
+   },
+   {
+    "texto": "Qual som vamos treinar hoje?",
+    "escolhas": [
+     {
+      "rotulo": "/R/",
+      "valor": "R"
+     },
+     {
+      "rotulo": "/L/",
+      "valor": "L"
+     },
+     {
+      "rotulo": "/S/",
+      "valor": "S"
+     },
+     {
+      "rotulo": "/CH/",
+      "valor": "CH"
+     },
+     {
+      "rotulo": "/LH/",
+      "valor": "LH"
+     }
+    ]
+   },
+   {
+    "texto": "Ótima escolha! Logo, logo eu venho te ensinar o som {escolha}."
+   }
+  ]
+ }
+}

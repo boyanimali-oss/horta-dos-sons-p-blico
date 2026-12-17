@@ -88,5 +88,6 @@
   "_sobre": "retângulo 10x6 centrado nos pés (ASSETS.md §2)",
   "largura": 10,
   "altura": 6
- }
+ },
+ "alcance_interacao": 10
 }

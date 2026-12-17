@@ -2,5 +2,15 @@
  "titulo": "A Fazenda dos Fonemas",
  "velocidade_jogador": 64,
  "agua_troca_ms": 500,
- "mapa_inicial": "fazenda"
+ "mapa_inicial": "fazenda",
+ "estado_inicial": {
+  "moedas": 0,
+  "bolsa": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ]
+ }
 }

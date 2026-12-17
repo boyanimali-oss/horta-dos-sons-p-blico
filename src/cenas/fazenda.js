@@ -3,12 +3,15 @@ import { carregarImagens, carregarJSON, info, img, ancora } from '../motor/asset
 import { criarMapa, IMAGENS_CHAO } from '../motor/mapa.js';
 import { criarPersonagem } from '../motor/personagem.js';
 import * as entrada from '../motor/entrada.js';
+import { escrever, medir } from '../ui/fonte.js';
 
-export async function criarFazenda(tela, jogo, manifest) {
+const DICA = 'ui/tecla_espaco.png';
+
+export async function criarFazenda(tela, jogo, manifest, ui) {
   const dados = await carregarJSON('dados/mapas/' + jogo.mapa_inicial + '.json');
   const colisoes = await carregarJSON('dados/colisoes.json');
   const T = manifest.tile;
-  await carregarImagens([...IMAGENS_CHAO, ...dados.objetos.map(o => o.img), dados.jogador.sprite]);
+  await carregarImagens([...IMAGENS_CHAO, ...dados.objetos.map(o => o.img), dados.jogador.sprite, DICA]);
 
   const mapa = criarMapa(dados, T);
 
@@ -50,9 +53,24 @@ export async function criarFazenda(tela, jogo, manifest) {
   seguirCamera();
   entrada.ligarCliqueDireito(tela, p => ({ x: p.x + cam.x, y: p.y + cam.y }));
 
-  let tempo = 0;
+  // objeto com diálogo mais perto dos pés do jogador, se estiver ao alcance
+  const interagiveis = objetos.filter(o => o.dialogo);
+  function perto() {
+    let melhor = null, dist = colisoes.alcance_interacao;
+    for (const o of interagiveis) {
+      const c = o.caixa || { x: o.x, y: o.topo, w: o.w, h: o.h };
+      const dx = Math.max(c.x - jogador.x, 0, jogador.x - (c.x + c.w));
+      const dy = Math.max(c.y - jogador.y, 0, jogador.y - (c.y + c.h));
+      const d = Math.hypot(dx, dy);
+      if (d <= dist) { dist = d; melhor = o; }
+    }
+    return melhor;
+  }
+
+  let tempo = 0, pausado = false;
   function atualizar(dt) {
     tempo += dt;
+    if (pausado) { jogador.atualizar(dt, false); return; }
     let { x: dx, y: dy } = entrada.direcao();
     const alvo = entrada.alvo();
     if (!dx && !dy && alvo) {
@@ -81,7 +99,23 @@ export async function criarFazenda(tela, jogo, manifest) {
     // y-sort pelos pés
     const lista = [...objetos, jogador].sort((a, b) => a.pes - b.pes);
     for (const s of lista) s.desenhar(ctx, cam.x, cam.y);
+    // dica da tecla Espaço em cima do objeto que dá para usar
+    const o = !pausado && perto();
+    if (o) {
+      // a tecla é esticada no meio (as pontas ficam iguais) para caber a palavra
+      const d = ui.dica_interagir, t = img(DICA), [kw, kh] = info(DICA).tamanho, p = d.ponta_tecla;
+      const w = Math.max(kw, medir(d.texto) + 2 * p + 2);
+      const x = Math.round(o.x + o.w / 2 - w / 2 - cam.x), y = Math.round(o.topo - kh - d.acima_do_objeto - cam.y);
+      ctx.drawImage(t, 0, 0, p, kh, x, y, p, kh);
+      ctx.drawImage(t, p, 0, kw - 2 * p, kh, x + p, y, w - 2 * p, kh);
+      ctx.drawImage(t, kw - p, 0, p, kh, x + w - p, y, p, kh);
+      escrever(ctx, d.texto, x + w / 2, y + d.texto_y, ui.cores.texto, 'centro');
+    }
   }
 
-  return { atualizar, desenhar, jogador, cam, livre, mapa };
+  return {
+    atualizar, desenhar, jogador, cam, livre, mapa, perto,
+    set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },
+    get pausado() { return pausado; },
+  };
 }
