@@ -48,21 +48,7 @@
   "quem": "tio_david",
   "falas": [
    {
-    "texto": "Como se chama isso?",
-    "imagem": "{item}",
-    "so_teclas": true,
-    "escolhas": [
-     {
-      "rotulo": "1 ACERTOU",
-      "valor": "acertou",
-      "tecla": "Digit1"
-     },
-     {
-      "rotulo": "2 DE NOVO",
-      "valor": "de_novo",
-      "tecla": "Digit2"
-     }
-    ]
+    "texto": "Como se chama isso?"
    }
   ]
  },
@@ -77,15 +63,6 @@
    "Uhul! Mais um: {palavra}!"
   ]
  },
- "item_de_novo": {
-  "quem": "tio_david",
-  "imagem": "{item}",
-  "variantes": [
-   "Quase! Vamos tentar de novo? Escute: {palavra}.",
-   "Vamos mais uma vez? {palavra}.",
-   "Tente de novo, com calma: {palavra}."
-  ]
- },
  "entrega_inicio": {
   "quem": "tio_david",
   "falas": [
@@ -98,21 +75,7 @@
   "quem": "tio_david",
   "falas": [
    {
-    "texto": "Como se chama isso?",
-    "imagem": "{item}",
-    "so_teclas": true,
-    "escolhas": [
-     {
-      "rotulo": "1 ACERTOU",
-      "valor": "acertou",
-      "tecla": "Digit1"
-     },
-     {
-      "rotulo": "2 DE NOVO",
-      "valor": "de_novo",
-      "tecla": "Digit2"
-     }
-    ]
+    "texto": "Como se chama isso?"
    }
   ]
  },
@@ -122,15 +85,6 @@
   "variantes": [
    "Isso! {palavra}! Agora vamos treinar essa palavra.",
    "Muito bem, {palavra}! Bora treinar?"
-  ]
- },
- "entrega_de_novo": {
-  "quem": "tio_david",
-  "imagem": "{item}",
-  "variantes": [
-   "Quase! Vamos tentar de novo? Escute: {palavra}.",
-   "Vamos mais uma vez? {palavra}.",
-   "Tente de novo, com calma: {palavra}."
   ]
  },
  "treino_fim_item": {

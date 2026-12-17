@@ -8,7 +8,7 @@ const SETA = 'ui/seta_direita.png';
 const CHEIA = 'ui/estrela_cheia.png', VAZIA = 'ui/estrela_vazia.png', ENGRACADO = 'ui/icone_modo_engracado.png';
 export const IMAGENS_DIALOGO = [SETA, CHEIA, VAZIA, ENGRACADO];
 
-export function criarDialogo(tela, ui) {
+export function criarDialogo(tela, ui, aoMostrar = () => {}) {
   const c = ui.dialogo, cores = ui.cores;
   let atual = null; // { quem, paginas, pagina, letras, escolhas, sel, resolver, tempo }
 
@@ -25,6 +25,10 @@ export function criarDialogo(tela, ui) {
     d.soTeclas = !!fala.so_teclas;   // escolha só pelas teclas/clique (o terapeuta decide)
     d.sel = d.soTeclas ? -1 : 0;
     d.imagem = fala.imagem || null;
+    d.rotulo = fala.rotulo || null;        // nome do objeto, bem pequeno no canto
+    d.travada = !!fala.travada;           // Espaço não avança (o jogo fecha quando a fala é aprovada)
+    d.aoTecla = fala.aoTecla || null;
+    if (!d.mudo && !fala.mudo) aoMostrar(fala);
   }
   const larguraImagem = (im) => info(im).tamanho[0] * c.imagem_escala + c.imagem_espaco;
   const xTexto = d => (d.retrato ? c.texto[0] : c.caixa[0] + 10) + (d.imagem ? larguraImagem(d.imagem) : 0);
@@ -74,6 +78,13 @@ export function criarDialogo(tela, ui) {
 
   return {
     get aberto() { return !!atual; },
+    // troca o texto da fala atual na hora (sem letra por letra e sem falar de novo)
+    trocarTexto(texto) {
+      if (!atual) return;
+      const d = atual, f = d.falas[d.indice];
+      f.texto = texto; d.mudo = true; montarPagina(d); d.mudo = false;
+      d.letras = Infinity;
+    },
     fechar() { if (atual) { const d = atual; atual = null; d.resolver(d.resultado); } },
     // falas: [{texto, escolhas?:[{rotulo, valor}]}]. Devolve a lista de valores escolhidos.
     abrir({ nome = '', retrato = null, falas }) {
@@ -85,6 +96,7 @@ export function criarDialogo(tela, ui) {
     tecla(code) {
       if (!atual) return false;
       const d = atual;
+      if (d.travada) { d.aoTecla?.(code); return true; }
       const prontas = d.escolhas && paginaCompleta(d) && ultimaPagina(d);
       const atalho = prontas && d.escolhas.findIndex(e => e.tecla === code);
       if (prontas && atalho >= 0) { d.sel = atalho; escolher(atalho); }
@@ -98,6 +110,7 @@ export function criarDialogo(tela, ui) {
     clicar(p) {
       if (!atual) return false;
       const b = botoes(atual).find(b => p.x >= b.x && p.x < b.x + b.w && p.y >= b.y && p.y < b.y + b.h);
+      if (atual.travada) { atual.aoTecla?.('Clique'); return true; }
       if (b) { atual.sel = b.i; escolher(b.i); }
       else if (!(atual.escolhas && ultimaPagina(atual) && paginaCompleta(atual))) avancar();
       return true;
@@ -149,8 +162,10 @@ export function criarDialogo(tela, ui) {
         painel(ctx, b.x, b.y, b.w, b.h, b.i === d.sel ? cores.botao_selecionado : cores.botao);
         escrever(ctx, d.escolhas[b.i].rotulo, b.x + b.w / 2, b.y + 6, cores.texto, 'centro');
       }
+      // nome do objeto no canto de baixo, à direita
+      if (d.rotulo) escrever(ctx, d.rotulo, bx + bw - 7 - medir(d.rotulo), by + bh - 12, cores.rotulo);
       // seta piscando quando dá para avançar
-      if (paginaCompleta(d) && !(d.escolhas && ultimaPagina(d)) && Math.floor(d.tempo * 2) % 2 === 0) {
+      if (!d.travada && paginaCompleta(d) && !(d.escolhas && ultimaPagina(d)) && Math.floor(d.tempo * 2) % 2 === 0) {
         const [sw] = info(SETA).tamanho;
         ctx.drawImage(img(SETA), bx + bw - sw - 6, by + bh - sw - 5);
       }

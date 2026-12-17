@@ -6,7 +6,8 @@
   "etiqueta": "#fad66e",
   "botao": "#fff8e2",
   "botao_selecionado": "#ffe278",
-  "texto_moedas": "#fff3b0"
+  "texto_moedas": "#fff3b0",
+  "rotulo": "#8a6a48"
  },
  "fonte_longa": {
   "familia": "Pixelify Sans",
@@ -129,5 +130,13 @@
    145
   ],
   "largura_texto": 280
- }
+ },
+ "voz": {
+  "velocidade": 0.95,
+  "tom": 1.05
+ },
+ "status_ia": [
+  4,
+  4
+ ]
 }

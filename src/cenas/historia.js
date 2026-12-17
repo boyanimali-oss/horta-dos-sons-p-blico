@@ -7,7 +7,7 @@ import { criarCinematica } from './cinematica.js';
 
 const SETA = 'ui/seta_direita.png';
 
-export async function criarHistoria(tela, ui, historia, T, aoFim) {
+export async function criarHistoria(tela, ui, historia, T, aoFim, falar = () => {}) {
   const n = ui.narracao;
   let i = -1, cena = null, letras = 0, linhas = [], tempo = 0, trocando = false;
 
@@ -22,6 +22,7 @@ export async function criarHistoria(tela, ui, historia, T, aoFim) {
     linhas = quebrarLinhas(tela.ctx, cfg.texto, n.largura_texto);
     letras = 0;
     trocando = false;
+    falar(cfg.texto);
   }
   await proxima();
   const total = () => linhas.join('\n').length;

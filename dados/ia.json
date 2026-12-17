@@ -1,0 +1,14 @@
+{
+ "_sobre": "IA de fonemas (só no site com a pasta model/). No Claude esses arquivos não existem e o jogo usa o ditado.",
+ "script": "phon.js",
+ "modelo": [
+  "model/part0",
+  "model/part1",
+  "model/part2",
+  "model/part3"
+ ],
+ "vocab": "model/vocab.json",
+ "ipa": "ipa.json",
+ "ort": "ort/",
+ "tamanho": 357699385
+}

@@ -24,8 +24,13 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 - Controles: setas e WASD para andar, Espaço/Enter para interagir e avançar. Clique direito para andar até o ponto.
 
 ## Fala e terapia
-- A validação da pronúncia usa a IA de fonemas no navegador (`phon.js`, modelo em `model/`, `ipa.json`), com exigência Leve/Médio/Rígido escolhida pelo terapeuta.
-- O terapeuta sempre tem controle manual: tecla 1 = acertou, tecla 2 = tentar de novo, e "Pular palavra" segurando o botão.
+- O jogo **não pergunta** se a criança acertou: ele ouve pelo microfone e só aprova quando a palavra sai certa (pedido do David).
+  - No site com `model/`: IA de fonemas no navegador (`phon.js`), exigência em `dados/jogo.json` (rigor e rigor_engracado).
+  - No Claude: capacidade `dictation` (texto), compara a palavra inteira; precisa de tecla/clique para começar (Espaço).
+  - Código em `src/fala/microfone.js`; frases do microfone em `dados/fala.json`.
+- Tecla 1 escondida: o terapeuta aprova se o microfone falhar. Não mostrar botões de "acertou/errou".
+- Falas dos personagens e narração são ditas pela voz do sistema (`src/fala/voz.js`, speechSynthesis pt-BR).
+- Quando aparece a figura do objeto, o nome dele vai escrito bem pequeno no canto do quadro.
 - Privacidade: online só apelido e cidade da criança, nunca nome completo ou idade.
 
 ## Pastas que não devem ser alteradas à toa

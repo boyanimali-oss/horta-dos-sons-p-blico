@@ -19,7 +19,7 @@ function ctc(lp,T,V,ids){const L=[0];for(const i of ids){L.push(i,0)}const S=L.l
 const PNAME={f:'F',v:'V',s:'S',z:'Z',x:'CH',j:'J',p:'P',b:'B',t:'T',d:'D',k:'C',g:'G',l:'L',L:'LH',r:'R',R:'R forte',C:'R do encontro'};
 function scoreJudge(res,f,pid,rigor){const {W,V:VV,voc}=IPA;const ids=t=>t.map(x=>voc[x]).filter(x=>x!=null);
   const cw=W[f.w];if(!cw)return{ok:true};const c=ctc(res.lp,res.T,res.V,ids(cw));const R=RIGOR[rigor]||RIGOR.medio;
-  let best=-1e30,bw=null,del=false;for(const [nw,t] of (VV[f.w+'|'+pid]||[])){const d=t.length<cw.length;const sc=ctc(res.lp,res.T,res.V,ids(t))-(d?R.md:R.ms);if(sc>best){best=sc;bw=nw;del=d}}
+  let best=-1e30,bw=null,del=false;let VS=VV[f.w+'|'+pid];if(!VS||!VS.length)VS=Object.keys(VV).filter(k=>k.startsWith(f.w+'|')).flatMap(k=>VV[k]);for(const [nw,t] of VS){const d=t.length<cw.length;const sc=ctc(res.lp,res.T,res.V,ids(t))-(d?R.md:R.ms);if(sc>best){best=sc;bw=nw;del=d}}
   const ok=c>=best;
   return{ok,score:+(c-best).toFixed(2),heard:ok?f.w:bw,feedback:ok?'':(del?`Faltou o som ${PNAME[pid]}. Ouvi parecido com “${bw}”.`:`Ouvi parecido com “${bw}”. Capricha no som ${PNAME[pid]}!`)}}
 

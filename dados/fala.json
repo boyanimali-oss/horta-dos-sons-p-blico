@@ -1,0 +1,20 @@
+{
+ "_sobre": "Frases do microfone (o que aparece embaixo da pergunta enquanto o jogo ouve a criança).",
+ "pode_falar": "Pode falar!",
+ "ouvindo": "Estou ouvindo...",
+ "pensando": "Deixa eu ver...",
+ "aperte": "Aperte ESPAÇO e fale.",
+ "nao_ouvi": [
+  "Não ouvi nada. Fale mais pertinho!",
+  "Hum, não escutei. Vamos de novo?"
+ ],
+ "quase": [
+  "Quase! Vamos tentar de novo?",
+  "Foi perto! Mais uma vez.",
+  "Capricha no som! De novo."
+ ],
+ "sem_mic": "Sem microfone aqui. Terapeuta: aperte 1 quando a criança acertar.",
+ "sem_permissao": "Preciso do microfone. Libere no navegador e aperte ESPAÇO.",
+ "preparando": "PREPARANDO O OUVIDO {p}%",
+ "pronto": "OUVIDO PRONTO"
+}

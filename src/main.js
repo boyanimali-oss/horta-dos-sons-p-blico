@@ -5,14 +5,18 @@ import * as entrada from './motor/entrada.js';
 import { criarFazenda } from './cenas/fazenda.js';
 import { criarTitulo } from './cenas/titulo.js';
 import { criarHistoria } from './cenas/historia.js';
+import * as voz from './fala/voz.js';
+import { calar } from './fala/voz.js';
+import * as mic from './fala/microfone.js';
+import { escrever } from './ui/fonte.js';
 import { IMAGENS_PAINEL } from './ui/painel.js';
 import { IMAGENS_FONTE, carregarFonteLonga } from './ui/fonte.js';
 import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
 
 const manifest = await carregarManifest();
-const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia] = await Promise.all(
-  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino', 'telas', 'historia'].map(n => carregarJSON(`dados/${n}.json`)));
+const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textosFala, cfgIA] = await Promise.all(
+  ['jogo', 'ui', 'dialogos', 'personagens', 'fonemas', 'treino', 'telas', 'historia', 'fala', 'ia'].map(n => carregarJSON(`dados/${n}.json`)));
 const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
 const retratos = Object.values(personagens).map(p => p.retrato).filter(Boolean);
@@ -25,7 +29,14 @@ const tela = criarTela(manifest.resolucao_base, document.getElementById('jogo'))
 const estado = { ...structuredClone(jogo.estado_inicial), selecionado: 0, fonema: null, rodada: null };
 const cena = await criarFazenda(tela, jogo, manifest, ui);
 const hud = criarHud(tela, ui, estado);
-const dialogo = criarDialogo(tela, ui);
+const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.texto));
+voz.configurarVoz(ui.voz);
+// IA de fonemas: só carrega se o site tiver o modelo
+let statusIA = '';
+mic.prepararIA(cfgIA, st => {
+  if (st.state === 'loading' && st.total) statusIA = preencher(textosFala.preparando, { p: Math.round((st.got / st.total) * 100) });
+  else if (st.state === 'ready') { statusIA = textosFala.pronto; setTimeout(() => { statusIA = ''; }, 3000); }
+}).catch(() => {});
 
 // Monta as falas de um diálogo do JSON: troca {variáveis}, sorteia uma variante
 // e transforma escolhas: "fonemas" nos botões de cada fonema.
@@ -48,7 +59,7 @@ async function abrirDialogo(id, vars = {}) {
   return escolhas;
 }
 
-// ---- jogo de fonemas: Tio David, busca dos objetos e confirmação manual ----
+// ---- jogo de fonemas: Tio David e busca dos objetos ----
 async function falarComTioDavid() {
   const r = estado.rodada;
   if (!r) {
@@ -66,40 +77,74 @@ async function falarComTioDavid() {
   }
 }
 
-// ---- entrega e treino DTTC ----
+// ---- microfone: o jogo ouve e só aprova quando a palavra sai certa ----
 const sortear = l => l[Math.floor(Math.random() * l.length)];
 const embaralhar = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
-const BOTOES_TERAPEUTA = dialogos.item_pergunta.falas[0].escolhas;
+const fonemaAtual = () => fonemas.fonemas.find(f => f.id === estado.fonema) || {};
 
-// uma repetição: mostra a palavra, estrelas e espera a tecla 1 ou 2 do terapeuta
-async function repeticao(vars, linha2, cheias, engracado) {
-  const p = personagens.tio_david;
-  cena.pausado = true;
-  const [r] = await dialogo.abrir({ nome: p.nome, retrato: p.retrato, falas: [{
-    texto: preencher(treino.fale, vars) + '\n' + preencher(linha2, vars), imagem: vars.item, instantaneo: true,
-    so_teclas: true, escolhas_no_topo: true, escolhas: BOTOES_TERAPEUTA,
-    treino: { cheias, total: treino.repeticoes, engracado },
-  }] });
-  cena.pausado = false;
-  return r;
+// Abre a fala travada com a figura, fala a frase e ouve até a criança acertar.
+// O terapeuta pode aprovar em segredo com a tecla 1 (não aparece pergunta na tela).
+function ouvirAteAcertar(vars, { texto, falar, treinoInfo, rigor }) {
+  return new Promise(resolver => {
+    const p = personagens.tio_david;
+    let ouvindo = false, acabou = false;
+    const com = status => texto + (status ? '\n' + status : '');
+    const status = t => dialogo.trocarTexto(com(t));
+    const terminar = () => { if (acabou) return; acabou = true; calar(); dialogo.fechar(); resolver(true); };
+    const esperarVez = () => { if (mic.automatico()) tentar(); else status(mic.modo() ? textosFala.aperte : textosFala.sem_mic); };
+    // no modo ditado, tentar() roda dentro do evento da tecla (o navegador exige)
+    function tentar() {
+      if (ouvindo || acabou) return;
+      if (!mic.modo()) { status(textosFala.sem_mic); return; }
+      ouvindo = true;
+      status(mic.automatico() ? textosFala.pode_falar : textosFala.ouvindo);
+      mic.ouvir(vars.palavra, {
+        pid: fonemaAtual().pid, rigor,
+        aoEstado: e => { if (e === 'thinking') status(textosFala.pensando); if (e === 'listening') status(textosFala.ouvindo); },
+      }).then(r => {
+        ouvindo = false;
+        if (acabou) return;
+        if (!r) return status(textosFala.sem_mic);
+        if (r.ok) return terminar();
+        if (r.erro) return status(/not_granted|Permission|NotAllowed/i.test(r.erro) ? textosFala.sem_permissao : textosFala.aperte);
+        const m = r.vazio ? sortear(textosFala.nao_ouvi) : (r.dica || sortear(textosFala.quase));
+        status(m);
+        voz.falar(m + (r.vazio ? '' : ' ' + vars.palavra)).then(() => { if (!acabou) esperarVez(); });
+      }).catch(() => { ouvindo = false; if (!acabou) status(textosFala.sem_permissao); });
+    }
+    cena.pausado = true;
+    dialogo.abrir({ nome: p.nome, retrato: p.retrato, falas: [{
+      texto: com(''), imagem: vars.item, rotulo: vars.palavra, instantaneo: true, travada: true, mudo: true,
+      treino: treinoInfo || null,
+      aoTecla: code => {
+        if (code === 'Digit1' || code === 'Numpad1') terminar();
+        else if ((code === 'Space' || code === 'Enter' || code === 'Clique') && !mic.automatico()) tentar();
+      },
+    }] }).then(() => { cena.pausado = false; });
+    voz.falar(falar ?? texto).then(() => { if (!acabou) esperarVez(); });
+  });
 }
 
-// um bloco de 10 repetições = uma tarefa (+moedas)
+// ---- entrega e treino DTTC ----
 async function blocoDeRepeticoes(vars, engracado) {
   const jeitos = embaralhar(treino.jeitos);
   const linhaDoJeito = n => preencher(treino.jeito, { jeito: jeitos[n % jeitos.length] });
   let cheias = 0, linha2 = engracado ? linhaDoJeito(0) : treino.inicio_normal;
   while (cheias < treino.repeticoes) {
-    const r = await repeticao(vars, linha2, cheias, engracado);
-    if (r === 'acertou') {
-      cheias++;
-      linha2 = engracado ? linhaDoJeito(cheias) : sortear(treino.acerto);
-    } else {
-      linha2 = sortear(treino.erro);
-    }
+    const texto = preencher(treino.fale, vars) + '\n' + preencher(linha2, vars);
+    await ouvirAteAcertar(vars, {
+      texto, falar: preencher(linha2, vars) + ' ' + vars.palavra,
+      treinoInfo: { cheias, total: treino.repeticoes, engracado },
+      rigor: engracado ? jogo.rigor_engracado : jogo.rigor,
+    });
+    cheias++;
+    linha2 = engracado ? linhaDoJeito(cheias) : sortear(treino.acerto);
   }
-  // tela cheia de estrelas por um instante, e a moeda voa da figura até o contador
-  const fim = repeticao(vars, sortear(treino.acerto), cheias, engracado);
+  // estrelas cheias por um instante, e a moeda voa da figura até o contador
+  const p = personagens.tio_david;
+  const fim = dialogo.abrir({ nome: p.nome, retrato: p.retrato, falas: [{
+    texto: preencher(treino.fale, vars) + '\n' + sortear(treino.acerto), imagem: vars.item, rotulo: vars.palavra,
+    instantaneo: true, travada: true, treino: { cheias, total: treino.repeticoes, engracado } }] });
   const c = ui.dialogo;
   await hud.voarMoeda({ x: c.texto[0] + 8, y: c.caixa[1] + c.caixa[3] / 2 - 8 }, treino.moedas_por_tarefa);
   dialogo.fechar();
@@ -114,16 +159,11 @@ async function entregarETreinar() {
     estado.selecionado = i;
     const palavra = fonemas.fonemas.flatMap(f => f.palavras).find(p => p.item === item).palavra;
     const vars = { item, palavra };
-    // o Tio David pergunta o nome até a criança acertar
-    for (;;) {
-      const [r] = await abrirDialogo('entrega_pergunta', vars);
-      if (r === 'acertou') break;
-      await abrirDialogo('entrega_de_novo', vars);
-    }
+    await ouvirAteAcertar(vars, { texto: dialogos.entrega_pergunta.falas[0].texto, rigor: jogo.rigor });
     await abrirDialogo('entrega_acertou', vars);
     await blocoDeRepeticoes(vars, false);
     await dialogo.abrir({ nome: personagens.tio_david.nome, retrato: personagens.tio_david.retrato,
-      falas: [{ texto: preencher(treino.inicio_engracado, vars), imagem: item }] });
+      falas: [{ texto: preencher(treino.inicio_engracado, vars), imagem: item, rotulo: palavra }] });
     await blocoDeRepeticoes(vars, true);
     await abrirDialogo('treino_fim_item', vars);
     estado.bolsa[i] = null; // o item foi entregue ao Tio David
@@ -135,15 +175,11 @@ async function entregarETreinar() {
 }
 async function pegarItem(o) {
   const vars = { item: o.item, palavra: o.palavra };
-  const [r] = await abrirDialogo('item_pergunta', vars);
-  if (r === 'acertou') {
-    const vaga = estado.bolsa.indexOf(null);
-    if (vaga >= 0) estado.bolsa[vaga] = o.item;
-    cena.removerItem(o);
-    await abrirDialogo('item_acertou', vars);
-  } else {
-    await abrirDialogo('item_de_novo', vars);
-  }
+  await ouvirAteAcertar(vars, { texto: dialogos.item_pergunta.falas[0].texto, rigor: jogo.rigor });
+  const vaga = estado.bolsa.indexOf(null);
+  if (vaga >= 0) estado.bolsa[vaga] = o.item;
+  cena.removerItem(o);
+  await abrirDialogo('item_acertou', vars);
 }
 function usar(o) {
   if (o.acao.tipo === 'dialogo') abrirDialogo(o.acao.id);
@@ -156,7 +192,10 @@ const INTERAGIR = ['Space', 'Enter', 'KeyE'];
 // modo fazenda: mapa + HUD + diálogo
 const modoFazenda = {
   atualizar(dt) { cena.atualizar(dt); hud.atualizar(dt); dialogo.atualizar(dt); },
-  desenhar(ctx) { cena.desenhar(ctx); hud.desenhar(ctx); dialogo.desenhar(ctx); hud.desenharPorCima(ctx); },
+  desenhar(ctx) {
+    cena.desenhar(ctx); hud.desenhar(ctx); dialogo.desenhar(ctx); hud.desenharPorCima(ctx);
+    if (statusIA) escrever(ctx, statusIA, ui.status_ia[0], ui.status_ia[1], ui.cores.texto_moedas);
+  },
   tecla(code) {
     if (dialogo.tecla(code)) return;
     if (INTERAGIR.includes(code)) { const o = cena.perto(); if (o) usar(o); }
@@ -169,7 +208,7 @@ const modoFazenda = {
 let atual = null, proxima = null, escuro = 1, indo = false;
 function irPara(modo) { proxima = modo; indo = true; }
 async function comecarHistoria() {
-  const h = await criarHistoria(tela, ui, historia, manifest.tile, () => irPara(modoFazenda));
+  const h = await criarHistoria(tela, ui, historia, manifest.tile, () => { calar(); irPara(modoFazenda); }, t => voz.falar(t));
   irPara(h);
 }
 const titulo = await criarTitulo(tela, ui, telas, comecarHistoria);

@@ -31,7 +31,8 @@
      "palavra": "pá",
      "tem_o_som": false
     }
-   ]
+   ],
+   "pid": "r"
   },
   {
    "id": "L",
@@ -63,7 +64,8 @@
      "palavra": "ovo",
      "tem_o_som": false
     }
-   ]
+   ],
+   "pid": "l"
   },
   {
    "id": "S",
@@ -95,7 +97,8 @@
      "palavra": "pá",
      "tem_o_som": false
     }
-   ]
+   ],
+   "pid": "s"
   },
   {
    "id": "CH",
@@ -127,7 +130,8 @@
      "palavra": "balde",
      "tem_o_som": false
     }
-   ]
+   ],
+   "pid": "x"
   },
   {
    "id": "LH",
@@ -159,7 +163,8 @@
      "palavra": "maçã",
      "tem_o_som": false
     }
-   ]
+   ],
+   "pid": "L"
   }
  ]
 }
