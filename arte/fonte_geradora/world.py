@@ -542,7 +542,8 @@ def item(name):
     g, pal = ITEMS[name]
     w = max(len(r) for r in g)
     g = [r.ljust(w, ".") for r in g]
-    return render(pad(g, 16, 16, 2), pal)
+    from pixlib import render2
+    return render2(pad(g, 16, 16, 2), pal)
 
 
 ITEM_NAMES = ["maca", "banana", "uva", "cenoura", "milho", "ovo", "peixe", "chave", "balde", "pa", "sino", "bola"]

@@ -37,7 +37,7 @@ export function img(caminho) {
 export function ancora(caminho) {
   const i = info(caminho);
   const [w, h] = i.quadro || i.tamanho;
-  return i.ancora_pes || i.ancora || [w / 2, h];
+  return i.ancora_pes || i.ancora_base || i.ancora || [w / 2, h];
 }
 
 export async function carregarJSON(url) {

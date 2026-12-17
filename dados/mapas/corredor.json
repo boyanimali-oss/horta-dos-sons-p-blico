@@ -18,283 +18,283 @@
  "objetos": [
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": -36,
-   "base": 74
+   "x": -46,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": -24,
-   "base": 166
+   "x": -30,
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": -6,
-   "base": 74
+   "x": -14,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 6,
-   "base": 166
+   "x": 2,
+   "base": 178
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 24,
-   "base": 74
+   "x": 18,
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 36,
-   "base": 166
+   "x": 34,
+   "base": 178
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 54,
-   "base": 74
+   "x": 50,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
    "x": 66,
-   "base": 166
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 84,
-   "base": 74
+   "x": 82,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 96,
-   "base": 166
+   "x": 98,
+   "base": 178
   },
   {
    "img": "objetos/arvore_laranjeira.png",
    "x": 114,
-   "base": 74
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 126,
-   "base": 166
+   "x": 130,
+   "base": 178
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 144,
-   "base": 74
+   "x": 146,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 156,
-   "base": 166
+   "x": 162,
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 174,
-   "base": 74
+   "x": 178,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 186,
-   "base": 166
+   "x": 194,
+   "base": 178
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 204,
-   "base": 74
+   "x": 210,
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 216,
-   "base": 166
+   "x": 226,
+   "base": 178
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 234,
-   "base": 74
+   "x": 242,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 246,
-   "base": 166
+   "x": 258,
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 264,
-   "base": 74
+   "x": 274,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 276,
-   "base": 166
+   "x": 290,
+   "base": 178
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 294,
-   "base": 74
-  },
-  {
-   "img": "objetos/arvore_mangueira.png",
    "x": 306,
-   "base": 166
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 324,
-   "base": 74
+   "x": 322,
+   "base": 178
   },
   {
-   "img": "objetos/arvore_macieira.png",
-   "x": 336,
-   "base": 166
+   "img": "objetos/arvore_mangueira.png",
+   "x": 338,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
    "x": 354,
-   "base": 74
-  },
-  {
-   "img": "objetos/arvore_laranjeira.png",
-   "x": 366,
-   "base": 166
-  },
-  {
-   "img": "objetos/arvore_laranjeira.png",
-   "x": 384,
-   "base": 74
-  },
-  {
-   "img": "objetos/arvore_mangueira.png",
-   "x": 396,
-   "base": 166
-  },
-  {
-   "img": "objetos/arvore_mangueira.png",
-   "x": 414,
-   "base": 74
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 426,
-   "base": 166
-  },
-  {
-   "img": "objetos/arvore_macieira.png",
-   "x": 444,
-   "base": 74
+   "x": 370,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 456,
-   "base": 166
+   "x": 386,
+   "base": 178
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 474,
-   "base": 74
+   "x": 402,
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 486,
-   "base": 166
+   "x": 418,
+   "base": 178
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 504,
-   "base": 74
+   "x": 434,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 516,
-   "base": 166
+   "x": 450,
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 534,
-   "base": 74
+   "x": 466,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
+   "x": 482,
+   "base": 178
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 498,
+   "base": 78
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 514,
+   "base": 178
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 530,
+   "base": 78
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
    "x": 546,
-   "base": 166
+   "base": 178
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 562,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 564,
-   "base": 74
+   "x": 578,
+   "base": 178
   },
   {
-   "img": "objetos/arvore_mangueira.png",
-   "x": 576,
-   "base": 166
-  },
-  {
-   "img": "objetos/arvore_mangueira.png",
+   "img": "objetos/arvore_laranjeira.png",
    "x": 594,
-   "base": 74
-  },
-  {
-   "img": "objetos/arvore_macieira.png",
-   "x": 606,
-   "base": 166
-  },
-  {
-   "img": "objetos/arvore_macieira.png",
-   "x": 624,
-   "base": 74
-  },
-  {
-   "img": "objetos/arvore_laranjeira.png",
-   "x": 636,
-   "base": 166
-  },
-  {
-   "img": "objetos/arvore_laranjeira.png",
-   "x": 654,
-   "base": 74
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 666,
-   "base": 166
+   "x": 610,
+   "base": 178
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 684,
-   "base": 74
+   "x": 626,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 696,
-   "base": 166
+   "x": 642,
+   "base": 178
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 714,
-   "base": 74
+   "x": 658,
+   "base": 78
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 726,
-   "base": 166
+   "x": 674,
+   "base": 178
   },
   {
    "img": "objetos/arvore_laranjeira.png",
-   "x": 744,
-   "base": 74
+   "x": 690,
+   "base": 78
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 756,
-   "base": 166
+   "x": 706,
+   "base": 178
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 774,
-   "base": 74
+   "x": 722,
+   "base": 78
   },
   {
    "img": "objetos/arvore_macieira.png",
+   "x": 738,
+   "base": 178
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 754,
+   "base": 78
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 770,
+   "base": 178
+  },
+  {
+   "img": "objetos/arvore_laranjeira.png",
    "x": 786,
-   "base": 166
+   "base": 78
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 802,
+   "base": 178
+  },
+  {
+   "img": "objetos/arvore_mangueira.png",
+   "x": 818,
+   "base": 78
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 834,
+   "base": 178
   }
  ],
  "npcs": [],
@@ -315,7 +315,7 @@
    ],
    "destino": "fazenda",
    "chegada": [
-    224,
+    96,
     298,
     "cima"
    ]

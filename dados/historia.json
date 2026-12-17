@@ -11,26 +11,31 @@
    },
    "objetos": [
     {
-     "img": "objetos/casa_fazenda.png",
-     "x": 20,
-     "base": 92
+     "img": "objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png",
+     "x": 14,
+     "base": 96
     },
     {
      "img": "objetos/arvore_mangueira.png",
      "x": 250,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/arbusto.png",
      "x": 120,
-     "base": 88
+     "base": 92
+    },
+    {
+     "img": "tiles/capim_alto.png",
+     "x": 180,
+     "base": 70
     }
    ],
    "atores": {
     "pai": {
      "sprite": "personagens/npcs/pai.png",
-     "x": 150,
-     "y": 120,
+     "x": 158,
+     "y": 121,
      "direcao": "direita"
     },
     "crianca": {
@@ -44,7 +49,7 @@
     "bola": {
      "img": "itens/bola.png",
      "x": 214,
-     "y": 110
+     "y": 112
     }
    },
    "repetir": true,
@@ -143,14 +148,19 @@
    },
    "objetos": [
     {
-     "img": "objetos/casa_fazenda.png",
-     "x": 20,
-     "base": 92
+     "img": "objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png",
+     "x": 14,
+     "base": 96
     },
     {
      "img": "objetos/caixa_correio_com_carta.png",
-     "x": 108,
-     "base": 96
+     "x": 110,
+     "base": 98
+    },
+    {
+     "img": "objetos/arvore.png",
+     "x": 262,
+     "base": 90
     }
    ],
    "atores": {
@@ -269,118 +279,118 @@
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 0,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 16,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 32,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 48,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 64,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 80,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 96,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 112,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 128,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 144,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 160,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 176,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 192,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 208,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 224,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 240,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 256,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 272,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 288,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/cerca_horizontal.png",
      "x": 304,
-     "base": 80
+     "base": 92
     },
     {
      "img": "objetos/arvore_macieira.png",
      "x": 30,
-     "base": 66
+     "base": 80
     },
     {
      "img": "objetos/arvore.png",
-     "x": 270,
-     "base": 66
+     "x": 262,
+     "base": 80
     }
    ],
    "atores": {
     "crianca": {
      "sprite": "personagens/jogador/menino_azul_short_semchapeu.png",
-     "x": 250,
+     "x": 272,
      "y": 124,
      "direcao": "esquerda"
     }
@@ -391,16 +401,16 @@
      "outras": [
       "objetos/onibus_porta_aberta.png"
      ],
-     "x": -110,
-     "y": 76
+     "x": -116,
+     "y": 72
     }
    },
    "roteiro": [
     [
      "mover",
      "onibus",
-     150,
-     76,
+     140,
+     72,
      2.2,
      0
     ],
@@ -420,7 +430,7 @@
     [
      "andar",
      "crianca",
-     226,
+     229,
      124
     ],
     [
@@ -454,7 +464,7 @@
      "mover",
      "onibus",
      340,
-     76,
+     72,
      2.0,
      0
     ]

@@ -14,6 +14,13 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 - **Tamanhos, quadros, âncoras, colisões, fps e nomes de autotile vêm sempre de `arte/manifest.json`**. Nada de números mágicos de sprite no código.
 - Estilo do gênero fazendinha com arte original. Não copiar arte, nomes ou personagens de jogos existentes.
 
+## Arte versão 2 (dez/2026)
+- Casa em `objetos/casa/` com 3 níveis e cores de telhado/porta; o jogo começa no nível 1 (`casa_nivel1_telhado-vermelho_porta-vermelho.png`).
+- Árvores 48×80 (âncora da base no manifest), cercas e porteira com 24 de altura, ônibus 112×56; tudo posicionado pela base.
+- Caminho de pedras (`caminho_pedras_1..3`, alternados, sem autotile); plantações em `plantacoes/`; sombra embaixo dos personagens.
+- Cartões 64×64 da biblioteca (`arte/biblioteca_lote01.json`) aparecem grandes por cima do diálogo quando existem para a palavra.
+- Música (`src/motor/som.js`): abertura (intro + loop) no título, trilha da fazenda no mapa; volume baixo e abaixa quando alguém fala. Volumes em `dados/jogo.json` → `musica`.
+
 ## Dados
 - Textos, fonemas, palavras, itens de cada fonema, falas do Tio David e sugestões do treino ficam em **arquivos JSON em `dados/`**, editáveis sem mexer no código. O código não contém frases para o jogador.
 - Mapas também ficam em JSON (`dados/mapas/`).

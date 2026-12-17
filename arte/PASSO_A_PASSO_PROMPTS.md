@@ -6,6 +6,14 @@
 
 ---
 
+## Prompt 0 — Só se você JÁ começou com a arte antiga
+Se o Claude Code já usou a primeira versão da arte, troque a pasta `arte` pela nova e cole isto antes de seguir:
+```
+Troquei a pasta arte/ pela versão 2 da arte (estilo mais detalhado). Leia de novo arte/ASSETS.md e arte/manifest.json.
+Mudou: a casa agora fica em arte/assets/objetos/casa/ e tem 3 níveis e cores de telhado/porta (comece com casa_nivel1_telhado-vermelho_porta-vermelho.png); árvores têm 48x80; cercas e porteira têm 24 de altura e são posicionadas pela base; o caminho agora é de pedras (tiles caminho_pedras_1..3, alternados, sem autotile); o ônibus tem 112x56; as plantações estão em arte/assets/plantacoes/; existe uma sombra para os personagens.
+Atualize o que já foi feito para usar a arte nova, sem mudar a lógica do jogo, e atualize o CLAUDE.md. Me diga o que trocou.
+```
+
 ## Prompt 1 — Ler tudo e preparar (ainda sem programar)
 ```
 Coloquei a arte do jogo na pasta arte/. Antes de programar qualquer coisa:
@@ -18,8 +26,8 @@ Não implemente nada ainda.
 
 ## Prompt 2 — Fazenda e personagem andando
 ```
-Implemente a etapa 1: o mapa da fazenda igual a arte/mockups/04_mapa_fazenda_completo (30x20 tiles), com grama variada, rio com ponte, lago, caminho de terra, solo arado, casa, caixa de correio, árvores, cercas e porteira. Use as regras de autotile do ASSETS.md para água e caminho.
-Coloque o jogador (use personagens/jogador/menino_azul_jeans_chapeu.png) andando com as setas e WASD nas 4 direções, com a animação de caminhada do manifest. Adicione colisão com água, casa, troncos das árvores, cercas e pedras, e câmera seguindo o jogador.
+Implemente a etapa 1: o mapa da fazenda igual a arte/mockups/04_mapa_fazenda_completo (30x20 tiles), com grama variada, capim alto, rio com ponte, lago com vitórias-régias, caminho de pedras, horta com plantações, casa, poço, caixa de correio, árvores, pedras, cercas e porteira. Use o autotile do ASSETS.md para a água e os tiles caminho_pedras_1..3 para o caminho. A casa começa no nível 1 (objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png). Coloque a sombra embaixo dos personagens.
+Coloque o jogador (use personagens/jogador/menino_azul_jeans_chapeu.png) andando com as setas e WASD nas 4 direções, com a animação de caminhada do manifest. Adicione colisão com água, casa, poço, troncos das árvores, arbustos, cercas e pedras, e câmera seguindo o jogador.
 No final, me diga como rodar e testar.
 ```
 
@@ -115,4 +123,47 @@ Corrija só isso, sem mexer no resto, e me diga o que mudou.
 ## Prompt para revisar no fim de cada etapa (opcional)
 ```
 Revise o que você fez nesta etapa comparando com arte/ASSETS.md e com o mockup correspondente. Liste o que ficou diferente e corrija.
+```
+
+---
+
+## Prompt 18 — Música e efeitos sonoros (pode ser feito a qualquer momento depois do Prompt 3)
+```
+Coloque o áudio do jogo conforme arte/ASSETS.md seção 6.1. Na tela de título: abertura_intro.ogg toca uma vez junto com a placa descendo e emenda sem pausa em abertura_loop.ogg, que repete; ao apertar Enter, fade-out de 1 segundo. Na fazenda: a trilha arte/assets/audio/trilha_fazenda_loop.ogg tocando em loop na fazenda e no corredor (volume 50%), e os efeitos de arte/assets/audio/efeitos/ nos momentos indicados. A música deve abaixar enquanto a criança está falando. Adicione um botão de som (ligar/desligar música e efeitos) no canto da tela, e lembre que navegadores só tocam som depois do primeiro clique ou tecla (a tela de título resolve isso com o Enter).
+```
+
+# Parte 2 — Objetos novos gerados por IA
+Faça depois que o jogo de fonemas (prompts 4 e 5) estiver funcionando. Leia `GERACAO_IA.md` para entender o sistema.
+
+## Prompt 14 — Biblioteca de objetos e cartão grande
+```
+Leia arte/GERACAO_IA.md e a seção 5.1 do arte/ASSETS.md. Implemente a biblioteca (GERACAO_IA.md seção 7), sem IA ainda:
+- use arte/biblioteca_lote01.json (30 palavras com cartão 64x64 e ícone 16x16) como biblioteca inicial; cada novo lote que eu mandar (lote02, lote03...) vem no mesmo formato e deve ser só somado;
+- os botões de fonema do Tio David devem vir dos "sons" da biblioteca; a rodada sorteia 5 palavras que tenham o som escolhido, começando pelas monossílabas e liberando dissílabas, trissílabas e polissílabas conforme a criança avança;
+- o jogo de fonemas passa a sortear os 5 objetos da biblioteca (ativos e do fonema escolhido), dando preferência aos que a criança ainda não viu;
+- mostre o cartão 64x64 quando a criança chegar perto do objeto, na hora de pegar e durante o treino DTTC (no lugar do item pequeno ampliado). No mapa e na bolsa continua o ícone 16x16.
+```
+
+## Prompt 15 — Painel do terapeuta e palavras sugeridas pela IA
+```
+Crie o Painel do Terapeuta (GERACAO_IA.md, seções 1, 3 e 8):
+- acesso separado do jogo, protegido por PIN;
+- lista da biblioteca por fonema, com opção de ativar/desativar cada objeto;
+- botão "Sugerir palavras": o terapeuta escolhe fonema, posição e idade, e uma IA de texto sugere palavras usando o prompt da seção 3 (resposta em JSON). O terapeuta marca quais aceita;
+- as chaves de API ficam num pequeno servidor ou em variável de ambiente, nunca no código do jogo nem no navegador. Me pergunte qual serviço de IA de texto eu quero usar e me explique como colocar a chave.
+```
+
+## Prompt 16 — Gerar as imagens e aprovar
+```
+Implemente a geração de imagens (GERACAO_IA.md, seções 4, 5 e 6):
+- para cada palavra aceita, gerar a imagem com o prompt de estilo fixo da seção 4;
+- passar pelo pixelize, igual a arte/ferramenta_pixelize.py, usando as cores de arte/paleta.json: tirar fundo, recortar, cartão 64x64 e ícone 16x16, prender às cores da paleta, contorno #2b1d14;
+- tela de aprovação mostrando o cartão e o ícone lado a lado (e o ícone no meio da grama, como fica no jogo), com o checklist da seção 6 e os botões Aprovar / Gerar de novo / Rejeitar;
+- só objetos aprovados entram na biblioteca.
+Faça o código de imagem com um "gerador" genérico e um adaptador por serviço, para dar para trocar de serviço depois. Me pergunte qual serviço de imagem eu quero usar e me explique como colocar a chave.
+```
+
+## Prompt 17 — Teste completo
+```
+Teste o caminho inteiro e me mostre o resultado: no painel, sugerir 5 palavras para /r/ no início, gerar as imagens, aprovar 3, e conferir que elas aparecem no jogo ao escolher /r/ com o Tio David. Liste o que ainda falha ou fica lento.
 ```

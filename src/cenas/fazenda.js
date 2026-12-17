@@ -2,7 +2,7 @@
 // câmera, porteiras que abrem quando o jogador chega perto e saídas para outros mapas.
 import { carregarImagens, carregarJSON, info, img, ancora } from '../motor/assets.js';
 import { criarMapa, IMAGENS_CHAO } from '../motor/mapa.js';
-import { criarPersonagem } from '../motor/personagem.js';
+import { criarPersonagem, SOMBRA } from '../motor/personagem.js';
 import * as entrada from '../motor/entrada.js';
 import { escrever, medir } from '../ui/fonte.js';
 
@@ -15,7 +15,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   const colisoes = await carregarJSON('dados/colisoes.json');
   const T = manifest.tile;
   await carregarImagens([...IMAGENS_CHAO, ...dados.objetos.flatMap(o => [o.img, o.aberta].filter(Boolean)), ...dados.npcs.map(n => n.sprite),
-    dados.jogador.sprite, DICA, BRILHO, ...(dados.chegada ? [dados.chegada.onibus, dados.chegada.onibus_porta_aberta] : [])]);
+    dados.jogador.sprite, DICA, BRILHO, SOMBRA, ...(dados.chegada ? [dados.chegada.onibus, dados.chegada.onibus_porta_aberta] : [])]);
 
   const mapa = criarMapa(dados, T);
   const PW = colisoes.personagem.largura, PH = colisoes.personagem.altura;
@@ -30,7 +30,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     const c = colisoes[o.img];
     const caixa = c ? { x: o.x + c[0], y: topo + c[1], w: c[2], h: c[3] } : null;
     // pés = âncora do manifest; sem âncora, a base da colisão; sem colisão, a base da imagem
-    const pes = i.ancora || i.ancora_pes ? topo + ancora(o.img)[1] : caixa ? caixa.y + caixa.h : o.base;
+    const pes = i.ancora || i.ancora_pes || i.ancora_base ? topo + ancora(o.img)[1] : caixa ? caixa.y + caixa.h : o.base;
     // porteira: troca para a imagem aberta (e deixa passar) quando o jogador chega perto
     if (o.aberta) return {
       x: o.x, w, h, topo, pes, aberta: false, perto_px: o.perto_px,

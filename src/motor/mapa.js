@@ -1,15 +1,15 @@
-// Mapa de tiles: grama variada, água e caminho com autotile, solo arado e ponte.
+// Mapa de tiles: grama variada, água com autotile, caminho de pedras, solo arado, ponte e enfeites do chão.
 // O chão é pré-desenhado em canvases (um por quadro da água).
 import { info, img } from './assets.js';
 
 const AGUA = ['tiles/agua_autotile_quadro1.png', 'tiles/agua_autotile_quadro2.png'];
-const CAMINHO = 'tiles/caminho_autotile.png';
+const CAMINHO = ['tiles/caminho_pedras_1.png', 'tiles/caminho_pedras_2.png', 'tiles/caminho_pedras_3.png'];
 const GRAMA = ['tiles/grama_1.png', 'tiles/grama_2.png', 'tiles/grama_3.png'];
 const FLORES = ['tiles/grama_flores_1.png', 'tiles/grama_flores_2.png'];
 const SOLO = 'tiles/solo_arado.png';
 const PONTE = 'tiles/ponte.png';
 
-export const IMAGENS_CHAO = [...AGUA, CAMINHO, ...GRAMA, ...FLORES, SOLO, PONTE];
+export const IMAGENS_CHAO = [...AGUA, ...CAMINHO, ...GRAMA, ...FLORES, SOLO, PONTE, 'tiles/vitoria_regia.png'];
 
 function celulas(retangulos) {
   const s = new Set();
@@ -64,9 +64,11 @@ export function criarMapa(dados, tile) {
       g.drawImage(img(grama[y * C + x]), x * tile, y * tile);
       if (ponte.has(k)) g.drawImage(img(PONTE), x * tile, y * tile);
       else if (agua.has(k)) peca(AGUA[quadroAgua], agua, x, y);
-      else if (caminho.has(k)) peca(CAMINHO, caminho, x, y);
+      else if (caminho.has(k)) g.drawImage(img(CAMINHO[(x * 3 + y) % CAMINHO.length]), x * tile, y * tile); // 3 versões alternadas (ASSETS §3)
       else if (solo.has(k)) g.drawImage(img(SOLO), x * tile, y * tile);
     }
+    // enfeites do chão (vitória-régia na água...): [imagem, coluna, linha]
+    for (const [arquivo, x, y] of dados.enfeites_chao || []) g.drawImage(img(arquivo), x * tile, y * tile);
     return cv;
   }
 

@@ -3,238 +3,448 @@
  "colunas": 30,
  "linhas": 20,
  "semente_grama": 1,
- "chance_flores": 0.06,
+ "chance_flores": 0.05,
  "agua": [
   [
-   24,
+   25,
    0,
-   26,
+   27,
    19
   ],
   [
-   2,
-   11,
-   5,
-   13
+   1,
+   12,
+   3,
+   14
   ]
  ],
  "caminho": [
   [
-   13,
+   5,
+   8,
    6,
-   14,
-   18
+   19
+  ],
+  [
+   7,
+   9,
+   24,
+   9
   ],
   [
    0,
-   6,
-   12,
-   7
+   9,
+   4,
+   9
   ]
  ],
  "solo_arado": [
   [
-   16,
-   9,
-   21,
-   12
+   13,
+   11,
+   20,
+   15
   ]
  ],
  "ponte": [
   [
-   24,
+   25,
    9,
-   26,
+   27,
    9
+  ]
+ ],
+ "enfeites_chao": [
+  [
+   "tiles/vitoria_regia.png",
+   2,
+   13
+  ],
+  [
+   "tiles/vitoria_regia.png",
+   26,
+   4
+  ],
+  [
+   "tiles/vitoria_regia.png",
+   25,
+   15
   ]
  ],
  "objetos": [
   {
-   "img": "tiles/broto_estagio1.png",
-   "x": 256,
-   "base": 160
-  },
-  {
-   "img": "tiles/broto_estagio2.png",
-   "x": 256,
+   "img": "tiles/capim_alto.png",
+   "x": 128,
    "base": 176
   },
   {
-   "img": "tiles/broto_estagio3.png",
+   "img": "tiles/capim_alto.png",
+   "x": 208,
+   "base": 272
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 48,
+   "base": 64
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 208,
+   "base": 304
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 32,
+   "base": 144
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 96,
+   "base": 80
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 112,
+   "base": 32
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 144,
+   "base": 128
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 160,
+   "base": 176
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 48,
+   "base": 192
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 272,
+   "base": 144
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 128,
+   "base": 272
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 48,
+   "base": 304
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 16,
+   "base": 176
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 272,
+   "base": 128
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 224,
+   "base": 176
+  },
+  {
+   "img": "tiles/capim_alto.png",
+   "x": 240,
+   "base": 112
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 208,
+   "base": 192
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 208,
+   "base": 208
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 208,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 208,
+   "base": 240
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 224,
+   "base": 192
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 224,
+   "base": 208
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 224,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 224,
+   "base": 240
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 240,
+   "base": 192
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 240,
+   "base": 208
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 240,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/cenoura.png",
+   "x": 240,
+   "base": 240
+  },
+  {
+   "img": "plantacoes/milho.png",
    "x": 256,
    "base": 192
   },
   {
-   "img": "tiles/broto_estagio1.png",
+   "img": "plantacoes/milho.png",
    "x": 256,
    "base": 208
   },
   {
-   "img": "tiles/broto_estagio2.png",
-   "x": 272,
-   "base": 160
+   "img": "plantacoes/milho.png",
+   "x": 256,
+   "base": 224
   },
   {
-   "img": "tiles/broto_estagio3.png",
-   "x": 272,
-   "base": 176
+   "img": "plantacoes/milho.png",
+   "x": 256,
+   "base": 240
   },
   {
-   "img": "tiles/broto_estagio1.png",
+   "img": "plantacoes/milho.png",
    "x": 272,
    "base": 192
   },
   {
-   "img": "tiles/broto_estagio2.png",
+   "img": "plantacoes/milho.png",
    "x": 272,
    "base": 208
   },
   {
-   "img": "tiles/broto_estagio3.png",
+   "img": "plantacoes/milho.png",
+   "x": 272,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/milho.png",
+   "x": 272,
+   "base": 240
+  },
+  {
+   "img": "plantacoes/milho.png",
    "x": 288,
-   "base": 160
+   "base": 192
+  },
+  {
+   "img": "plantacoes/milho.png",
+   "x": 288,
+   "base": 208
+  },
+  {
+   "img": "plantacoes/milho.png",
+   "x": 288,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/milho.png",
+   "x": 288,
+   "base": 240
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 304,
+   "base": 192
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 304,
+   "base": 208
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 304,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 304,
+   "base": 240
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 320,
+   "base": 192
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 320,
+   "base": 208
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 320,
+   "base": 224
+  },
+  {
+   "img": "plantacoes/alface.png",
+   "x": 320,
+   "base": 240
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 0,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 16,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 32,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 48,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 64,
-   "base": 318
-  },
-  {
-   "img": "objetos/cerca_horizontal.png",
-   "x": 80,
-   "base": 318
-  },
-  {
-   "img": "objetos/cerca_horizontal.png",
-   "x": 96,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 112,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 128,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 144,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 160,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 176,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 192,
-   "base": 318
+   "base": 320
+  },
+  {
+   "img": "objetos/cerca_horizontal.png",
+   "x": 208,
+   "base": 320
+  },
+  {
+   "img": "objetos/cerca_horizontal.png",
+   "x": 224,
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 240,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 256,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 272,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 288,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 304,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 320,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 336,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 352,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 368,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
-   "x": 432,
-   "base": 318
+   "x": 384,
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 448,
-   "base": 318
+   "base": 320
   },
   {
    "img": "objetos/cerca_horizontal.png",
    "x": 464,
-   "base": 318
-  },
-  {
-   "img": "objetos/porteira_fechada.png",
-   "x": 208,
-   "base": 318,
-   "id": "porteira",
-   "aberta": "objetos/porteira_aberta.png",
-   "perto_px": 30
+   "base": 320
   },
   {
    "img": "objetos/cerca_vertical.png",
    "x": 0,
-   "base": 32
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
    "base": 32
   },
   {
@@ -244,17 +454,7 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 48
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
-   "base": 64
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
    "base": 64
   },
   {
@@ -264,27 +464,17 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 80
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
    "base": 96
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 96
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
+   "x": 0,
    "base": 112
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
+   "x": 0,
    "base": 128
   },
   {
@@ -294,27 +484,7 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 144
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
-   "base": 160
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 160
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 0,
-   "base": 176
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
    "base": 176
   },
   {
@@ -324,17 +494,7 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 192
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
-   "base": 208
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
    "base": 208
   },
   {
@@ -344,17 +504,7 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 224
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
-   "base": 240
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
    "base": 240
   },
   {
@@ -364,17 +514,7 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 256
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
-   "base": 272
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
-   "x": 464,
    "base": 272
   },
   {
@@ -384,205 +524,209 @@
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 288
-  },
-  {
-   "img": "objetos/cerca_vertical.png",
    "x": 0,
    "base": 304
   },
   {
    "img": "objetos/cerca_vertical.png",
-   "x": 464,
-   "base": 304
+   "x": 0,
+   "base": 320
   },
   {
-   "img": "objetos/casa_fazenda.png",
-   "x": 48,
-   "base": 94
+   "img": "objetos/porteira_fechada.png",
+   "x": 80,
+   "base": 320,
+   "id": "porteira",
+   "aberta": "objetos/porteira_aberta.png",
+   "perto_px": 30
+  },
+  {
+   "img": "objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png",
+   "x": 44,
+   "base": 132,
+   "id": "casa"
+  },
+  {
+   "img": "objetos/poco.png",
+   "x": 192,
+   "base": 116
   },
   {
    "img": "objetos/caixa_correio_com_carta.png",
-   "x": 160,
-   "base": 100,
+   "x": 172,
+   "base": 140,
    "dialogo": "caixa_correio"
   },
   {
    "img": "objetos/placa.png",
-   "x": 240,
-   "base": 272,
+   "x": 112,
+   "base": 288,
    "dialogo": "placa_fazenda"
   },
   {
-   "img": "objetos/arvore.png",
-   "x": 16,
-   "base": 48
+   "img": "objetos/arvore_laranjeira.png",
+   "x": 0,
+   "base": 96
   },
   {
    "img": "objetos/arvore_macieira.png",
-   "x": 144,
-   "base": 56
+   "x": 240,
+   "base": 96
   },
   {
    "img": "objetos/arvore.png",
-   "x": 288,
-   "base": 48
-  },
-  {
-   "img": "objetos/arvore_laranjeira.png",
-   "x": 336,
-   "base": 80
-  },
-  {
-   "img": "objetos/arvore.png",
-   "x": 432,
-   "base": 64
+   "x": 304,
+   "base": 100
   },
   {
    "img": "objetos/arvore_mangueira.png",
-   "x": 432,
-   "base": 208
-  },
-  {
-   "img": "objetos/arvore.png",
-   "x": 16,
-   "base": 288
-  },
-  {
-   "img": "objetos/arvore_macieira.png",
-   "x": 112,
-   "base": 288
-  },
-  {
-   "img": "objetos/arvore.png",
-   "x": 336,
-   "base": 288
-  },
-  {
-   "img": "objetos/arbusto.png",
-   "x": 112,
-   "base": 160
-  },
-  {
-   "img": "objetos/arbusto_frutinhas.png",
    "x": 352,
    "base": 240
   },
   {
-   "img": "objetos/pedra.png",
-   "x": 176,
-   "base": 240
+   "img": "objetos/arvore.png",
+   "x": 440,
+   "base": 96
   },
   {
-   "img": "objetos/pedra.png",
+   "img": "objetos/arvore.png",
    "x": 448,
-   "base": 144
+   "base": 288
+  },
+  {
+   "img": "objetos/arvore_macieira.png",
+   "x": 16,
+   "base": 304
+  },
+  {
+   "img": "objetos/arvore.png",
+   "x": 144,
+   "base": 296
   },
   {
    "img": "objetos/arbusto.png",
-   "x": 256,
-   "base": 96
+   "x": 128,
+   "base": 192
+  },
+  {
+   "img": "objetos/arbusto_frutinhas.png",
+   "x": 352,
+   "base": 176
+  },
+  {
+   "img": "objetos/arbusto.png",
+   "x": 176,
+   "base": 272
+  },
+  {
+   "img": "objetos/pedra.png",
+   "x": 368,
+   "base": 48
+  },
+  {
+   "img": "objetos/pedra_grande.png",
+   "x": 48,
+   "base": 272
   }
  ],
- "jogador": {
-  "sprite": "personagens/jogador/menino_azul_jeans_chapeu.png",
-  "x": 200,
-  "y": 120,
-  "direcao": "baixo"
- },
  "npcs": [
   {
    "id": "tio_david",
    "sprite": "personagens/npcs/tio_david.png",
-   "x": 248,
-   "y": 140,
+   "x": 200,
+   "y": 189,
    "direcao": "baixo"
   }
  ],
  "pontos_itens": [
   [
-   6,
-   9
+   8,
+   10
   ],
   [
-   19,
-   14
+   20,
+   17
   ],
   [
-   28,
+   23,
+   5
+  ],
+  [
+   3,
    16
+  ],
+  [
+   17,
+   8
+  ],
+  [
+   10,
+   12
+  ],
+  [
+   22,
+   13
+  ],
+  [
+   16,
+   18
+  ],
+  [
+   2,
+   6
+  ],
+  [
+   20,
+   3
   ],
   [
    9,
    16
   ],
   [
-   22,
-   8
-  ],
-  [
-   4,
-   15
-  ],
-  [
-   11,
-   11
-  ],
-  [
-   17,
-   15
-  ],
-  [
-   27,
-   7
-  ],
-  [
-   3,
-   9
-  ],
-  [
-   20,
-   6
-  ],
-  [
-   10,
-   13
-  ],
-  [
-   16,
+   23,
    17
   ],
   [
-   27,
+   13,
+   6
+  ],
+  [
+   4,
    11
   ]
  ],
+ "jogador": {
+  "sprite": "personagens/jogador/menino_azul_jeans_chapeu.png",
+  "x": 120,
+  "y": 221,
+  "direcao": "baixo"
+ },
  "chegada": {
   "onibus": "objetos/onibus.png",
   "onibus_porta_aberta": "objetos/onibus_porta_aberta.png",
-  "base": 127,
-  "x_inicio": -100,
-  "x_parada": 12,
-  "x_saida": -110,
+  "base": 160,
+  "x_inicio": -116,
+  "x_parada": 7,
+  "x_saida": -120,
   "chegar_segundos": 2.6,
   "sair_segundos": 2.2,
   "espera_antes_porta": 0.4,
   "espera_porta": 0.5,
   "crianca_aparece": [
-   88,
-   130
+   96,
+   163
   ],
   "crianca_desce_ate": [
-   88,
-   148
+   96,
+   182
   ],
   "espera_antes_sair": 0.6
  },
  "saidas": [
   {
    "area": [
-    208,
+    80,
     313,
     32,
     7

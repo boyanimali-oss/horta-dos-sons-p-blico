@@ -1,7 +1,7 @@
 """Personagens: criança jogável (menino/menina + roupas), Tio David, pai e NPCs.
 Cada spritesheet: 4 colunas (quadros) x 4 linhas (baixo, esquerda, direita, cima), quadro 16x32."""
 from PIL import Image
-from pixlib import render, overlay, place, mirror, check
+from pixlib import render2 as render, overlay, place, mirror, check
 
 FW, FH = 16, 32
 E = "." * 16

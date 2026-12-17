@@ -1,10 +1,12 @@
 {
+ "versao": "2 (estilo detalhado)",
  "escala_base": "1 pixel de arte = 1 unidade; renderizar com nearest-neighbor, zoom inteiro (x3 ou x4)",
  "tile": 16,
  "resolucao_base": [
   320,
   180
  ],
+ "ancora_objetos": "salvo indicação, objetos são posicionados pela BASE (y da base = linha de baixo da imagem)",
  "arquivos": {
   "personagens/jogador/menino_vermelha_jeans_semchapeu.png": {
    "tamanho": [
@@ -1236,6 +1238,14 @@
    ],
    "fps_caminhada": 8
   },
+  "personagens/sombra_personagem.png": {
+   "tamanho": [
+    16,
+    6
+   ],
+   "tipo": "sombra",
+   "obs": "desenhar embaixo de todo personagem, centralizada nos pés"
+  },
   "ui/retrato_tio_david.png": {
    "tamanho": [
     56,
@@ -1290,14 +1300,24 @@
     16,
     16
    ],
-   "tipo": "tile"
+   "tipo": "tile",
+   "obs": "usar em ~5% dos tiles"
   },
   "tiles/grama_flores_2.png": {
    "tamanho": [
     16,
     16
    ],
-   "tipo": "tile"
+   "tipo": "tile",
+   "obs": "usar em ~5% dos tiles"
+  },
+  "tiles/capim_alto.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "decoracao",
+   "obs": "por cima da grama; sem colisão"
   },
   "tiles/terra.png": {
    "tamanho": [
@@ -1305,6 +1325,30 @@
     16
    ],
    "tipo": "tile"
+  },
+  "tiles/caminho_pedras_1.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile",
+   "obs": "variar as 3 versões ao longo do caminho"
+  },
+  "tiles/caminho_pedras_2.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile",
+   "obs": "variar as 3 versões ao longo do caminho"
+  },
+  "tiles/caminho_pedras_3.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile",
+   "obs": "variar as 3 versões ao longo do caminho"
   },
   "tiles/solo_arado.png": {
    "tamanho": [
@@ -1328,6 +1372,14 @@
    ],
    "tipo": "tile",
    "obs": "atravessa rio vertical; colisão liberada"
+  },
+  "tiles/vitoria_regia.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "decoracao",
+   "obs": "por cima da água"
   },
   "tiles/agua_autotile_quadro1.png": {
    "tamanho": [
@@ -1401,7 +1453,7 @@
      48
     ]
    },
-   "obs": "alternar quadro 1 e 2 a cada 500 ms; nomes indicam de que lado fica a grama"
+   "obs": "alternar quadro 1 e 2 a cada 500 ms; o nome diz de que lado fica a grama"
   },
   "tiles/agua_autotile_quadro2.png": {
    "tamanho": [
@@ -1475,173 +1527,412 @@
      48
     ]
    },
-   "obs": "alternar quadro 1 e 2 a cada 500 ms; nomes indicam de que lado fica a grama"
+   "obs": "alternar quadro 1 e 2 a cada 500 ms; o nome diz de que lado fica a grama"
   },
-  "tiles/caminho_autotile.png": {
-   "tamanho": [
-    64,
-    64
-   ],
-   "tipo": "autotile_4x4",
-   "nomes": {
-    "nw": [
-     0,
-     0
-    ],
-    "n": [
-     16,
-     0
-    ],
-    "ne": [
-     32,
-     0
-    ],
-    "inner_nw": [
-     48,
-     0
-    ],
-    "w": [
-     0,
-     16
-    ],
-    "c": [
-     16,
-     16
-    ],
-    "e": [
-     32,
-     16
-    ],
-    "inner_ne": [
-     48,
-     16
-    ],
-    "sw": [
-     0,
-     32
-    ],
-    "s": [
-     16,
-     32
-    ],
-    "se": [
-     32,
-     32
-    ],
-    "inner_sw": [
-     48,
-     32
-    ],
-    "single": [
-     0,
-     48
-    ],
-    "ns": [
-     16,
-     48
-    ],
-    "we": [
-     32,
-     48
-    ],
-    "inner_se": [
-     48,
-     48
-    ]
-   }
-  },
-  "tiles/broto_estagio1.png": {
+  "plantacoes/broto_estagio1.png": {
    "tamanho": [
     16,
     16
    ],
    "tipo": "planta"
   },
-  "tiles/broto_estagio2.png": {
+  "plantacoes/broto_estagio2.png": {
    "tamanho": [
     16,
     16
    ],
    "tipo": "planta"
   },
-  "tiles/broto_estagio3.png": {
+  "plantacoes/broto_estagio3.png": {
    "tamanho": [
     16,
     16
    ],
    "tipo": "planta"
   },
-  "objetos/casa_fazenda.png": {
+  "plantacoes/cenoura.png": {
    "tamanho": [
-    80,
-    80
+    16,
+    24
    ],
-   "tipo": "objeto",
-   "colisao": "retângulo inferior 64x30 (x 8-72, y 44-76)",
-   "porta": [
-    40,
-    74
-   ]
+   "tipo": "planta",
+   "tamanho_tile": [
+    16,
+    24
+   ],
+   "obs": "base no fundo do tile de solo"
+  },
+  "plantacoes/milho.png": {
+   "tamanho": [
+    16,
+    24
+   ],
+   "tipo": "planta",
+   "tamanho_tile": [
+    16,
+    24
+   ],
+   "obs": "base no fundo do tile de solo"
+  },
+  "plantacoes/alface.png": {
+   "tamanho": [
+    16,
+    24
+   ],
+   "tipo": "planta",
+   "tamanho_tile": [
+    16,
+    24
+   ],
+   "obs": "base no fundo do tile de solo"
+  },
+  "objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "vermelho",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-vermelho_porta-madeira.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "vermelho",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-azul_porta-vermelho.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "azul",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-azul_porta-madeira.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "azul",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-verde_porta-vermelho.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "verde",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-verde_porta-madeira.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "verde",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-marrom_porta-vermelho.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "marrom",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel1_telhado-marrom_porta-madeira.png": {
+   "tamanho": [
+    96,
+    100
+   ],
+   "tipo": "casa",
+   "nivel": 1,
+   "descricao": "cabana inicial",
+   "telhado": "marrom",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-vermelho_porta-vermelho.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "vermelho",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-vermelho_porta-madeira.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "vermelho",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-azul_porta-vermelho.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "azul",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-azul_porta-madeira.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "azul",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-verde_porta-vermelho.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "verde",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-verde_porta-madeira.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "verde",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-marrom_porta-vermelho.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "marrom",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel2_telhado-marrom_porta-madeira.png": {
+   "tamanho": [
+    128,
+    112
+   ],
+   "tipo": "casa",
+   "nivel": 2,
+   "descricao": "casa (1ª melhoria)",
+   "telhado": "marrom",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-vermelho_porta-vermelho.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "vermelho",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-vermelho_porta-madeira.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "vermelho",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-azul_porta-vermelho.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "azul",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-azul_porta-madeira.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "azul",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-verde_porta-vermelho.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "verde",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-verde_porta-madeira.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "verde",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-marrom_porta-vermelho.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "marrom",
+   "porta": "vermelho",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
+  },
+  "objetos/casa/casa_nivel3_telhado-marrom_porta-madeira.png": {
+   "tamanho": [
+    160,
+    136
+   ],
+   "tipo": "casa",
+   "nivel": 3,
+   "descricao": "casarão (2ª melhoria)",
+   "telhado": "marrom",
+   "porta": "madeira",
+   "obs": "colisão: retângulo das paredes; a porta é a entrada da casa"
   },
   "objetos/arvore.png": {
    "tamanho": [
-    32,
-    48
+    48,
+    80
    ],
    "tipo": "objeto",
-   "ancora": [
-    16,
-    44
+   "ancora_base": [
+    24,
+    74
    ],
-   "colisao": "tronco 8x6 na base"
+   "colisao": "só o tronco: 10x6 px na base"
   },
   "objetos/arvore_macieira.png": {
    "tamanho": [
-    32,
-    48
+    48,
+    80
    ],
    "tipo": "objeto",
-   "ancora": [
-    16,
-    44
+   "ancora_base": [
+    24,
+    74
    ],
-   "colisao": "tronco 8x6 na base"
+   "colisao": "só o tronco: 10x6 px na base"
   },
   "objetos/arvore_laranjeira.png": {
    "tamanho": [
-    32,
-    48
+    48,
+    80
    ],
    "tipo": "objeto",
-   "ancora": [
-    16,
-    44
+   "ancora_base": [
+    24,
+    74
    ],
-   "colisao": "tronco 8x6 na base"
+   "colisao": "só o tronco: 10x6 px na base"
   },
   "objetos/arvore_mangueira.png": {
    "tamanho": [
-    32,
-    48
+    48,
+    80
    ],
    "tipo": "objeto",
-   "ancora": [
-    16,
-    44
+   "ancora_base": [
+    24,
+    74
    ],
-   "colisao": "tronco 8x6 na base"
+   "colisao": "só o tronco: 10x6 px na base"
   },
   "objetos/arbusto.png": {
    "tamanho": [
-    16,
-    16
+    24,
+    24
    ],
    "tipo": "objeto"
   },
   "objetos/arbusto_frutinhas.png": {
    "tamanho": [
-    16,
-    16
+    24,
+    24
    ],
    "tipo": "objeto"
   },
@@ -1652,31 +1943,46 @@
    ],
    "tipo": "objeto"
   },
+  "objetos/pedra_grande.png": {
+   "tamanho": [
+    24,
+    24
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/poco.png": {
+   "tamanho": [
+    32,
+    48
+   ],
+   "tipo": "objeto"
+  },
   "objetos/cerca_horizontal.png": {
    "tamanho": [
     16,
-    16
+    24
    ],
-   "tipo": "objeto"
+   "tipo": "objeto",
+   "obs": "16x24: a base fica no fundo do tile"
   },
   "objetos/cerca_vertical.png": {
    "tamanho": [
     16,
-    16
+    24
    ],
    "tipo": "objeto"
   },
   "objetos/cerca_poste.png": {
    "tamanho": [
     16,
-    16
+    24
    ],
    "tipo": "objeto"
   },
   "objetos/porteira_fechada.png": {
    "tamanho": [
     32,
-    16
+    24
    ],
    "tipo": "objeto",
    "obs": "ocupa 2 tiles; saída para o corredor"
@@ -1684,7 +1990,7 @@
   "objetos/porteira_aberta.png": {
    "tamanho": [
     32,
-    16
+    24
    ],
    "tipo": "objeto"
   },
@@ -1693,42 +1999,34 @@
     16,
     32
    ],
-   "tipo": "objeto",
-   "ancora": [
-    8,
-    29
-   ]
+   "tipo": "objeto"
   },
   "objetos/caixa_correio_com_carta.png": {
    "tamanho": [
     16,
     32
    ],
-   "tipo": "objeto",
-   "ancora": [
-    8,
-    29
-   ]
+   "tipo": "objeto"
   },
   "objetos/placa.png": {
    "tamanho": [
     16,
-    16
+    24
    ],
    "tipo": "objeto"
   },
   "objetos/onibus.png": {
    "tamanho": [
-    96,
-    48
+    112,
+    56
    ],
    "tipo": "objeto",
    "obs": "virado para a direita; espelhar para a esquerda"
   },
   "objetos/onibus_porta_aberta.png": {
    "tamanho": [
-    96,
-    48
+    112,
+    56
    ],
    "tipo": "objeto"
   },
@@ -1971,16 +2269,14 @@
     12,
     16
    ],
-   "tipo": "ui",
-   "obs": "marca a cidade de cada criança no mapa do Brasil"
+   "tipo": "ui"
   },
   "ui/pino_mapa_voce.png": {
    "tamanho": [
     12,
     16
    ],
-   "tipo": "ui",
-   "obs": "a cidade do próprio jogador"
+   "tipo": "ui"
   },
   "ui/icone_cidade_npcs.png": {
    "tamanho": [
@@ -2009,8 +2305,7 @@
     12,
     12
    ],
-   "tipo": "ui",
-   "obs": "indica as 10 repetições 'de forma engraçada'"
+   "tipo": "ui"
   },
   "ui/logo_placa_completa.png": {
    "tamanho": [
@@ -2018,7 +2313,7 @@
     150
    ],
    "tipo": "logo",
-   "obs": "portal de madeira + placa pendurada, já montados"
+   "obs": "portal + correntes + placa montados"
   },
   "ui/placa_titulo.png": {
    "tamanho": [
@@ -2026,7 +2321,7 @@
     60
    ],
    "tipo": "logo",
-   "obs": "só a placa, para animar descendo pelas correntes e balançando"
+   "obs": "só a placa, para animar descendo e balançando"
   },
   "ui/portal_entrada.png": {
    "tamanho": [
@@ -2034,7 +2329,7 @@
     150
    ],
    "tipo": "logo",
-   "obs": "postes + viga; a placa fica centralizada, topo em y=26"
+   "obs": "postes + viga; placa centralizada, topo em y=26"
   },
   "ui/corrente.png": {
    "tamanho": [
@@ -2042,7 +2337,7 @@
     16
    ],
    "tipo": "ui",
-   "obs": "repetir na vertical para pendurar a placa"
+   "obs": "repetir na vertical; presa na viga em y≈14"
   },
   "ui/logo_texto_simples.png": {
    "tamanho": [
@@ -2357,7 +2652,7 @@
      "h": 7
     }
    },
-   "obs": "só maiúsculas: títulos, botões e números. Textos longos: usar fonte Pixelify Sans"
+   "obs": "só maiúsculas: títulos, botões e números. Textos longos: Pixelify Sans"
   },
   "telas/titulo_fundo.png": {
    "tamanho": [
@@ -2365,7 +2660,530 @@
     180
    ],
    "tipo": "fundo",
-   "obs": "tela de abertura sem a placa e sem textos"
+   "obs": "sem placa e sem textos"
+  },
+  "biblioteca/lote01/pa_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "pá"
+  },
+  "biblioteca/lote01/pa_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "pá"
+  },
+  "biblioteca/lote01/pao_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "pão"
+  },
+  "biblioteca/lote01/pao_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "pão"
+  },
+  "biblioteca/lote01/sol_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "sol"
+  },
+  "biblioteca/lote01/sol_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "sol"
+  },
+  "biblioteca/lote01/flor_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "flor"
+  },
+  "biblioteca/lote01/flor_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "flor"
+  },
+  "biblioteca/lote01/boi_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "boi"
+  },
+  "biblioteca/lote01/boi_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "boi"
+  },
+  "biblioteca/lote01/trem_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "trem"
+  },
+  "biblioteca/lote01/trem_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "trem"
+  },
+  "biblioteca/lote01/vaca_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "vaca"
+  },
+  "biblioteca/lote01/vaca_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "vaca"
+  },
+  "biblioteca/lote01/pato_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "pato"
+  },
+  "biblioteca/lote01/pato_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "pato"
+  },
+  "biblioteca/lote01/porco_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "porco"
+  },
+  "biblioteca/lote01/porco_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "porco"
+  },
+  "biblioteca/lote01/sapo_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "sapo"
+  },
+  "biblioteca/lote01/sapo_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "sapo"
+  },
+  "biblioteca/lote01/rato_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "rato"
+  },
+  "biblioteca/lote01/rato_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "rato"
+  },
+  "biblioteca/lote01/ovo_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "ovo"
+  },
+  "biblioteca/lote01/ovo_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "ovo"
+  },
+  "biblioteca/lote01/uva_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "uva"
+  },
+  "biblioteca/lote01/uva_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "uva"
+  },
+  "biblioteca/lote01/milho_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "milho"
+  },
+  "biblioteca/lote01/milho_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "milho"
+  },
+  "biblioteca/lote01/balde_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "balde"
+  },
+  "biblioteca/lote01/balde_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "balde"
+  },
+  "biblioteca/lote01/cavalo_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "cavalo"
+  },
+  "biblioteca/lote01/cavalo_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "cavalo"
+  },
+  "biblioteca/lote01/galinha_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "galinha"
+  },
+  "biblioteca/lote01/galinha_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "galinha"
+  },
+  "biblioteca/lote01/cachorro_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "cachorro"
+  },
+  "biblioteca/lote01/cachorro_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "cachorro"
+  },
+  "biblioteca/lote01/coelho_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "coelho"
+  },
+  "biblioteca/lote01/coelho_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "coelho"
+  },
+  "biblioteca/lote01/cenoura_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "cenoura"
+  },
+  "biblioteca/lote01/cenoura_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "cenoura"
+  },
+  "biblioteca/lote01/banana_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "banana"
+  },
+  "biblioteca/lote01/banana_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "banana"
+  },
+  "biblioteca/lote01/tomate_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "tomate"
+  },
+  "biblioteca/lote01/tomate_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "tomate"
+  },
+  "biblioteca/lote01/regador_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "regador"
+  },
+  "biblioteca/lote01/regador_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "regador"
+  },
+  "biblioteca/lote01/borboleta_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "borboleta"
+  },
+  "biblioteca/lote01/borboleta_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "borboleta"
+  },
+  "biblioteca/lote01/melancia_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "melancia"
+  },
+  "biblioteca/lote01/melancia_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "melancia"
+  },
+  "biblioteca/lote01/abacaxi_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "abacaxi"
+  },
+  "biblioteca/lote01/abacaxi_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "abacaxi"
+  },
+  "biblioteca/lote01/tartaruga_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "tartaruga"
+  },
+  "biblioteca/lote01/tartaruga_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "tartaruga"
+  },
+  "biblioteca/lote01/joaninha_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "joaninha"
+  },
+  "biblioteca/lote01/joaninha_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "joaninha"
+  },
+  "biblioteca/lote01/espantalho_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "espantalho"
+  },
+  "biblioteca/lote01/espantalho_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "espantalho"
+  },
+  "biblioteca/lote01/bicicleta_cartao.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "biblioteca_cartao",
+   "palavra": "bicicleta"
+  },
+  "biblioteca/lote01/bicicleta_icone.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "biblioteca_icone",
+   "palavra": "bicicleta"
+  }
+ },
+ "audio": {
+  "trilha": {
+   "arquivos": [
+    "audio/trilha_fazenda_loop.ogg",
+    "audio/trilha_fazenda_loop.mp3",
+    "audio/trilha_fazenda_loop.wav"
+   ],
+   "duracao_s": 33.1,
+   "loop": true,
+   "bpm": 116,
+   "obs": "loop perfeito: tocar repetindo, sem pausa; volume sugerido 40-60%"
+  },
+  "efeitos": {
+   "moeda": "audio/efeitos/moeda.wav",
+   "pegar_item": "audio/efeitos/pegar_item.wav",
+   "acerto": "audio/efeitos/acerto.wav",
+   "tentar_de_novo": "audio/efeitos/tentar_de_novo.wav",
+   "texto_letra": "audio/efeitos/texto_letra.wav"
+  },
+  "abertura": {
+   "intro": {
+    "arquivos": [
+     "audio/abertura_intro.ogg",
+     "audio/abertura_intro.mp3",
+     "audio/abertura_intro.wav"
+    ],
+    "duracao_s": 3.48,
+    "loop": false,
+    "obs": "toca UMA vez, junto com a placa descendo"
+   },
+   "loop": {
+    "arquivos": [
+     "audio/abertura_loop.ogg",
+     "audio/abertura_loop.mp3",
+     "audio/abertura_loop.wav"
+    ],
+    "duracao_s": 27.83,
+    "loop": true,
+    "bpm": 138,
+    "obs": "começa exatamente quando a intro termina e repete enquanto estiver na tela de título"
+   }
   }
  }
 }

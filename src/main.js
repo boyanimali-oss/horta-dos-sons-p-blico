@@ -15,6 +15,7 @@ import { IMAGENS_FONTE, carregarFonteLonga } from './ui/fonte.js';
 import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
 import { abrirArmazem } from './motor/salvar.js';
+import { criarMusica } from './motor/som.js';
 
 const manifest = await carregarManifest();
 const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textosFala, cfgIA] = await Promise.all(
@@ -35,7 +36,16 @@ const mapas = { [fazenda.nome]: fazenda };
 let cena = fazenda;
 const hud = criarHud(tela, ui, estado);
 hud.atras = r => cena.atras(r);
-const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.texto));
+// figura grande e nítida (cartão 64x64 da biblioteca de arte) para cada item que tiver
+const biblioteca = await carregarJSON('arte/biblioteca_lote01.json');
+const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const cartaoPorPalavra = new Map(biblioteca.filter(b => b.ativo).map(b => [semAcento(b.palavra), b.cartao.replace(/^arte\/assets\//, '')]));
+const palavraDoItem = new Map(fonemas.fonemas.flatMap(f => f.palavras).map(p => [p.item, p.palavra]));
+const cartaoDe = item => cartaoPorPalavra.get(semAcento(palavraDoItem.get(item) || '')) || null;
+await carregarImagens([...new Set([...palavraDoItem.keys()].map(cartaoDe).filter(Boolean))]);
+const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.texto), cartaoDe);
+const musica = criarMusica(jogo.musica.faixas, jogo.musica);
+let criancaFalando = false;
 voz.configurarVoz(ui.voz);
 // IA de fonemas: só carrega se o site tiver o modelo
 let statusIA = '';
@@ -96,7 +106,8 @@ function ouvirAteAcertar(vars, { texto, falar, treinoInfo, rigor }) {
     let ouvindo = false, acabou = false;
     const com = status => texto + (status ? '\n' + status : '');
     const status = t => dialogo.trocarTexto(com(t));
-    const terminar = () => { if (acabou) return; acabou = true; calar(); dialogo.fechar(); resolver(true); };
+    criancaFalando = true;
+    const terminar = () => { if (acabou) return; acabou = true; criancaFalando = false; calar(); dialogo.fechar(); resolver(true); };
     const esperarVez = () => { if (mic.automatico()) tentar(); else status(mic.modo() ? textosFala.aperte : textosFala.sem_mic); };
     // no modo ditado, tentar() roda dentro do evento da tecla (o navegador exige)
     function tentar() {
@@ -287,6 +298,7 @@ function telaBrasilTemporaria(saida) {
   const T = telas.brasil_temporario, L = ui.brasil_temporario;
   const voltar = () => irAoMapa(cena.nome, saida.chegada);
   return {
+    trilhaFazenda: true,
     atualizar() {},
     desenhar(ctx) {
       ctx.fillStyle = L.fundo; ctx.fillRect(0, 0, tela.W, tela.H);
@@ -318,6 +330,10 @@ function laco(agora) {
   if (indo) { escuro = Math.min(1, escuro + v); if (escuro >= 1) { aoEscurecer?.(); aoEscurecer = null; atual = proxima; indo = false; if (atual === modoFazenda) cena.pausado = dialogo.aberto; } }
   else escuro = Math.max(0, escuro - v);
   atual.atualizar(dt);
+  // música: abertura no título (some em 1 s ao apertar Enter), trilha na fazenda/corredor, silêncio na história e seleção
+  const tela_ = indo ? proxima : atual;
+  musica.tocar(tela_ === titulo ? 'abertura' : tela_ === modoFazenda || tela_?.trilhaFazenda ? 'fazenda' : null);
+  musica.atualizar(criancaFalando || ('speechSynthesis' in window && speechSynthesis.speaking));
   const ctx = tela.ctx;
   ctx.clearRect(0, 0, tela.W, tela.H);
   atual.desenhar(ctx);

@@ -8,13 +8,16 @@ const SETA = 'ui/seta_direita.png';
 const CHEIA = 'ui/estrela_cheia.png', VAZIA = 'ui/estrela_vazia.png', ENGRACADO = 'ui/icone_modo_engracado.png';
 export const IMAGENS_DIALOGO = [SETA, CHEIA, VAZIA, ENGRACADO];
 
-export function criarDialogo(tela, ui, aoMostrar = () => {}) {
+// cartaoDe(imagem): figura grande e nítida (cartão 64x64 da biblioteca) para o item, se houver
+export function criarDialogo(tela, ui, aoMostrar = () => {}, cartaoDe = () => null) {
   const c = ui.dialogo, cores = ui.cores;
   let atual = null; // { quem, paginas, pagina, letras, escolhas, sel, resolver, tempo }
 
   function montarPagina(d) {
     const fala = d.falas[d.indice];
-    const linhas = quebrarLinhas(tela.ctx, fala.texto, c.largura_texto - (fala.imagem ? larguraImagem(fala.imagem) : 0));
+    const cartao = fala.imagem ? cartaoDe(fala.imagem) : null;
+    const pequena = fala.imagem && !cartao;
+    const linhas = quebrarLinhas(tela.ctx, fala.texto, c.largura_texto - (pequena ? larguraImagem(fala.imagem) : 0));
     const max = fala.escolhas ? Math.min(2, c.linhas_max) : c.linhas_max;
     d.paginas = [];
     for (let i = 0; i < linhas.length; i += max) d.paginas.push(linhas.slice(i, i + max));
@@ -24,7 +27,8 @@ export function criarDialogo(tela, ui, aoMostrar = () => {}) {
     d.escolhas = fala.escolhas || null;
     d.soTeclas = !!fala.so_teclas;   // escolha só pelas teclas/clique (o terapeuta decide)
     d.sel = d.soTeclas ? -1 : 0;
-    d.imagem = fala.imagem || null;
+    d.imagem = pequena ? fala.imagem : null;
+    d.cartao = cartao;
     d.rotulo = fala.rotulo || null;        // nome do objeto, bem pequeno no canto
     d.travada = !!fala.travada;           // Espaço não avança (o jogo fecha quando a fala é aprovada)
     d.aoTecla = fala.aoTecla || null;
@@ -142,6 +146,12 @@ export function criarDialogo(tela, ui, aoMostrar = () => {}) {
       if (d.imagem) {
         const [iw, ih] = info(d.imagem).tamanho, k = c.imagem_escala;
         ctx.drawImage(img(d.imagem), tx - larguraImagem(d.imagem), Math.round(by + (bh - ih * k) / 2), iw * k, ih * k);
+      }
+      // cartão grande por cima da caixa, com o nome pequeno no canto (como o rótulo)
+      if (d.cartao) {
+        const [px, py, pw, ph] = c.cartao_painel, [cw, chh] = info(d.cartao).tamanho;
+        painel(ctx, px, py, pw, ph);
+        ctx.drawImage(img(d.cartao), px + Math.round((pw - cw) / 2), py + Math.round((ph - chh) / 2));
       }
       // texto letra por letra
       estiloLonga(ctx);

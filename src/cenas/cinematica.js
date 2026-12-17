@@ -10,12 +10,12 @@
 //   ["imagem", coisa, caminho]       troca a imagem (ex.: porta do ônibus aberta)
 import { carregarImagens, info, img } from '../motor/assets.js';
 import { criarMapa, IMAGENS_CHAO } from '../motor/mapa.js';
-import { criarPersonagem } from '../motor/personagem.js';
+import { criarPersonagem, SOMBRA } from '../motor/personagem.js';
 
 const BRILHO = 'itens/brilho_4quadros.png';
 
 export function imagensDaCinematica(cfg) {
-  return [...IMAGENS_CHAO, BRILHO,
+  return [...IMAGENS_CHAO, BRILHO, SOMBRA,
     ...(cfg.objetos || []).map(o => o.img),
     ...Object.values(cfg.atores || {}).map(a => a.sprite),
     ...Object.values(cfg.coisas || {}).flatMap(c => [c.img, ...(c.outras || [])])];

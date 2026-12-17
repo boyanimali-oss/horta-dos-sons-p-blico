@@ -14,6 +14,7 @@ Fazenda ⇄ (porteira) Corredor ⇄ Mapa do Brasil → Fazenda de outra criança
 - Fundo: `assets/telas/titulo_fundo.png` (a fazenda vista da entrada).
 - O portal de madeira (`ui/portal_entrada.png`) fica fixo na frente da fazenda.
 - A placa antiga (`ui/placa_titulo.png`) **desce pelas correntes** (`ui/corrente.png`) do alto da tela até ficar pendurada na viga (≈1 s), dá um pequeno **balanço** (2–3 oscilações cada vez menores) e para.
+- Música: `audio/abertura_intro.ogg` toca junto com a placa descendo e emenda em `audio/abertura_loop.ogg`, que repete. Ao apertar Enter, a música some em ~1 s.
 - Depois aparece "APERTE ENTER PARA COMEÇAR" piscando (0,5 s ligado / 0,5 s desligado).
 - **Enter** inicia. Referência: `mockups/01_tela_titulo`.
 
@@ -40,7 +41,7 @@ Referência: `mockups/03_selecao_personagem`. A folha de sprite a carregar segue
 A tela escurece (fade) → ônibus entra pela esquerda na estrada dentro da fazenda → para → porta abre (`onibus_porta_aberta.png`) → a criança desce → ônibus vai embora → o controle passa ao jogador.
 
 ## 6. Mapas
-- **Fazenda** (30×20 tiles, `mockups/04`): casa, caixa de correio, árvores, rio com ponte, lago, área de solo arado para plantar no futuro, Tio David perto da horta, porteira embaixo.
+- **Fazenda** (30×20 tiles, `mockups/04`): casa (começa no nível 1), poço, caixa de correio, árvores frutíferas, rio com ponte, lago, caminho de pedras, horta com solo arado e plantações, Tio David perto da horta, porteira embaixo.
 - **Corredor** (`mockups/08`): caminho cercado de árvores frutíferas. Sai da porteira da fazenda e leva ao mapa do Brasil.
 - **Mapa do Brasil** (`mockups/09`): mapa com os estados (desenhar a partir de dados reais, por exemplo a malha de UFs do IBGE em GeoJSON, rasterizada em estilo pixel com a paleta do jogo).
   - Pino vermelho em cada cidade com criança cadastrada; pino azul na cidade do jogador; ícone da cidade dos NPCs.
@@ -65,7 +66,7 @@ Os fonemas, as palavras de cada fonema e as falas do Tio David devem ficar num a
 ## 8. Moedas e progresso
 - Contador no canto superior (`ui/moeda_4quadros.png` + painel).
 - Salvar: nome, idade, estado, cidade, aparência, moedas, itens e progresso.
-- Futuro: loja de roupas na cidade usando as moedas.
+- Futuro: loja de roupas na cidade e **melhorias da casa** usando as moedas: subir de nível (cabana → casa → casarão) e trocar a cor do telhado e da porta (ASSETS.md §4.1).
 
 **Dados de crianças:** a parte online (ver outras crianças no mapa) precisa de um servidor. Mostrar só o apelido e a cidade (nunca nome completo ou idade) e pensar no consentimento dos responsáveis.
 

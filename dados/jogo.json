@@ -16,5 +16,21 @@
  "rigor": "medio",
  "rigor_engracado": "leve",
  "chave_salvamento": "fazenda_dos_fonemas",
- "salvar_a_cada_segundos": 2
+ "salvar_a_cada_segundos": 2,
+ "musica": {
+  "faixas": {
+   "abertura": {
+    "intro": "audio/abertura_intro.mp3",
+    "loop": "audio/abertura_loop.mp3"
+   },
+   "fazenda": {
+    "loop": "audio/trilha_fazenda_loop.mp3"
+   }
+  },
+  "volume": 0.15,
+  "volume_falando": 0.04,
+  "transicao_segundos": 0.25,
+  "troca_segundos": 1,
+  "ligada": true
+ }
 }

@@ -104,3 +104,74 @@ def pad(grid, w, h, bottom_margin=2):
 
 def shade_col(c, f):
     return tuple(max(0, min(255, int(v * f))) for v in c[:3])
+
+
+def _lighten(c, f=1.14, add=10):
+    return tuple(min(255, int(v * f) + add) for v in c[:3])
+
+
+def selout(img, dark=(43, 29, 20)):
+    """Contorno colorido: cada pixel de borda usa um tom escuro da cor vizinha (base e pés ficam no escuro puro)."""
+    w, h = img.size
+    px = img.load()
+    filled = [[px[x, y][3] > 0 for x in range(w)] for y in range(h)]
+    out = {}
+    for y in range(h):
+        for x in range(w):
+            if filled[y][x]:
+                continue
+            cols = []
+            below = False
+            for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+                nx, ny = x + dx, y + dy
+                if 0 <= nx < w and 0 <= ny < h and filled[ny][nx]:
+                    cols.append(px[nx, ny])
+                    if dy == -1:
+                        below = True
+            if not cols:
+                continue
+            if below and len(cols) == 1:
+                out[(x, y)] = dark
+                continue
+            c = tuple(sum(cc[i] for cc in cols) // len(cols) for i in range(3))
+            out[(x, y)] = tuple(int(c[i] * 0.36 + dark[i] * 0.5) for i in range(3))
+    for (x, y), c in out.items():
+        px[x, y] = (c[0], c[1], c[2], 255)
+    return img
+
+
+def render2(grid, pal, shade=True):
+    """Como render(), mas com 3 tons (luz automática à esquerda/topo) e contorno colorido."""
+    check(grid)
+    h, w = len(grid), len(grid[0])
+    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    px = img.load()
+
+    def empty(x, y):
+        return x < 0 or y < 0 or x >= w or y >= h or grid[y][x] == "."
+
+    def other(x, y, c):
+        return empty(x, y) or grid[y][x] != c
+
+    for y in range(h):
+        for x in range(w):
+            c = grid[y][x]
+            if c == ".":
+                continue
+            e = pal[c]
+            if isinstance(e[0], int):
+                col = e
+            else:
+                base = e[0]
+                sh = e[1] if len(e) > 1 and e[1] else None
+                hi = e[2] if len(e) > 2 and e[2] else _lighten(base)
+                col = base
+                if shade and sh and (empty(x + 1, y) or empty(x, y + 1)):
+                    col = sh
+                elif shade and sh and other(x, y + 1, c) and not empty(x, y + 1) and len(e) > 1:
+                    col = base
+                elif shade and (empty(x - 1, y) or other(x, y - 1, c)):
+                    col = hi
+            px[x, y] = rgba(col)
+    selout(img)
+    return img

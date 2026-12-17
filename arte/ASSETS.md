@@ -1,4 +1,4 @@
-# A Fazenda dos Fonemas — Guia de arte para implementação
+# A Fazenda dos Fonemas — Guia de arte para implementação (versão 2, estilo detalhado)
 
 Este pacote tem toda a arte inicial do jogo. Leia este arquivo inteiro antes de usar as imagens.
 Os detalhes técnicos de cada arquivo (tamanho, quadros, âncoras) estão em `manifest.json`.
@@ -12,7 +12,8 @@ Os detalhes técnicos de cada arquivo (tamanho, quadros, âncoras) estão em `ma
   - Phaser: `pixelArt: true`. Godot: filtro `Nearest`. Unity: Filter Mode = Point, compressão desligada.
 - **Câmera:** arredondar a posição da câmera e dos sprites para pixels inteiros (evita tremido).
 - **Profundidade (y-sort):** objetos e personagens são desenhados em ordem do **y da base** (pés). Quem está mais embaixo na tela fica na frente.
-- **Contorno:** toda a arte usa contorno marrom-escuro `#2b1d14`. Arte nova deve seguir isso.
+- **Contorno:** cenário e objetos usam contorno marrom-escuro `#2b1d14`. Personagens e itens usam contorno colorido (tom escuro da própria cor) com luz vindo de cima-esquerda. Arte nova deve seguir isso.
+- **Sombra dos personagens:** desenhar `personagens/sombra_personagem.png` embaixo de todo personagem, centralizada nos pés.
 
 ## 2. Personagens — `assets/personagens/`
 
@@ -42,32 +43,53 @@ Uma folha pronta para cada combinação da tela de seleção. Nome do arquivo:
 - `pai.png` — usado na história de abertura.
 - `seu_ze.png`, `dona_rosa.png`, `padeiro.png` — moradores da cidade dos NPCs (Dona Rosa pode ser a dona da loja de roupas).
 
-## 3. Tiles — `assets/tiles/`
-- `grama_1..3.png` (variar aleatoriamente), `grama_flores_1..2.png` (usar em ~5% dos tiles).
+## 3. Tiles — `assets/tiles/` e `assets/plantacoes/`
+- `grama_1..3.png` (variar aleatoriamente), `grama_flores_1..2.png` (usar em ~5% dos tiles), `capim_alto.png` (decoração por cima da grama, sem colisão).
 - `terra.png`, `solo_arado.png` (área de plantar), `solo_arado_molhado.png`, `ponte.png`.
-- `broto_estagio1..3.png` — plantas crescendo sobre o solo arado.
-- **Autotiles 4×4** (`agua_autotile_quadro1/2.png`, `caminho_autotile.png`): cada tile de 16×16 tem um nome em `manifest.json` → `nomes`. O nome diz **de que lado fica a grama**:
+- **Caminho:** `caminho_pedras_1..3.png` — tiles de pedras sobre terra. Alternar as 3 versões ao longo do caminho (não é autotile).
+- **Água (autotile 4×4):** `agua_autotile_quadro1/2.png`. Cada tile de 16×16 tem um nome em `manifest.json` → `nomes`, que diz **de que lado fica a grama**:
   - `n, s, e, w` = grama em cima, embaixo, direita, esquerda; `nw, ne, sw, se` = cantos externos.
   - `inner_nw...inner_se` = cantos internos (só a diagonal é grama). `c` = centro. `single`, `ns`, `we` = peças isoladas/estreitas.
-  - Regra: para cada célula de água/caminho, veja os 4 vizinhos; vizinho que não é água/caminho = grama naquele lado. Se nenhum lado for grama, olhe as diagonais para os cantos internos.
-- Água: alternar quadro 1 e 2 a cada ~500 ms.
+  - Regra: para cada célula de água, veja os 4 vizinhos; vizinho que não é água = grama naquele lado. Se nenhum lado for grama, olhe as diagonais para os cantos internos.
+  - Alternar quadro 1 e 2 a cada ~500 ms. `vitoria_regia.png` é decoração por cima da água.
+- **Plantações** (`plantacoes/`): `broto_estagio1..3.png` (16×16) e `cenoura.png`, `milho.png`, `alface.png` (16×24, a base fica no fundo do tile de solo).
 
 ## 4. Objetos — `assets/objetos/`
+Objetos são posicionados pela **base** (linha de baixo da imagem) e entram no y-sort.
+
 | Arquivo | Tamanho | Observação |
 |---|---|---|
-| `casa_fazenda.png` | 80×80 | Porta em (40, 74). Colisão: base da casa |
-| `arvore*.png` | 32×48 | Normal, `macieira`, `laranjeira`, `mangueira` (corredor). Colisão só no tronco |
-| `caixa_correio*.png` | 16×32 | Com e sem bandeira levantada (tem carta) |
-| `cerca_horizontal/vertical/poste.png` | 16×16 | |
-| `porteira_fechada/aberta.png` | 32×16 | Saída da fazenda para o corredor |
-| `onibus*.png` | 96×48 | Virado para a direita; espelhar para ir à esquerda. Porta aberta para a criança descer |
-| `arbusto*.png`, `pedra.png`, `placa.png` | 16×16 | Decoração com colisão |
+| `casa/casa_nivel{1,2,3}_telhado-{cor}_porta-{cor}.png` | 96×100 · 128×112 · 160×136 | Ver seção 4.1 |
+| `arvore.png`, `arvore_macieira/laranjeira/mangueira.png` | 48×80 | Colisão só no tronco (10×6 px na base). A laranjeira tem flores |
+| `arbusto.png`, `arbusto_frutinhas.png` | 24×24 | Colisão |
+| `pedra.png` (16×16), `pedra_grande.png` (24×24) | | Colisão |
+| `poco.png` | 32×48 | Colisão na base de pedra |
+| `cerca_horizontal/vertical/poste.png` | 16×24 | A base fica no fundo do tile; colisão de 1 tile |
+| `porteira_fechada/aberta.png` | 32×24 | Saída da fazenda para o corredor |
+| `caixa_correio.png`, `caixa_correio_com_carta.png` | 16×32 | Bandeira levantada = tem carta |
+| `placa.png` | 16×24 | Placa de madeira |
+| `onibus.png`, `onibus_porta_aberta.png` | 112×56 | Virado para a direita; espelhar para ir à esquerda |
+
+### 4.1 Casa e melhorias (para a loja, no futuro)
+- **Nível 1 — cabana** (96×100): a casa do começo.
+- **Nível 2 — casa** (128×112): duas janelas com floreiras e venezianas, cobertura na porta, lampião, arbustos com flores.
+- **Nível 3 — casarão** (160×136): janela no sótão, varanda de madeira com corrimão, dois lampiões.
+- **Telhado:** `vermelho`, `azul`, `verde`, `marrom`. **Porta:** `vermelho`, `madeira`. Cada combinação já vem pronta: o jogo só escolhe o arquivo pelo nível + cores compradas.
+- Colisão: retângulo das paredes (deixar a porta livre para entrar). Referência: `mockups/11_casa_niveis_e_telhados`.
 
 ## 5. Itens coletáveis — `assets/itens/`
 16×16 cada: `maca, banana, uva, cenoura, milho, ovo, peixe, chave, balde, pa, sino, bola` (a palavra em português está no manifest).
 - Quando espalhados no mapa, desenhar `brilho_4quadros.png` por cima (animação em loop) para a criança achar.
 - Ao coletar, o item vai para o primeiro slot livre da bolsa.
 - Cada fonema vai precisar do seu conjunto de objetos. Mais itens podem ser desenhados no mesmo estilo (16×16, contorno escuro, luz vindo de cima-esquerda).
+
+## 5.1 Biblioteca de palavras — `assets/biblioteca/lote01/` + `biblioteca_lote01.json`
+30 objetos com imagem nítida para a criança saber **qual palavra falar**, em ordem de dificuldade:
+monossílabas (pá, pão, sol, flor, boi, trem) → dissílabas (vaca, pato, porco, sapo, rato, ovo, uva, milho, balde) → trissílabas (cavalo, galinha, cachorro, coelho, cenoura, banana, tomate, regador) → polissílabas (borboleta, melancia, abacaxi, tartaruga, joaninha, espantalho, bicicleta).
+- Cada palavra tem `{id}_cartao.png` (64×64, para mostrar qual palavra dizer) e `{id}_icone.png` (16×16, no mapa e na bolsa). `originais_256/` guarda o desenho grande, caso precise de outro tamanho.
+- `biblioteca_lote01.json` traz para cada palavra: sílabas, número de sílabas, tipo silábico, categoria e **sons** presentes (ex.: "/p/ início", "R final de sílaba", "encontro /tr/ início"). O jogo filtra por esses sons ao montar a rodada do fonema escolhido.
+- Os sons foram marcados para facilitar; **a equipe clínica deve revisar** antes de usar.
+- Revisão visual: `mockups/12_biblioteca_lote01_revisao_x2.png`.
 
 ## 6. Interface — `assets/ui/`
 - **Título — placa de madeira antiga na entrada da fazenda:**
@@ -81,6 +103,12 @@ Uma folha pronta para cada combinação da tela de seleção. Nome do arquivo:
 - `estrela_cheia/vazia.png`: contador das 10 repetições do treino DTTC. `icone_modo_engracado.png`: indica as repetições "de forma engraçada".
 - `tecla_espaco.png`, `tecla_enter.png`, `seta_*.png`, `cor_*.png` (+ `_selecionada`).
 - `pino_mapa_jogador.png` (vermelho = outras crianças), `pino_mapa_voce.png` (azul = o próprio jogador), `icone_cidade_npcs.png`.
+
+## 6.1 Áudio — `assets/audio/`
+- **Abertura (tela de título):** `abertura_intro.ogg` (fanfarra de ~3,5 s, toca **uma vez** enquanto a placa desce) e, emendado logo em seguida, `abertura_loop.ogg` (~28 s, 138 BPM, animado, **repete** enquanto o jogador está na tela de título). Ao apertar Enter, fazer fade-out de ~1 s.
+- **Fazenda:** `trilha_fazenda_loop.ogg` (use este no jogo; `.mp3` e `.wav` também incluídos): música original em estilo videogame antigo, alegre, 116 BPM, ~33 s, **loop perfeito** (tocar repetindo sem pausa). Volume sugerido 40–60%, com opção de desligar.
+- `efeitos/`: `moeda.wav` (+100 moedas), `pegar_item.wav` (item foi para a bolsa), `acerto.wav` (repetição certa / tarefa concluída), `tentar_de_novo.wav` (suave, sem tom de erro), `texto_letra.wav` (bipe curto a cada letra do diálogo).
+- Durante a fala da criança (gravação/reconhecimento de voz), **abaixar ou pausar a música**.
 
 ## 7. Fontes
 - `fonte/fonte_5x7.png` + `manifest.json → glifos`: fonte bitmap só com MAIÚSCULAS, números e os acentos usados (É Ê Ã Á Ç). Usar em títulos, botões, números de moedas e etiquetas.
@@ -101,6 +129,7 @@ Cada tela existe em `_base.png` (320×180, tamanho real) e ampliada (`_x3`). **S
 | `08_corredor_frutiferas` | Segundo mapa: caminho com árvores frutíferas dos dois lados |
 | `09_mapa_brasil_layout` | Layout da seleção de mapas: pinos, ícone da cidade e tooltip (apelido + terapeuta). O desenho do Brasil deve vir de dados reais (ver GAME_DESIGN.md) |
 | `10_todas_as_roupas` | Todas as 30 combinações do jogador lado a lado |
+| `11_casa_niveis_e_telhados` | Os 3 níveis da casa com as 4 cores de telhado |
 
 ## 9. Gerar de novo / mudar cores
-A pasta `fonte_geradora/` tem o código Python (Pillow) que gerou tudo. Para mudar uma cor (ex.: camisa, macacão do Tio David), edite as paletas em `characters.py`, `world.py` ou `sign.py` e rode `python3 build.py`.
+A pasta `fonte_geradora/` tem o código Python (Pillow) que gerou tudo. Para mudar uma cor (ex.: camisa, macacão do Tio David), edite as paletas em `characters.py`, `world.py`, `world2.py` (cenário e casa) ou `sign.py` e rode `python3 build.py`.

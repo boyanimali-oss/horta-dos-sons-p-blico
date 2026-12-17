@@ -1,93 +1,249 @@
 {
- "_sobre": "Caixas de colisão [x, y, largura, altura] em pixels, relativas ao canto superior esquerdo da imagem. Valores tirados do manifest (casa e árvores) e do contorno visível das outras imagens.",
- "objetos/casa_fazenda.png": [
-  8,
-  44,
-  64,
-  32
- ],
- "objetos/arvore.png": [
-  12,
-  40,
-  8,
-  6
- ],
- "objetos/arvore_macieira.png": [
-  12,
-  40,
-  8,
-  6
- ],
- "objetos/arvore_laranjeira.png": [
-  12,
-  40,
-  8,
-  6
- ],
- "objetos/arvore_mangueira.png": [
-  12,
-  40,
-  8,
-  6
- ],
- "objetos/caixa_correio.png": [
-  5,
-  24,
-  7,
-  6
- ],
- "objetos/caixa_correio_com_carta.png": [
-  5,
-  24,
-  7,
-  6
- ],
- "objetos/arbusto.png": [
-  1,
-  8,
-  14,
-  8
- ],
- "objetos/arbusto_frutinhas.png": [
-  1,
-  8,
-  14,
-  8
- ],
- "objetos/pedra.png": [
-  2,
-  8,
-  13,
-  6
- ],
- "objetos/placa.png": [
-  4,
-  10,
-  8,
-  5
- ],
- "objetos/cerca_horizontal.png": [
-  0,
-  8,
-  16,
-  7
- ],
- "objetos/cerca_vertical.png": [
-  5,
-  0,
-  6,
-  16
- ],
- "objetos/porteira_fechada.png": [
-  0,
-  6,
-  32,
-  10
- ],
+ "_sobre": "Caixas de colisão [x, y, largura, altura] em pixels, relativas ao canto superior esquerdo da imagem (arte v2). Árvores: tronco 10x6 na âncora da base (manifest). Casa: retângulo das paredes.",
  "personagem": {
   "_sobre": "retângulo 10x6 centrado nos pés (ASSETS.md §2)",
   "largura": 10,
   "altura": 6
  },
- "alcance_interacao": 10
+ "alcance_interacao": 10,
+ "objetos/casa/casa_nivel1_telhado-vermelho_porta-vermelho.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-vermelho_porta-madeira.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-azul_porta-vermelho.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-azul_porta-madeira.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-verde_porta-vermelho.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-verde_porta-madeira.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-marrom_porta-vermelho.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel1_telhado-marrom_porta-madeira.png": [
+  12,
+  64,
+  72,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-vermelho_porta-vermelho.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-vermelho_porta-madeira.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-azul_porta-vermelho.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-azul_porta-madeira.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-verde_porta-vermelho.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-verde_porta-madeira.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-marrom_porta-vermelho.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel2_telhado-marrom_porta-madeira.png": [
+  12,
+  74,
+  104,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-vermelho_porta-vermelho.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-vermelho_porta-madeira.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-azul_porta-vermelho.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-azul_porta-madeira.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-verde_porta-vermelho.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-verde_porta-madeira.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-marrom_porta-vermelho.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/casa/casa_nivel3_telhado-marrom_porta-madeira.png": [
+  12,
+  94,
+  136,
+  22
+ ],
+ "objetos/arvore.png": [
+  19,
+  68,
+  10,
+  6
+ ],
+ "objetos/arvore_macieira.png": [
+  19,
+  68,
+  10,
+  6
+ ],
+ "objetos/arvore_laranjeira.png": [
+  19,
+  68,
+  10,
+  6
+ ],
+ "objetos/arvore_mangueira.png": [
+  19,
+  68,
+  10,
+  6
+ ],
+ "objetos/arbusto.png": [
+  2,
+  14,
+  20,
+  9
+ ],
+ "objetos/arbusto_frutinhas.png": [
+  2,
+  14,
+  20,
+  9
+ ],
+ "objetos/pedra.png": [
+  1,
+  9,
+  15,
+  7
+ ],
+ "objetos/pedra_grande.png": [
+  2,
+  14,
+  20,
+  10
+ ],
+ "objetos/poco.png": [
+  4,
+  30,
+  24,
+  13
+ ],
+ "objetos/caixa_correio.png": [
+  4,
+  25,
+  9,
+  7
+ ],
+ "objetos/caixa_correio_com_carta.png": [
+  4,
+  25,
+  9,
+  7
+ ],
+ "objetos/placa.png": [
+  3,
+  16,
+  10,
+  7
+ ],
+ "objetos/cerca_horizontal.png": [
+  0,
+  12,
+  16,
+  10
+ ],
+ "objetos/cerca_vertical.png": [
+  4,
+  8,
+  8,
+  16
+ ],
+ "objetos/cerca_poste.png": [
+  4,
+  12,
+  8,
+  10
+ ],
+ "objetos/porteira_fechada.png": [
+  0,
+  12,
+  32,
+  10
+ ]
 }

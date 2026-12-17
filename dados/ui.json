@@ -80,7 +80,13 @@
    "estrelas_dy": 3,
    "estrela_passo": 11,
    "icone_dx": 4
-  }
+  },
+  "cartao_painel": [
+   120,
+   10,
+   80,
+   80
+  ]
  },
  "dica_interagir": {
   "acima_do_objeto": 4,

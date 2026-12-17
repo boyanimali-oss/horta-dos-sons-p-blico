@@ -1,0 +1,525 @@
+[
+ {
+  "id": "pa-01",
+  "palavra": "pá",
+  "silabas": "pá",
+  "num_silabas": 1,
+  "tipo_silabico": "monossílaba",
+  "categoria": "objeto",
+  "sons": [
+   "/p/ início"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/pa_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/pa_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "pao-01",
+  "palavra": "pão",
+  "silabas": "pão",
+  "num_silabas": 1,
+  "tipo_silabico": "monossílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/p/ início"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/pao_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/pao_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "sol-01",
+  "palavra": "sol",
+  "silabas": "sol",
+  "num_silabas": 1,
+  "tipo_silabico": "monossílaba",
+  "categoria": "natureza",
+  "sons": [
+   "/s/ início",
+   "L final (som de u)"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/sol_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/sol_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "flor-01",
+  "palavra": "flor",
+  "silabas": "flor",
+  "num_silabas": 1,
+  "tipo_silabico": "monossílaba",
+  "categoria": "natureza",
+  "sons": [
+   "encontro /fl/ início",
+   "R final"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/flor_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/flor_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "boi-01",
+  "palavra": "boi",
+  "silabas": "boi",
+  "num_silabas": 1,
+  "tipo_silabico": "monossílaba",
+  "categoria": "animal",
+  "sons": [
+   "/b/ início"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/boi_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/boi_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "trem-01",
+  "palavra": "trem",
+  "silabas": "trem",
+  "num_silabas": 1,
+  "tipo_silabico": "monossílaba",
+  "categoria": "objeto",
+  "sons": [
+   "encontro /tr/ início"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/trem_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/trem_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "vaca-01",
+  "palavra": "vaca",
+  "silabas": "va-ca",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/v/ início",
+   "/k/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/vaca_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/vaca_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "pato-01",
+  "palavra": "pato",
+  "silabas": "pa-to",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/p/ início",
+   "/t/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/pato_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/pato_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "porco-01",
+  "palavra": "porco",
+  "silabas": "por-co",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/p/ início",
+   "R final de sílaba",
+   "/k/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/porco_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/porco_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "sapo-01",
+  "palavra": "sapo",
+  "silabas": "sa-po",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/s/ início",
+   "/p/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/sapo_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/sapo_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "rato-01",
+  "palavra": "rato",
+  "silabas": "ra-to",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "animal",
+  "sons": [
+   "R forte início",
+   "/t/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/rato_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/rato_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "ovo-01",
+  "palavra": "ovo",
+  "silabas": "o-vo",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/v/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/ovo_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/ovo_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "uva-01",
+  "palavra": "uva",
+  "silabas": "u-va",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/v/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/uva_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/uva_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "milho-01",
+  "palavra": "milho",
+  "silabas": "mi-lho",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/m/ início",
+   "LH meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/milho_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/milho_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "balde-01",
+  "palavra": "balde",
+  "silabas": "bal-de",
+  "num_silabas": 2,
+  "tipo_silabico": "dissílaba",
+  "categoria": "objeto",
+  "sons": [
+   "/b/ início",
+   "L final de sílaba",
+   "/d/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/balde_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/balde_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "cavalo-01",
+  "palavra": "cavalo",
+  "silabas": "ca-va-lo",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/k/ início",
+   "/v/ meio",
+   "/l/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/cavalo_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/cavalo_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "galinha-01",
+  "palavra": "galinha",
+  "silabas": "ga-li-nha",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/g/ início",
+   "/l/ meio",
+   "NH meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/galinha_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/galinha_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "cachorro-01",
+  "palavra": "cachorro",
+  "silabas": "ca-chor-ro",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/k/ início",
+   "CH meio",
+   "R forte meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/cachorro_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/cachorro_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "coelho-01",
+  "palavra": "coelho",
+  "silabas": "co-e-lho",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/k/ início",
+   "LH meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/coelho_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/coelho_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "cenoura-01",
+  "palavra": "cenoura",
+  "silabas": "ce-nou-ra",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/s/ início",
+   "/n/ meio",
+   "R fraco meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/cenoura_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/cenoura_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "banana-01",
+  "palavra": "banana",
+  "silabas": "ba-na-na",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/b/ início",
+   "/n/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/banana_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/banana_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "tomate-01",
+  "palavra": "tomate",
+  "silabas": "to-ma-te",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/t/ início",
+   "/m/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/tomate_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/tomate_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "regador-01",
+  "palavra": "regador",
+  "silabas": "re-ga-dor",
+  "num_silabas": 3,
+  "tipo_silabico": "trissílaba",
+  "categoria": "objeto",
+  "sons": [
+   "R forte início",
+   "/g/ meio",
+   "/d/ meio",
+   "R final"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/regador_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/regador_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "borboleta-01",
+  "palavra": "borboleta",
+  "silabas": "bor-bo-le-ta",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/b/ início",
+   "R final de sílaba",
+   "/l/ meio",
+   "/t/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/borboleta_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/borboleta_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "melancia-01",
+  "palavra": "melancia",
+  "silabas": "me-lan-ci-a",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/m/ início",
+   "/l/ meio",
+   "/s/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/melancia_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/melancia_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "abacaxi-01",
+  "palavra": "abacaxi",
+  "silabas": "a-ba-ca-xi",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "alimento",
+  "sons": [
+   "/b/ meio",
+   "/k/ meio",
+   "X (som de CH) meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/abacaxi_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/abacaxi_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "tartaruga-01",
+  "palavra": "tartaruga",
+  "silabas": "tar-ta-ru-ga",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "animal",
+  "sons": [
+   "/t/ início",
+   "R final de sílaba",
+   "R fraco meio",
+   "/g/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/tartaruga_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/tartaruga_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "joaninha-01",
+  "palavra": "joaninha",
+  "silabas": "jo-a-ni-nha",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "animal",
+  "sons": [
+   "J início",
+   "/n/ meio",
+   "NH meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/joaninha_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/joaninha_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "espantalho-01",
+  "palavra": "espantalho",
+  "silabas": "es-pan-ta-lho",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "fazenda",
+  "sons": [
+   "S final de sílaba",
+   "/p/ meio",
+   "/t/ meio",
+   "LH meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/espantalho_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/espantalho_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ },
+ {
+  "id": "bicicleta-01",
+  "palavra": "bicicleta",
+  "silabas": "bi-ci-cle-ta",
+  "num_silabas": 4,
+  "tipo_silabico": "polissílaba",
+  "categoria": "objeto",
+  "sons": [
+   "/b/ início",
+   "/s/ meio",
+   "encontro /kl/ meio",
+   "/t/ meio"
+  ],
+  "cartao": "arte/assets/biblioteca/lote01/bicicleta_cartao.png",
+  "icone": "arte/assets/biblioteca/lote01/bicicleta_icone.png",
+  "origem": "lote01",
+  "aprovado_por": null,
+  "ativo": true
+ }
+]
