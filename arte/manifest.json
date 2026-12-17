@@ -1,0 +1,2371 @@
+{
+ "escala_base": "1 pixel de arte = 1 unidade; renderizar com nearest-neighbor, zoom inteiro (x3 ou x4)",
+ "tile": 16,
+ "resolucao_base": [
+  320,
+  180
+ ],
+ "arquivos": {
+  "personagens/jogador/menino_vermelha_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "vermelha",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menino_vermelha_short_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "vermelha",
+    "bottom": "short",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menino_azul_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "azul",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menino_azul_short_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "azul",
+    "bottom": "short",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menino_verde_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "verde",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menino_verde_short_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "verde",
+    "bottom": "short",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_vermelha_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "vermelha",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_vermelha_saia_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "vermelha",
+    "bottom": "saia",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_azul_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "azul",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_azul_saia_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "azul",
+    "bottom": "saia",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_verde_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "verde",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_verde_saia_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "verde",
+    "bottom": "saia",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_rosa_jeans_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "rosa",
+    "bottom": "jeans",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_rosa_saia_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "rosa",
+    "bottom": "saia",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menina_vestido-rosa_semchapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "rosa",
+    "bottom": "vestido",
+    "hat": false
+   }
+  },
+  "personagens/jogador/menino_vermelha_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "vermelha",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menino_vermelha_short_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "vermelha",
+    "bottom": "short",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menino_azul_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "azul",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menino_azul_short_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "azul",
+    "bottom": "short",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menino_verde_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "verde",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menino_verde_short_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": false,
+    "shirt": "verde",
+    "bottom": "short",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_vermelha_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "vermelha",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_vermelha_saia_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "vermelha",
+    "bottom": "saia",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_azul_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "azul",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_azul_saia_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "azul",
+    "bottom": "saia",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_verde_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "verde",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_verde_saia_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "verde",
+    "bottom": "saia",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_rosa_jeans_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "rosa",
+    "bottom": "jeans",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_rosa_saia_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "rosa",
+    "bottom": "saia",
+    "hat": true
+   }
+  },
+  "personagens/jogador/menina_vestido-rosa_chapeu.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8,
+   "opcoes": {
+    "girl": true,
+    "shirt": "rosa",
+    "bottom": "vestido",
+    "hat": true
+   }
+  },
+  "personagens/npcs/tio_david.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8
+  },
+  "personagens/npcs/pai.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8
+  },
+  "personagens/npcs/seu_ze.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8
+  },
+  "personagens/npcs/dona_rosa.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8
+  },
+  "personagens/npcs/padeiro.png": {
+   "tamanho": [
+    64,
+    128
+   ],
+   "tipo": "spritesheet",
+   "quadro": [
+    16,
+    32
+   ],
+   "colunas": 4,
+   "linhas": 4,
+   "linhas_ordem": [
+    "baixo",
+    "esquerda",
+    "direita",
+    "cima"
+   ],
+   "colunas_ordem": [
+    "parado",
+    "passo_A",
+    "parado",
+    "passo_B"
+   ],
+   "ancora_pes": [
+    8,
+    30
+   ],
+   "fps_caminhada": 8
+  },
+  "ui/retrato_tio_david.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
+  },
+  "ui/retrato_pai.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
+  },
+  "ui/retrato_menino.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
+  },
+  "ui/retrato_menina.png": {
+   "tamanho": [
+    56,
+    56
+   ],
+   "tipo": "retrato"
+  },
+  "tiles/grama_1.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/grama_2.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/grama_3.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/grama_flores_1.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/grama_flores_2.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/terra.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/solo_arado.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile",
+   "obs": "área onde o jogador pode plantar"
+  },
+  "tiles/solo_arado_molhado.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile"
+  },
+  "tiles/ponte.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "tile",
+   "obs": "atravessa rio vertical; colisão liberada"
+  },
+  "tiles/agua_autotile_quadro1.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "autotile_4x4",
+   "nomes": {
+    "nw": [
+     0,
+     0
+    ],
+    "n": [
+     16,
+     0
+    ],
+    "ne": [
+     32,
+     0
+    ],
+    "inner_nw": [
+     48,
+     0
+    ],
+    "w": [
+     0,
+     16
+    ],
+    "c": [
+     16,
+     16
+    ],
+    "e": [
+     32,
+     16
+    ],
+    "inner_ne": [
+     48,
+     16
+    ],
+    "sw": [
+     0,
+     32
+    ],
+    "s": [
+     16,
+     32
+    ],
+    "se": [
+     32,
+     32
+    ],
+    "inner_sw": [
+     48,
+     32
+    ],
+    "single": [
+     0,
+     48
+    ],
+    "ns": [
+     16,
+     48
+    ],
+    "we": [
+     32,
+     48
+    ],
+    "inner_se": [
+     48,
+     48
+    ]
+   },
+   "obs": "alternar quadro 1 e 2 a cada 500 ms; nomes indicam de que lado fica a grama"
+  },
+  "tiles/agua_autotile_quadro2.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "autotile_4x4",
+   "nomes": {
+    "nw": [
+     0,
+     0
+    ],
+    "n": [
+     16,
+     0
+    ],
+    "ne": [
+     32,
+     0
+    ],
+    "inner_nw": [
+     48,
+     0
+    ],
+    "w": [
+     0,
+     16
+    ],
+    "c": [
+     16,
+     16
+    ],
+    "e": [
+     32,
+     16
+    ],
+    "inner_ne": [
+     48,
+     16
+    ],
+    "sw": [
+     0,
+     32
+    ],
+    "s": [
+     16,
+     32
+    ],
+    "se": [
+     32,
+     32
+    ],
+    "inner_sw": [
+     48,
+     32
+    ],
+    "single": [
+     0,
+     48
+    ],
+    "ns": [
+     16,
+     48
+    ],
+    "we": [
+     32,
+     48
+    ],
+    "inner_se": [
+     48,
+     48
+    ]
+   },
+   "obs": "alternar quadro 1 e 2 a cada 500 ms; nomes indicam de que lado fica a grama"
+  },
+  "tiles/caminho_autotile.png": {
+   "tamanho": [
+    64,
+    64
+   ],
+   "tipo": "autotile_4x4",
+   "nomes": {
+    "nw": [
+     0,
+     0
+    ],
+    "n": [
+     16,
+     0
+    ],
+    "ne": [
+     32,
+     0
+    ],
+    "inner_nw": [
+     48,
+     0
+    ],
+    "w": [
+     0,
+     16
+    ],
+    "c": [
+     16,
+     16
+    ],
+    "e": [
+     32,
+     16
+    ],
+    "inner_ne": [
+     48,
+     16
+    ],
+    "sw": [
+     0,
+     32
+    ],
+    "s": [
+     16,
+     32
+    ],
+    "se": [
+     32,
+     32
+    ],
+    "inner_sw": [
+     48,
+     32
+    ],
+    "single": [
+     0,
+     48
+    ],
+    "ns": [
+     16,
+     48
+    ],
+    "we": [
+     32,
+     48
+    ],
+    "inner_se": [
+     48,
+     48
+    ]
+   }
+  },
+  "tiles/broto_estagio1.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "planta"
+  },
+  "tiles/broto_estagio2.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "planta"
+  },
+  "tiles/broto_estagio3.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "planta"
+  },
+  "objetos/casa_fazenda.png": {
+   "tamanho": [
+    80,
+    80
+   ],
+   "tipo": "objeto",
+   "colisao": "retângulo inferior 64x30 (x 8-72, y 44-76)",
+   "porta": [
+    40,
+    74
+   ]
+  },
+  "objetos/arvore.png": {
+   "tamanho": [
+    32,
+    48
+   ],
+   "tipo": "objeto",
+   "ancora": [
+    16,
+    44
+   ],
+   "colisao": "tronco 8x6 na base"
+  },
+  "objetos/arvore_macieira.png": {
+   "tamanho": [
+    32,
+    48
+   ],
+   "tipo": "objeto",
+   "ancora": [
+    16,
+    44
+   ],
+   "colisao": "tronco 8x6 na base"
+  },
+  "objetos/arvore_laranjeira.png": {
+   "tamanho": [
+    32,
+    48
+   ],
+   "tipo": "objeto",
+   "ancora": [
+    16,
+    44
+   ],
+   "colisao": "tronco 8x6 na base"
+  },
+  "objetos/arvore_mangueira.png": {
+   "tamanho": [
+    32,
+    48
+   ],
+   "tipo": "objeto",
+   "ancora": [
+    16,
+    44
+   ],
+   "colisao": "tronco 8x6 na base"
+  },
+  "objetos/arbusto.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/arbusto_frutinhas.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/pedra.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/cerca_horizontal.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/cerca_vertical.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/cerca_poste.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/porteira_fechada.png": {
+   "tamanho": [
+    32,
+    16
+   ],
+   "tipo": "objeto",
+   "obs": "ocupa 2 tiles; saída para o corredor"
+  },
+  "objetos/porteira_aberta.png": {
+   "tamanho": [
+    32,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/caixa_correio.png": {
+   "tamanho": [
+    16,
+    32
+   ],
+   "tipo": "objeto",
+   "ancora": [
+    8,
+    29
+   ]
+  },
+  "objetos/caixa_correio_com_carta.png": {
+   "tamanho": [
+    16,
+    32
+   ],
+   "tipo": "objeto",
+   "ancora": [
+    8,
+    29
+   ]
+  },
+  "objetos/placa.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "objeto"
+  },
+  "objetos/onibus.png": {
+   "tamanho": [
+    96,
+    48
+   ],
+   "tipo": "objeto",
+   "obs": "virado para a direita; espelhar para a esquerda"
+  },
+  "objetos/onibus_porta_aberta.png": {
+   "tamanho": [
+    96,
+    48
+   ],
+   "tipo": "objeto"
+  },
+  "itens/maca.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "maçã"
+  },
+  "itens/banana.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "banana"
+  },
+  "itens/uva.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "uva"
+  },
+  "itens/cenoura.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "cenoura"
+  },
+  "itens/milho.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "milho"
+  },
+  "itens/ovo.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "ovo"
+  },
+  "itens/peixe.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "peixe"
+  },
+  "itens/chave.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "chave"
+  },
+  "itens/balde.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "balde"
+  },
+  "itens/pa.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "pá"
+  },
+  "itens/sino.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "sino"
+  },
+  "itens/bola.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "bola"
+  },
+  "itens/brilho_4quadros.png": {
+   "tamanho": [
+    64,
+    16
+   ],
+   "tipo": "animacao",
+   "quadro": [
+    16,
+    16
+   ],
+   "quadros": 4,
+   "obs": "desenhar sobre o item no chão para indicar que pode ser pego"
+  },
+  "ui/painel_9slice.png": {
+   "tamanho": [
+    24,
+    24
+   ],
+   "tipo": "9slice",
+   "borda": 8
+  },
+  "ui/slot_bolsa.png": {
+   "tamanho": [
+    22,
+    22
+   ],
+   "tipo": "ui"
+  },
+  "ui/slot_bolsa_selecionado.png": {
+   "tamanho": [
+    22,
+    22
+   ],
+   "tipo": "ui"
+  },
+  "ui/moeda_4quadros.png": {
+   "tamanho": [
+    64,
+    16
+   ],
+   "tipo": "animacao",
+   "quadro": [
+    16,
+    16
+   ],
+   "quadros": 4,
+   "fps": 8
+  },
+  "ui/tecla_espaco.png": {
+   "tamanho": [
+    30,
+    12
+   ],
+   "tipo": "ui",
+   "obs": "escrever ESPAÇO por cima"
+  },
+  "ui/tecla_enter.png": {
+   "tamanho": [
+    22,
+    12
+   ],
+   "tipo": "ui",
+   "obs": "escrever ENTER por cima"
+  },
+  "ui/seta_direita.png": {
+   "tamanho": [
+    12,
+    12
+   ],
+   "tipo": "ui"
+  },
+  "ui/seta_esquerda.png": {
+   "tamanho": [
+    12,
+    12
+   ],
+   "tipo": "ui"
+  },
+  "ui/cor_vermelha.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor",
+   "cor": "#d6483e"
+  },
+  "ui/cor_vermelha_selecionada.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor"
+  },
+  "ui/cor_azul.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor",
+   "cor": "#4884d4"
+  },
+  "ui/cor_azul_selecionada.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor"
+  },
+  "ui/cor_verde.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor",
+   "cor": "#5aaa56"
+  },
+  "ui/cor_verde_selecionada.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor"
+  },
+  "ui/cor_rosa.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor",
+   "cor": "#f08cb6"
+  },
+  "ui/cor_rosa_selecionada.png": {
+   "tamanho": [
+    14,
+    14
+   ],
+   "tipo": "botao_cor"
+  },
+  "ui/pino_mapa_jogador.png": {
+   "tamanho": [
+    12,
+    16
+   ],
+   "tipo": "ui",
+   "obs": "marca a cidade de cada criança no mapa do Brasil"
+  },
+  "ui/pino_mapa_voce.png": {
+   "tamanho": [
+    12,
+    16
+   ],
+   "tipo": "ui",
+   "obs": "a cidade do próprio jogador"
+  },
+  "ui/icone_cidade_npcs.png": {
+   "tamanho": [
+    24,
+    24
+   ],
+   "tipo": "ui"
+  },
+  "ui/estrela_cheia.png": {
+   "tamanho": [
+    10,
+    10
+   ],
+   "tipo": "ui",
+   "obs": "contador de repetições DTTC (10 estrelas)"
+  },
+  "ui/estrela_vazia.png": {
+   "tamanho": [
+    10,
+    10
+   ],
+   "tipo": "ui"
+  },
+  "ui/icone_modo_engracado.png": {
+   "tamanho": [
+    12,
+    12
+   ],
+   "tipo": "ui",
+   "obs": "indica as 10 repetições 'de forma engraçada'"
+  },
+  "ui/logo_placa_completa.png": {
+   "tamanho": [
+    248,
+    150
+   ],
+   "tipo": "logo",
+   "obs": "portal de madeira + placa pendurada, já montados"
+  },
+  "ui/placa_titulo.png": {
+   "tamanho": [
+    184,
+    60
+   ],
+   "tipo": "logo",
+   "obs": "só a placa, para animar descendo pelas correntes e balançando"
+  },
+  "ui/portal_entrada.png": {
+   "tamanho": [
+    248,
+    150
+   ],
+   "tipo": "logo",
+   "obs": "postes + viga; a placa fica centralizada, topo em y=26"
+  },
+  "ui/corrente.png": {
+   "tamanho": [
+    3,
+    16
+   ],
+   "tipo": "ui",
+   "obs": "repetir na vertical para pendurar a placa"
+  },
+  "ui/logo_texto_simples.png": {
+   "tamanho": [
+    139,
+    56
+   ],
+   "tipo": "logo"
+  },
+  "fonte/fonte_5x7.png": {
+   "tamanho": [
+    96,
+    40
+   ],
+   "tipo": "fonte_bitmap",
+   "celula": [
+    6,
+    10
+   ],
+   "glifos": {
+    "A": {
+     "x": 0,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "C": {
+     "x": 6,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "D": {
+     "x": 12,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "E": {
+     "x": 18,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "F": {
+     "x": 24,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "M": {
+     "x": 30,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "N": {
+     "x": 36,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "O": {
+     "x": 42,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "P": {
+     "x": 48,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "R": {
+     "x": 54,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "S": {
+     "x": 60,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "T": {
+     "x": 66,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "Z": {
+     "x": 72,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "Ç": {
+     "x": 78,
+     "y": 0,
+     "w": 5,
+     "h": 9
+    },
+    " ": {
+     "x": 84,
+     "y": 0,
+     "w": 3,
+     "h": 7
+    },
+    "B": {
+     "x": 90,
+     "y": 0,
+     "w": 5,
+     "h": 7
+    },
+    "G": {
+     "x": 0,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "H": {
+     "x": 6,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "I": {
+     "x": 12,
+     "y": 10,
+     "w": 3,
+     "h": 7
+    },
+    "J": {
+     "x": 18,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "K": {
+     "x": 24,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "L": {
+     "x": 30,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "Q": {
+     "x": 36,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "U": {
+     "x": 42,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "V": {
+     "x": 48,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "W": {
+     "x": 54,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "X": {
+     "x": 60,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "Y": {
+     "x": 66,
+     "y": 10,
+     "w": 5,
+     "h": 7
+    },
+    "É": {
+     "x": 72,
+     "y": 10,
+     "w": 5,
+     "h": 9
+    },
+    "Ê": {
+     "x": 78,
+     "y": 10,
+     "w": 5,
+     "h": 9
+    },
+    "Ã": {
+     "x": 84,
+     "y": 10,
+     "w": 5,
+     "h": 9
+    },
+    "Á": {
+     "x": 90,
+     "y": 10,
+     "w": 5,
+     "h": 9
+    },
+    "0": {
+     "x": 0,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "1": {
+     "x": 6,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "2": {
+     "x": 12,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "3": {
+     "x": 18,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "4": {
+     "x": 24,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "5": {
+     "x": 30,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "6": {
+     "x": 36,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "7": {
+     "x": 42,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "8": {
+     "x": 48,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "9": {
+     "x": 54,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "?": {
+     "x": 60,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "!": {
+     "x": 66,
+     "y": 20,
+     "w": 1,
+     "h": 7
+    },
+    ".": {
+     "x": 72,
+     "y": 20,
+     "w": 1,
+     "h": 7
+    },
+    ",": {
+     "x": 78,
+     "y": 20,
+     "w": 2,
+     "h": 7
+    },
+    ":": {
+     "x": 84,
+     "y": 20,
+     "w": 1,
+     "h": 7
+    },
+    "/": {
+     "x": 90,
+     "y": 20,
+     "w": 5,
+     "h": 7
+    },
+    "-": {
+     "x": 0,
+     "y": 30,
+     "w": 3,
+     "h": 7
+    }
+   },
+   "obs": "só maiúsculas: títulos, botões e números. Textos longos: usar fonte Pixelify Sans"
+  },
+  "telas/titulo_fundo.png": {
+   "tamanho": [
+    320,
+    180
+   ],
+   "tipo": "fundo",
+   "obs": "tela de abertura sem a placa e sem textos"
+  }
+ }
+}
