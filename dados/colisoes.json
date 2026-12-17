@@ -1,0 +1,92 @@
+{
+ "_sobre": "Caixas de colisão [x, y, largura, altura] em pixels, relativas ao canto superior esquerdo da imagem. Valores tirados do manifest (casa e árvores) e do contorno visível das outras imagens.",
+ "objetos/casa_fazenda.png": [
+  8,
+  44,
+  64,
+  32
+ ],
+ "objetos/arvore.png": [
+  12,
+  40,
+  8,
+  6
+ ],
+ "objetos/arvore_macieira.png": [
+  12,
+  40,
+  8,
+  6
+ ],
+ "objetos/arvore_laranjeira.png": [
+  12,
+  40,
+  8,
+  6
+ ],
+ "objetos/arvore_mangueira.png": [
+  12,
+  40,
+  8,
+  6
+ ],
+ "objetos/caixa_correio.png": [
+  5,
+  24,
+  7,
+  6
+ ],
+ "objetos/caixa_correio_com_carta.png": [
+  5,
+  24,
+  7,
+  6
+ ],
+ "objetos/arbusto.png": [
+  1,
+  8,
+  14,
+  8
+ ],
+ "objetos/arbusto_frutinhas.png": [
+  1,
+  8,
+  14,
+  8
+ ],
+ "objetos/pedra.png": [
+  2,
+  8,
+  13,
+  6
+ ],
+ "objetos/placa.png": [
+  4,
+  10,
+  8,
+  5
+ ],
+ "objetos/cerca_horizontal.png": [
+  0,
+  8,
+  16,
+  7
+ ],
+ "objetos/cerca_vertical.png": [
+  5,
+  0,
+  6,
+  16
+ ],
+ "objetos/porteira_fechada.png": [
+  0,
+  6,
+  32,
+  10
+ ],
+ "personagem": {
+  "_sobre": "retângulo 10x6 centrado nos pés (ASSETS.md §2)",
+  "largura": 10,
+  "altura": 6
+ }
+}
