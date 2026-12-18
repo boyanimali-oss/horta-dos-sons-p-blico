@@ -4,16 +4,22 @@ const MAPA = {
   ArrowLeft: 'esquerda', KeyA: 'esquerda', ArrowRight: 'direita', KeyD: 'direita',
 };
 const apertadas = new Set();
+let espacoSeguro = false; // Espaço segurado (correr)
 let alvoClique = null;
 const ouvintes = [];
 
 addEventListener('keydown', e => {
   const d = MAPA[e.code];
   if (d) { apertadas.add(d); alvoClique = null; e.preventDefault(); }
+  if (e.code === 'Space') espacoSeguro = true;
   if (!e.repeat) ouvintes.forEach(f => f(e.code));
 });
-addEventListener('keyup', e => { const d = MAPA[e.code]; if (d) apertadas.delete(d); });
-addEventListener('blur', () => apertadas.clear());
+addEventListener('keyup', e => { const d = MAPA[e.code]; if (d) apertadas.delete(d); if (e.code === 'Space') espacoSeguro = false; });
+addEventListener('blur', () => { apertadas.clear(); espacoSeguro = false; });
+
+// segurar Espaço enquanto anda = correr
+export const correndo = () => espacoSeguro && apertadas.size > 0;
+export const andandoPeloTeclado = () => apertadas.size > 0;
 
 export function direcao() {
   let x = 0, y = 0;

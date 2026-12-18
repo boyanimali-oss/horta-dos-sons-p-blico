@@ -250,5 +250,18 @@
   "comeca_hora": 18,
   "cor": "#101838",
   "opacidade_max": 0.45
+ },
+ "mochila": {
+  "_sobre": "Mochila (ícone no lugar da bolsa): espaços e quantos iguais cabem num espaço.",
+  "espacos": 10,
+  "max_pilha": 99
+ },
+ "coletaveis": {
+  "_sobre": "Rosas aparecem em lugares sorteados (novos a cada dia) em todos os mapas; objetos do mapa com 'coletavel' (pedrinhas) também vão para a mochila.",
+  "rosa": {
+   "item": "itens/rosa.png",
+   "por_mapa": 6
+  },
+  "alcance_clique_px": 28
  }
 }

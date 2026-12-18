@@ -11,21 +11,25 @@ export function criarIaNpcs(cfg) {
   }
   conectar(); // a capacidade chega um pouco depois do carregamento
 
+  async function pedir(instrucoes, contexto) {
+    const s = sample ?? null;
+    if (!s) return null;
+    const parar = new AbortController();
+    const prazo = setTimeout(() => parar.abort(), cfg.espera_ms);
+    try {
+      const texto = instrucoes.join('\n') + '\n\nVIDA DO MORADOR AGORA:\n' + JSON.stringify(contexto);
+      return await s.json(texto, { modelTier: cfg.modelo, signal: parar.signal, cache: false });
+    } catch (e) {
+      if (e?.code === 'not_granted') sample = null; // a pessoa não deixou: não pergunta de novo
+      return null;
+    } finally { clearTimeout(prazo); }
+  }
+
   return {
     get disponivel() { return !!sample; },
     // contexto = vida do NPC montada pelo jogo; devolve o objeto da IA ou null
-    async pergunta(contexto) {
-      const s = sample ?? null;
-      if (!s) return null;
-      const parar = new AbortController();
-      const prazo = setTimeout(() => parar.abort(), cfg.espera_ms);
-      try {
-        const texto = cfg.instrucoes.join('\n') + '\n\nVIDA DO MORADOR AGORA:\n' + JSON.stringify(contexto);
-        return await s.json(texto, { modelTier: cfg.modelo, signal: parar.signal, cache: false });
-      } catch (e) {
-        if (e?.code === 'not_granted') sample = null; // a pessoa não deixou: não pergunta de novo
-        return null;
-      } finally { clearTimeout(prazo); }
-    },
+    pergunta: contexto => pedir(cfg.instrucoes, contexto),
+    // a criança falou alguma coisa (resposta, nome, elogio, pedido de desculpas...): o NPC reage
+    resposta: contexto => pedir(cfg.instrucoes_fala, contexto),
   };
 }

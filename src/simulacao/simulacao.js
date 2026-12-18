@@ -22,6 +22,11 @@ export function criarSimulacao(cfg, area, salvo = null, cfgNpcs = null) {
   const horta = criarHorta(area, catalogo, salvo ? salvo.horta : comecoDaHorta(cfg.horta_inicial, area));
   const cesta = criarInventario(cfg.cesta.slots, cfg.cesta.max_pilha, salvo?.cesta);
   const caixa = criarCaixaEnvio(salvo?.caixa);
+  // mochila (etapa 15): objetos coletados (palavras do Tio David, rosas, pedrinhas, presentes); mao = espaço na mão
+  const mochila = criarInventario(cfg.mochila.espacos, cfg.mochila.max_pilha, salvo?.mochila);
+  let mao = salvo?.mao ?? null;
+  // coletáveis do mapa (rosas e pedrinhas): o que já foi pego hoje não volta até o dia seguinte
+  let pegosHoje = new Set(salvo?.pegosHoje || []);
   const ferramentas = criarFerramentas(cfg.ferramentas, salvo?.ferramentas);
   const vida = cfgNpcs ? criarVidaNpcs(cfgNpcs, salvo?.vida) : null;
   const energia = { atual: salvo?.energia ?? cfg.energia.max, max: cfg.energia.max }; // ainda não gasta (reservado)
@@ -66,6 +71,7 @@ export function criarSimulacao(cfg, area, salvo = null, cfgNpcs = null) {
   function dormir({ desmaiou = false } = {}) {
     horta.virarDia();
     vida?.virarDia();
+    pegosHoje = new Set();
     const vendas = caixa.vender(precoDe);
     tempo.proximoDia();
     energia.atual = energia.max;
@@ -75,7 +81,25 @@ export function criarSimulacao(cfg, area, salvo = null, cfgNpcs = null) {
   }
 
   return {
-    eventos, tempo, catalogo, horta, cesta, caixa, ferramentas, energia, vida,
+    eventos, tempo, catalogo, horta, cesta, caixa, ferramentas, energia, vida, mochila,
+    get mao() { return mao != null && mochila.slots[mao] ? mao : null; },
+    set mao(i) { mao = i; },
+    itemNaMao() { const i = this.mao; return i == null ? null : mochila.slots[i].item; },
+    // tira 1 do espaço da mão (presente entregue); a mão fica vazia quando acaba
+    tirarDaMao() {
+      const i = this.mao;
+      if (i == null) return null;
+      const s = mochila.slots[i], item = s.item;
+      if (--s.qtd <= 0) { mochila.slots[i] = null; mao = null; }
+      return item;
+    },
+    jaPegou: chave => pegosHoje.has(chave),
+    // pega do chão para a mochila; false se não coube
+    pegar(chave, item) {
+      if (pegosHoje.has(chave) || mochila.adicionar(item, 1) > 0) return false;
+      pegosHoje.add(chave);
+      return true;
+    },
     verificar, aplicar, guardarNaCaixa, dormir, precoDe,
     quadradoEmFrente: (x, y, direcao, tile) => quadradoEmFrente(x, y, direcao, tile, cfg.alcance_ferramenta_px, horta.dentro),
     atualizar(dt) { tempo.atualizar(dt); },
@@ -84,6 +108,7 @@ export function criarSimulacao(cfg, area, salvo = null, cfgNpcs = null) {
         versao: VERSAO, tempo: tempo.serializar(), horta: horta.serializar(), cesta: cesta.serializar(),
         caixa: caixa.serializar(), ferramentas: ferramentas.serializar(), energia: energia.atual,
         ...(vida ? { vida: vida.serializar() } : {}),
+        mochila: mochila.serializar(), mao, pegosHoje: [...pegosHoje],
       };
     },
   };

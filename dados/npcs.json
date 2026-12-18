@@ -8,12 +8,38 @@
   "humor_triste": 30,
   "peso_amizade_no_humor": 0.2,
   "memorias_max": 12,
-  "emote_segundos": 3
+  "emote_segundos": 3,
+  "horas_no_destino": 3,
+  "amanha_ate_hora": 12,
+  "conversas_max": 8,
+  "amizade_por_elogio": 3,
+  "magoado_abaixo": 5,
+  "presentes": {
+   "amizade": {
+    "ama": 8,
+    "gosta": 4,
+    "neutro": 1,
+    "nao_gosta": -4
+   },
+   "amados_para_paixao": 20,
+   "amizade_para_paixao": 70,
+   "memoria_boa": "Ganhei {item} de presente e fiquei contente.",
+   "memoria_ruim": "Ganhei {item} de presente, mas não gostei muito."
+  },
+  "falas_por_conversa": 4,
+  "amizade_grosseria": -6
  },
  "textos": {
   "pensando": "{nome} está pensando...",
   "plano_de_ontem": "Ontem eu disse: \"{plano}\". E foi o que eu fiz!",
-  "loja_aberta": "A loja abriu! Muito obrigada pela ajuda, {apelido}! Logo dá para comprar aqui."
+  "loja_aberta": "A loja abriu! Muito obrigada pela ajuda, {apelido}! Logo dá para comprar aqui.",
+  "item_do_tio": "Esse objeto é do jogo do Tio David. Guarde para entregar a ele!",
+  "mochila_cheia": "A mochila está cheia!",
+  "fale_ou_clique": "Pode falar ou clicar numa resposta.",
+  "tchau": "TCHAU",
+  "conversar": "Quer me contar alguma coisa?",
+  "desculpa": "DESCULPA",
+  "ouvindo": "{nome} está ouvindo..."
  },
  "lojas_que_abrem": {
   "roupas": {
@@ -30,7 +56,8 @@
     "quem": "Seu Zé, um senhor aposentado muito simpático da Cidade dos Fonemas.",
     "vida": "Mora numa casinha perto da praça com a gata Mimosa. Os netos moram longe e só vêm nas férias. Cuida de uma roça pequena com milho, feijão e abóbora.",
     "jeito": "Calmo, conta histórias de quando era criança, adora o chafariz da praça e fala devagar.",
-    "sonho": "Ganhar o concurso da maior abóbora na festa da cidade."
+    "sonho": "Ganhar o concurso da maior abóbora na festa da cidade.",
+    "perdao": "Perdoa fácil, é paciente e carinhoso."
    },
    "medidores": {
     "roca": {
@@ -118,7 +145,11 @@
         "companhia": 15
        },
        "memoria": "{apelido} me deu a ideia de chamar os amigos para um café.",
-       "plano": "Amanhã vou chamar os amigos para um café."
+       "plano": "Amanhã vou chamar os amigos para um café.",
+       "acao": {
+        "ir_para": "praca",
+        "quando": "amanha"
+       }
       },
       {
        "rotulo": "MIMOSA",
@@ -150,7 +181,11 @@
         "roca": 5
        },
        "memoria": "{apelido} me disse para pôr adubo na abóbora.",
-       "plano": "Amanhã vou pôr adubo na abóbora."
+       "plano": "Fui ao mercado comprar adubo para a abóbora.",
+       "acao": {
+        "ir_para": "mercado",
+        "quando": "agora"
+       }
       },
       {
        "rotulo": "ÁGUA",
@@ -200,7 +235,66 @@
       }
      ]
     }
-   ]
+   ],
+   "gostos": {
+    "ama": [
+     "itens/milho.png",
+     "itens/pa.png",
+     "itens/peixe.png"
+    ],
+    "gosta": [
+     "itens/rosa.png",
+     "itens/balde.png",
+     "itens/maca.png"
+    ],
+    "nao_gosta": [
+     "objetos/pedra.png"
+    ]
+   },
+   "presenteia": [
+    "itens/milho.png",
+    "itens/ovo.png",
+    "itens/maca.png"
+   ],
+   "perdao": 0.7,
+   "falas_reacao": {
+    "ama": [
+     "Nossa! {item}! Era tudo que eu queria. Obrigado, {apelido}!"
+    ],
+    "gosta": [
+     "Que gentileza, {apelido}! Obrigado por {item}."
+    ],
+    "neutro": [
+     "Obrigado, {apelido}. Vou guardar com carinho."
+    ],
+    "nao_gosta": [
+     "Hum... {item}? Obrigado, mas não sei bem o que fazer com isso."
+    ],
+    "magoado": [
+     "Hum. Hoje eu não quero conversar com você, {apelido}."
+    ],
+    "perdoou": [
+     "Tudo bem, {apelido}. Eu te desculpo. Amigos de novo!"
+    ],
+    "nao_perdoou": [
+     "Ainda estou chateado. Quem sabe outro dia."
+    ],
+    "apaixonado_presente": [
+     "Olha o que eu guardei para você: {item}!"
+    ],
+    "nome": [
+     "{nome}! Que nome bonito. Vou te chamar assim."
+    ],
+    "nao_entendi": [
+     "Hum, não entendi direito. Fala de novo ou escolhe uma resposta?"
+    ],
+    "elogio": [
+     "Ah, {apelido}, assim você deixa este velho todo bobo!"
+    ],
+    "grosseria": [
+     "Puxa... isso não foi bonito de dizer, {apelido}."
+    ]
+   }
   },
   "dona_rosa": {
    "nome": "Dona Rosa",
@@ -209,7 +303,8 @@
     "quem": "Dona Rosa, costureira e dona da loja de roupas da Cidade dos Fonemas.",
     "vida": "Costura desde mocinha. Está arrumando a loja nova com roupas e chapéus coloridos, mas a loja ainda não abriu. Mora em cima da loja.",
     "jeito": "Alegre, falante, adora cores e às vezes fica insegura com a loja nova.",
-    "sonho": "Abrir a loja e ver todo mundo da cidade usando as roupas que ela fez."
+    "sonho": "Abrir a loja e ver todo mundo da cidade usando as roupas que ela fez.",
+    "perdao": "É sensível: fica chateada com grosseria e demora um pouco para perdoar, mas aceita um pedido de desculpas sincero, ainda mais com uma rosa."
    },
    "medidores": {
     "loja": {
@@ -311,7 +406,11 @@
         "loja": 6
        },
        "memoria": "{apelido} me deu a ideia de convidar a cidade.",
-       "plano": "Amanhã vou entregar convites na praça."
+       "plano": "Amanhã vou entregar convites na praça.",
+       "acao": {
+        "ir_para": "praca",
+        "quando": "amanha"
+       }
       },
       {
        "rotulo": "ESPERAR",
@@ -386,7 +485,65 @@
       }
      ]
     }
-   ]
+   ],
+   "gostos": {
+    "ama": [
+     "itens/rosa.png",
+     "itens/sino.png"
+    ],
+    "gosta": [
+     "itens/uva.png",
+     "itens/banana.png",
+     "itens/bola.png"
+    ],
+    "nao_gosta": [
+     "itens/peixe.png",
+     "objetos/pedra.png"
+    ]
+   },
+   "presenteia": [
+    "itens/rosa.png",
+    "itens/sino.png"
+   ],
+   "perdao": 0.4,
+   "falas_reacao": {
+    "ama": [
+     "Ai, que lindo! {item}! Você é um amor, {apelido}!"
+    ],
+    "gosta": [
+     "Obrigada, {apelido}! Adorei {item}."
+    ],
+    "neutro": [
+     "Obrigada, {apelido}. Que gentil."
+    ],
+    "nao_gosta": [
+     "Ah... {item}. Obrigada, mas não combina muito comigo."
+    ],
+    "magoado": [
+     "Desculpa, {apelido}, mas não quero conversar agora."
+    ],
+    "perdoou": [
+     "Está bem, {apelido}. Eu aceito suas desculpas."
+    ],
+    "nao_perdoou": [
+     "Ainda estou magoada. Preciso de um tempinho."
+    ],
+    "apaixonado_presente": [
+     "Fiz isso pensando em você: {item}!"
+    ],
+    "nome": [
+     "{nome}? Que lindo! Vou lembrar."
+    ],
+    "nao_entendi": [
+     "Não entendi direitinho. Fala de novo?"
+    ],
+    "elogio": [
+     "Que fofura, {apelido}! Ganhei o dia!"
+    ],
+    "grosseria": [
+     "Ai, {apelido}! Isso me deixou chateada."
+    ]
+   }
   },
   "padeiro": {
    "nome": "Padeiro",
@@ -395,7 +552,8 @@
     "quem": "O Padeiro da Cidade dos Fonemas, que todo mundo chama só de Padeiro.",
     "vida": "Acorda às quatro da manhã para fazer pão, bolo e biscoito. A padaria vai abrir em breve. Mora nos fundos da padaria e tem um forno a lenha antigo do avô.",
     "jeito": "Brincalhão, sempre com farinha no nariz, gosta de rimas e de cheirinho de pão.",
-    "sonho": "Inventar um pão novo que a cidade inteira vai amar."
+    "sonho": "Inventar um pão novo que a cidade inteira vai amar.",
+    "perdao": "Brincalhão: não guarda mágoa por muito tempo, mas fica bravo se zombarem do pão dele."
    },
    "medidores": {
     "fornada": {
@@ -490,13 +648,16 @@
      "alternativas": [
       {
        "rotulo": "COCHILO",
-       "reacao": "Um cochilo depois do almoço. Boa ideia!",
+       "reacao": "Um cochilo agora mesmo! Vou para casa descansar um pouquinho.",
        "efeitos": {
         "sono": 15,
         "fornada": -3
        },
        "memoria": "{apelido} me mandou tirar um cochilo.",
-       "plano": "Amanhã vou tirar um cochilo depois do almoço."
+       "acao": {
+        "ir_para": "casa",
+        "quando": "agora"
+       }
       },
       {
        "rotulo": "DORMIR",
@@ -578,7 +739,66 @@
       }
      ]
     }
-   ]
+   ],
+   "gostos": {
+    "ama": [
+     "itens/ovo.png",
+     "itens/cenoura.png",
+     "itens/milho.png"
+    ],
+    "gosta": [
+     "itens/banana.png",
+     "itens/maca.png",
+     "itens/uva.png"
+    ],
+    "nao_gosta": [
+     "objetos/pedra.png",
+     "itens/chave.png"
+    ]
+   },
+   "presenteia": [
+    "itens/ovo.png",
+    "itens/banana.png"
+   ],
+   "perdao": 0.6,
+   "falas_reacao": {
+    "ama": [
+     "Uau! {item}! Vai virar uma receita nova. Valeu, {apelido}!"
+    ],
+    "gosta": [
+     "Oba, {item}! Obrigado, {apelido}!"
+    ],
+    "neutro": [
+     "Valeu, {apelido}! Vou guardar aqui no balcão."
+    ],
+    "nao_gosta": [
+     "{item}? Isso não dá para pôr no pão... mas obrigado!"
+    ],
+    "magoado": [
+     "Hoje não, {apelido}. Fiquei chateado."
+    ],
+    "perdoou": [
+     "Ah, tudo bem! Pão quentinho, briga esfriadinha. Amigos!"
+    ],
+    "nao_perdoou": [
+     "Ainda estou de cara amarrada. Depois a gente conversa."
+    ],
+    "apaixonado_presente": [
+     "Trouxe uma coisinha para você: {item}!"
+    ],
+    "nome": [
+     "{nome}! Nome de quem gosta de pão. Combinado!"
+    ],
+    "nao_entendi": [
+     "Hã? Fala de novo, que eu estava com farinha no ouvido!"
+    ],
+    "elogio": [
+     "Obrigado, {apelido}! Fiquei mais quentinho que pão saindo do forno!"
+    ],
+    "grosseria": [
+     "Hum... essa doeu, {apelido}."
+    ]
+   }
   }
  },
  "lojas": {
@@ -587,5 +807,109 @@
   "roupas": "LOJA DE ROUPAS"
  },
  "porta_fechada": "Em breve!",
- "porta_aberta": "A loja está aberta! As compras chegam em breve."
+ "porta_aberta": "A loja está aberta! As compras chegam em breve.",
+ "lugares": {
+  "_sobre": "Lugares da cidade para onde os NPCs podem ir: área [x, y, largura, altura] onde passeiam. 'casa' = some da rua.",
+  "padaria": [
+   24,
+   138,
+   96,
+   20
+  ],
+  "mercado": [
+   192,
+   138,
+   96,
+   20
+  ],
+  "loja_roupas": [
+   360,
+   138,
+   96,
+   20
+  ],
+  "praca": [
+   152,
+   212,
+   170,
+   48
+  ],
+  "chafariz": [
+   196,
+   246,
+   90,
+   14
+  ]
+ },
+ "itens_nomes": {
+  "itens/rosa.png": "uma rosa",
+  "objetos/pedra.png": "uma pedrinha",
+  "itens/maca.png": "uma maçã",
+  "itens/banana.png": "uma banana",
+  "itens/uva.png": "uva",
+  "itens/cenoura.png": "uma cenoura",
+  "itens/milho.png": "um milho",
+  "itens/ovo.png": "um ovo",
+  "itens/peixe.png": "um peixe",
+  "itens/chave.png": "uma chave",
+  "itens/balde.png": "um balde",
+  "itens/pa.png": "uma pá",
+  "itens/sino.png": "um sino",
+  "itens/bola.png": "uma bola"
+ },
+ "fala_sem_ia": {
+  "_sobre": "Quando não há IA (site próprio ou IA desligada): como o jogo entende o que a criança falou para um NPC. Palavras sem acento, minúsculas.",
+  "nome": [
+   "meu nome [eé] (\\p{L}+)",
+   "me chamo (\\p{L}+)",
+   "me chama de (\\p{L}+)",
+   "pode me chamar de (\\p{L}+)"
+  ],
+  "elogio": [
+   "lindo",
+   "linda",
+   "bonito",
+   "bonita",
+   "legal",
+   "gosto de voce",
+   "amo voce",
+   "te amo",
+   "querido",
+   "querida",
+   "fofo",
+   "fofa",
+   "incrivel",
+   "melhor",
+   "amigo",
+   "amiga",
+   "obrigado",
+   "obrigada",
+   "parabens"
+  ],
+  "desculpa": [
+   "desculpa",
+   "desculpe",
+   "perdao",
+   "me perdoa",
+   "foi mal",
+   "sinto muito"
+  ],
+  "grosseria": [
+   "chato",
+   "chata",
+   "feio",
+   "feia",
+   "bobo",
+   "boba",
+   "odeio",
+   "nao gosto de voce",
+   "sai daqui",
+   "burro",
+   "burra",
+   "idiota"
+  ],
+  "memoria_elogio": "{apelido} me falou uma coisa muito carinhosa.",
+  "memoria_grosseria": "{apelido} foi grosseiro comigo e eu fiquei chateado.",
+  "memoria_nome": "Descobri que o nome da criança é {apelido}."
+ }
 }

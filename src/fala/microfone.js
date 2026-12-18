@@ -69,3 +69,29 @@ export async function prepararIA(cfgIA, aoProgresso) {
   window.HORTA_EXT.preload();
   return true;
 }
+
+// Conversa com os NPCs: ouve qualquer frase (só no modo ditado; a IA de fonemas não transcreve frases).
+// Ignora o que chega enquanto a voz do jogo está falando (senão o microfone escuta o próprio NPC).
+// IMPORTANTE: chame direto do evento de tecla/clique. Devolve { texto: Promise<string|null>, parar() }.
+export const podeConversar = () => !ia() && !!ditado;
+export function escutarLivre({ aoEstado, silencio_ms = 900, max_ms = 20000 } = {}) {
+  if (!podeConversar()) return null;
+  let texto = '', fim, parar, prazo, acabou = false;
+  const p = new Promise(r => (fim = r));
+  const encerrar = () => { clearTimeout(parar); clearTimeout(prazo); try { ditado.stop().catch(() => {}); } catch (e) {} };
+  const terminar = () => { if (acabou) return; acabou = true; if (escuta === minha) escuta = null; encerrar(); aoEstado?.('idle'); fim(texto.trim() || null); };
+  const minha = {
+    final({ text }) {
+      if (window.speechSynthesis?.speaking) return; // é a voz do NPC
+      texto += ' ' + text; clearTimeout(parar); parar = setTimeout(encerrar, silencio_ms);
+    },
+    estado({ state }) {
+      if (state === 'listening') aoEstado?.('listening');
+      else if (state === 'idle') terminar();
+    },
+  };
+  escuta = minha;
+  ditado.start().catch(() => terminar());
+  prazo = setTimeout(encerrar, max_ms);
+  return { texto: p, parar: terminar };
+}

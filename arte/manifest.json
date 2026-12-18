@@ -3363,6 +3363,54 @@
    ],
    "tipo": "ui",
    "obs": "balão de humor em cima da cabeça do NPC (base do balão = ponta)"
+  },
+  "ui/emote_apaixonado.png": {
+   "tamanho": [
+    11,
+    11
+   ],
+   "tipo": "ui",
+   "obs": "balão de humor em cima da cabeça do NPC (base do balão = ponta)"
+  },
+  "ui/emote_chateado.png": {
+   "tamanho": [
+    11,
+    11
+   ],
+   "tipo": "ui",
+   "obs": "balão de humor em cima da cabeça do NPC (base do balão = ponta)"
+  },
+  "itens/rosa.png": {
+   "tamanho": [
+    16,
+    16
+   ],
+   "tipo": "item_coletavel",
+   "palavra": "rosa"
+  },
+  "ui/mochila.png": {
+   "tamanho": [
+    18,
+    18
+   ],
+   "tipo": "ui",
+   "obs": "ícone da mochila (clique abre/fecha)"
+  },
+  "ui/microfone.png": {
+   "tamanho": [
+    7,
+    9
+   ],
+   "tipo": "ui",
+   "obs": "NPC ouvindo o microfone (canto de baixo à direita do retrato)"
+  },
+  "ui/microfone_desligado.png": {
+   "tamanho": [
+    7,
+    9
+   ],
+   "tipo": "ui",
+   "obs": "microfone desligado pela criança"
   }
  },
  "audio": {

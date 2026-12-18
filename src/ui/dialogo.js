@@ -33,6 +33,7 @@ export function criarDialogo(tela, ui, aoMostrar = () => {}, cartaoDe = () => nu
     d.travada = !!fala.travada;           // Espaço não avança (o jogo fecha quando a fala é aprovada)
     d.aoTecla = fala.aoTecla || null;
     if (!d.mudo && !fala.mudo) aoMostrar(fala);
+    if (!d.mudo) fala.aoEntrar?.(); // ex.: abrir o microfone (precisa estar dentro da tecla/clique)
   }
   const larguraImagem = (im) => info(im).tamanho[0] * c.imagem_escala + c.imagem_espaco;
   const xTexto = d => (d.retrato ? c.texto[0] : c.caixa[0] + 10) + (d.imagem ? larguraImagem(d.imagem) : 0);
@@ -89,7 +90,10 @@ export function criarDialogo(tela, ui, aoMostrar = () => {}, cartaoDe = () => nu
       f.texto = texto; d.mudo = true; montarPagina(d); d.mudo = false;
       d.letras = Infinity;
     },
-    fechar() { if (atual) { const d = atual; atual = null; d.resolver(d.resultado); } },
+    // escolha feita de fora (ex.: a criança falou uma das alternativas)
+    escolherFora(i) { if (atual?.escolhas?.[i]) { atual.sel = i; escolher(i); return true; } return false; },
+    get falaAtual() { return atual ? atual.falas[atual.indice] : null; },
+        fechar() { if (atual) { const d = atual; atual = null; d.resolver(d.resultado); } },
     // falas: [{texto, escolhas?:[{rotulo, valor}]}]. Devolve a lista de valores escolhidos.
     abrir({ nome = '', retrato = null, falas }) {
       return new Promise(resolver => {

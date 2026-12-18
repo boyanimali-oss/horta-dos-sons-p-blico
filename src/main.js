@@ -33,17 +33,18 @@ const iaNpcs = criarIaNpcs(await carregarJSON('dados/ia_npcs.json'));
 const retratos = [...Object.values(personagens), ...Object.values(npcsCidade.npcs)].map(p => p.retrato).filter(Boolean);
 await Promise.all([
   carregarImagens([...IMAGENS_PAINEL, ...IMAGENS_FONTE, ...IMAGENS_HUD, ...IMAGENS_DIALOGO, ...retratos, ...imagensItens, ...imagensHorta(cfgFaz),
-    'ui/emote_feliz.png', 'ui/emote_triste.png', 'ui/emote_pensando.png']),
+    ...['feliz', 'triste', 'pensando', 'apaixonado', 'chateado'].map(e => `ui/emote_${e}.png`),
+    'ui/microfone.png', 'ui/microfone_desligado.png', 'itens/rosa.png', 'objetos/pedra.png']),
   carregarFonteLonga(ui.fonte_longa),
 ]);
 
 const tela = criarTela(manifest.resolucao_base, document.getElementById('jogo'));
-const estado = { ...structuredClone(jogo.estado_inicial), selecionado: 0, fonema: null, rodada: null };
+const estado = { ...structuredClone(jogo.estado_inicial), fonema: null, rodada: null };
 // a fazenda fica sempre carregada (rodada e itens); os outros mapas são carregados na primeira visita
 const fazenda = await criarFazenda(tela, jogo, manifest, ui);
 const mapas = { [fazenda.nome]: fazenda };
 let cena = fazenda;
-const hud = criarHud(tela, ui, estado);
+const hud = criarHud(tela, ui, estado, () => sim);
 hud.atras = r => cena.atras(r);
 
 // ---- fazendinha: relógio, horta, ferramentas, cesta e caixa de envio (lógica em src/simulacao/) ----
@@ -233,14 +234,13 @@ async function blocoDeRepeticoes(vars, engracado) {
   return true;
 }
 
-// saiu no meio: o item continua na bolsa e dá para recomeçar falando com o Tio David
+// objetos da busca do Tio David (palavras do som escolhido) que estão na mochila
+const itensDaRodada = () => (estado.rodada ? fonemaAtual().palavras || [] : []).map(p => p.item);
+// saiu no meio: o item continua na mochila e dá para recomeçar falando com o Tio David
 const entregarETreinar = () => comExercicio(async () => {
   await abrirDialogo('entrega_inicio');
   if (cancelou()) return;
-  for (let i = 0; i < estado.bolsa.length; i++) {
-    const item = estado.bolsa[i];
-    if (!item) continue;
-    estado.selecionado = i;
+  for (const item of [...new Set(itensDaRodada())].filter(i => sim.mochila.quantidade(i) > 0)) {
     const palavra = fonemas.fonemas.flatMap(f => f.palavras).find(p => p.item === item).palavra;
     const vars = { item, palavra };
     if (!await ouvirAteAcertar(vars, { texto: dialogos.entrega_pergunta.falas[0].texto, rigor: jogo.rigor })) return;
@@ -251,10 +251,9 @@ const entregarETreinar = () => comExercicio(async () => {
       falas: [{ texto: preencher(treino.inicio_engracado, vars), imagem: item, rotulo: palavra }] });
     if (cancelou() || !await blocoDeRepeticoes(vars, true)) return;
     await abrirDialogo('treino_fim_item', vars);
-    estado.bolsa[i] = null; // o item foi entregue ao Tio David
+    sim.mochila.remover(item, 1); // o item foi entregue ao Tio David
     if (cancelou()) return;
   }
-  estado.selecionado = 0;
   fazenda.comemorar('tio_david');
   await abrirDialogo('rodada_fim');
   estado.rodada = null;
@@ -262,19 +261,93 @@ const entregarETreinar = () => comExercicio(async () => {
 const pegarItem = o => comExercicio(async () => {
   const vars = { item: o.item, palavra: o.palavra };
   if (!await ouvirAteAcertar(vars, { texto: dialogos.item_pergunta.falas[0].texto, rigor: jogo.rigor })) return;
-  const vaga = estado.bolsa.indexOf(null);
-  if (vaga >= 0) estado.bolsa[vaga] = o.item;
+  if (sim.mochila.adicionar(o.item, 1) > 0) { await avisar(npcsCidade.textos.mochila_cheia); return; }
   fazenda.removerItem(o);
   await abrirDialogo('item_acertou', vars);
 });
 function usar(o) {
   if (o.acao.tipo === 'dialogo') abrirDialogo(o.acao.id);
   else if (o.acao.tipo === 'npc' && o.acao.id === 'tio_david') falarComTioDavid();
-  else if (o.acao.tipo === 'npc' && npcsCidade.npcs[o.acao.id]) falarComNpc(o.acao.id);
+  else if (o.acao.tipo === 'npc' && npcsCidade.npcs[o.acao.id]) (sim.itemNaMao() ? darPresente(o.acao.id) : falarComNpc(o.acao.id));
   else if (o.acao.tipo === 'porta') portaFechada(o.acao.id);
   else if (o.acao.tipo === 'item') pegarItem(o);
+  else if (o.acao.tipo === 'coletar') coletar(o);
   else if (o.acao.tipo === 'dormir') irDormir(false);
   else if (o.acao.tipo === 'caixa_envio') guardarNaCaixa();
+}
+
+// ---- mochila: pegar rosas e pedrinhas do chão; item na mão vira presente para um NPC ----
+async function avisar(texto) {
+  cena.pausado = true;
+  await dialogo.abrir({ nome: '', retrato: null, falas: [{ texto }] });
+  cena.pausado = false;
+}
+async function coletar(o) {
+  if (!sim.pegar(o.acao.chave, o.acao.item)) { await avisar(npcsCidade.textos.mochila_cheia); return; }
+  atualizarColetaveis(cena);
+}
+// rosas: lugares sorteados para cada mapa e cada dia; pedrinhas: as do mapa marcadas como coletáveis
+function rng(semente) {
+  let a = semente >>> 0 || 1;
+  return () => { a = (a * 1664525 + 1013904223) >>> 0; return a / 4294967296; };
+}
+const lugaresRosas = new Map(); // "mapa:dia" -> pontos
+function atualizarColetaveis(m) {
+  if (!m?.definirColetaveis || m.mapa == null) return;
+  const T = manifest.tile, C = cfgFaz.coletaveis, d = m.dados, dia = sim.vida.diaCorrido();
+  const k = m.nome + ':' + dia;
+  if (!lugaresRosas.has(k)) {
+    const r = rng([...m.nome].reduce((a, c) => a * 31 + c.charCodeAt(0), 7) + dia * 7919);
+    const horta = m === fazenda ? fazenda.dados.horta.area : null;
+    const saidas = d.saidas || [];
+    const pontos = [];
+    for (let tent = 0; tent < 400 && pontos.length < C.rosa.por_mapa; tent++) {
+      const tx = Math.floor(r() * d.colunas), ty = Math.floor(r() * d.linhas);
+      const x = tx * T + T / 2, y = ty * T + T - 3;
+      if (horta && tx >= horta[0] && tx <= horta[2] && ty >= horta[1] && ty <= horta[3]) continue;
+      if (saidas.some(({ area: [sx, sy, sw, sh] }) => x >= sx - T && x < sx + sw + T && y >= sy - T * 2 && y < sy + sh + T)) continue;
+      if (!m.livre(x, y) || pontos.some(p => Math.hypot(p.x - x, p.y - y) < T * 3)) continue;
+      pontos.push({ x, y });
+    }
+    lugaresRosas.set(k, pontos);
+  }
+  const rosas = lugaresRosas.get(k).map((p, i) => ({ chave: `${m.nome}:rosa:${i}`, item: C.rosa.item, ...p }));
+  const pedras = d.objetos.filter(o => o.coletavel).map((o, i) => {
+    const [w] = info(o.img).tamanho;
+    return { chave: `${m.nome}:pedra:${i}`, item: o.img, x: o.x + w / 2, y: o.base };
+  });
+  m.definirColetaveis([...rosas, ...pedras].filter(c => !sim.jaPegou(c.chave)));
+}
+// item na mão aparece em cima da cabeça do jogador
+function desenharItemNaMao(ctx) {
+  const item = sim.itemNaMao();
+  if (!item || !cena.jogador || cena.emCena) return;
+  const j = cena.jogador, [w, h] = info(item).tamanho, [, ay] = info(j.folha).ancora_pes;
+  ctx.drawImage(img(item), Math.round(j.x - w / 2 - cena.cam.x), Math.round(j.y - ay - h - ui.mochila.item_na_mao_acima - cena.cam.y));
+}
+// clique esquerdo numa rosa/pedrinha perto do jogador: pega
+function clicarColetavel(p) {
+  if (cena.pausado || !cena.coletaveis) return false;
+  const mx = p.x + cena.cam.x, my = p.y + cena.cam.y, j = cena.jogador;
+  const c = cena.coletaveis.find(c => mx >= c.x && mx < c.x + c.w && my >= c.topo && my < c.pes);
+  if (!c || Math.hypot(c.x + c.w / 2 - j.x, c.pes - j.y) > cfgFaz.coletaveis.alcance_clique_px) return false;
+  coletar(c);
+  return true;
+}
+// presente: Espaço perto de um NPC da cidade com um item na mão
+async function darPresente(id) {
+  const item = sim.itemNaMao(), n = npcsCidade.npcs[id], v = sim.vida;
+  if (itensDaRodada().includes(item)) { await avisar(npcsCidade.textos.item_do_tio); return; }
+  const apelido = v.nomeDaCrianca(id, apelidoDaCrianca());
+  sim.tirarDaMao();
+  const r = v.darPresente(id, item);
+  emotes[id] = { tipo: r.emote, ate: performance.now() / 1000 + npcsCidade.vida.emote_segundos };
+  cena.virarNpc?.(id);
+  cena.pausado = true;
+  const texto = limpar(preencher(sortearDe(n.falas_reacao[r.tipo]), { apelido, item: npcsCidade.itens_nomes[item] || '' }));
+  await dialogo.abrir({ nome: n.nome, retrato: n.retrato, falas: [{ texto }] });
+  cena.pausado = false;
+  salvarAgora();
 }
 
 // ---- horta: a ferramenta age no quadrado em frente; plantar e colher pedem uma palavra do som escolhido ----
@@ -373,7 +446,7 @@ const sortearDe = l => l[Math.floor(Math.random() * l.length)];
 const apelidoDaCrianca = () => (estado.perfil?.nome || '').trim().split(/\s+/)[0] || '';
 const limpar = t => t.replace(/, !/g, '!').replace(/ ,/g, ',').replace(/\s+([!?.])/g, '$1');
 const emotes = {}; // id -> { tipo, ate } (balão por cima da cabeça por um tempo)
-const EMOTES = { feliz: 'ui/emote_feliz.png', triste: 'ui/emote_triste.png', pensando: 'ui/emote_pensando.png' };
+const EMOTES = Object.fromEntries(['feliz', 'triste', 'pensando', 'apaixonado', 'chateado'].map(e => [e, `ui/emote_${e}.png`]));
 function contextoParaIA(id) {
   const n = npcsCidade.npcs[id], v = sim.vida, st = v.estado(id), t = sim.tempo;
   return {
@@ -383,13 +456,113 @@ function contextoParaIA(id) {
     memorias: st.memorias, plano_de_ontem: st.planoOntem, perguntas_recentes: st.ultimasPerguntas,
     vizinhos: v.ids.filter(k => k !== id).map(k => ({ nome: npcsCidade.npcs[k].nome, humor: v.estadoHumor(k), lembranca_recente: v.estado(k).memorias.at(-1) || null })),
     momento: { dia: t.dia, estacao: cfgFaz.nomes_estacoes[t.estacao].nome, hora: t.hora % 24 },
-    crianca: { apelido: apelidoDaCrianca() },
+    crianca: { apelido: apelidoDaCrianca(), nome_que_ela_falou: st.nomeDaCrianca || null },
+    conversas: st.conversas, magoado: st.magoado, apaixonado: st.apaixonado,
+    lugares_da_cidade: Object.keys(npcsCidade.lugares).filter(k => k !== '_sobre'),
   };
 }
+// ---- microfone na conversa com os NPCs: enquanto o NPC pergunta, ele também ouve (no Claude, ditado) ----
+const MIC = 'ui/microfone.png', MIC_OFF = 'ui/microfone_desligado.png';
+let micLigado = true; // a criança pode desligar clicando no ícone: aí o NPC só entende os cliques
+const escutaNpc = { ativa: false, ouvindo: false, ctrl: null, aoTexto: null };
+function abrirEscuta() { // precisa ser chamada dentro de uma tecla/clique
+  if (!escutaNpc.ativa || !micLigado || escutaNpc.ctrl) return;
+  let ctrl = null;
+  ctrl = mic.escutarLivre({ aoEstado: s => { if (!ctrl || escutaNpc.ctrl === ctrl) escutaNpc.ouvindo = s === 'listening'; } });
+  if (!ctrl) return;
+  escutaNpc.ctrl = ctrl;
+  ctrl.texto.then(t => {
+    if (escutaNpc.ctrl !== ctrl) return;
+    escutaNpc.ctrl = null; escutaNpc.ouvindo = false;
+    if (t && escutaNpc.ativa) escutaNpc.aoTexto?.(t);
+  });
+}
+function fecharEscuta() {
+  const c = escutaNpc.ctrl;
+  Object.assign(escutaNpc, { ativa: false, ouvindo: false, ctrl: null, aoTexto: null });
+  c?.parar();
+}
+function desenharMicNpc(ctx) {
+  if (!escutaNpc.ativa || !dialogo.aberto) return;
+  const [x, y, w, h] = ui.dialogo.microfone, im = micLigado ? MIC : MIC_OFF, [iw, ih] = info(im).tamanho;
+  painel(ctx, x, y, w, h, escutaNpc.ouvindo ? ui.cores.botao_selecionado : ui.cores.botao);
+  if (!(escutaNpc.ouvindo && Math.floor(performance.now() / 400) % 2)) ctx.drawImage(img(im), x + Math.floor((w - iw) / 2), y + Math.floor((h - ih) / 2));
+}
+function clicarMicNpc(p) {
+  if (!escutaNpc.ativa || !dialogo.aberto) return false;
+  const [x, y, w, h] = ui.dialogo.microfone;
+  if (p.x < x || p.x >= x + w || p.y < y || p.y >= y + h) return false;
+  if (micLigado && escutaNpc.ctrl) { micLigado = false; const c = escutaNpc.ctrl; escutaNpc.ctrl = null; escutaNpc.ouvindo = false; c.parar(); }
+  else { micLigado = true; abrirEscuta(); } // ligar (ou ouvir de novo) é um clique: pode abrir o microfone
+  return true;
+}
+const palavras = t => ' ' + semAcento(t).replace(/[^a-z\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+// a criança falou uma das alternativas? (a mais comprida que aparece na frase)
+function casarAlternativa(texto, escolhas) {
+  const t = palavras(texto);
+  let melhor = -1, tam = 0;
+  escolhas.forEach((e, i) => { const r = palavras(e.rotulo).trim(); if (r && t.includes(' ' + r + ' ') && r.length > tam) { melhor = i; tam = r.length; } });
+  return melhor;
+}
+// mostra as falas; a última tem as escolhas e abre o microfone. Devolve { valor, falado } ou { texto } (fala livre) ou {}
+async function perguntarComMic(quem, falas, escolhas) {
+  let falado = null, casado = null;
+  const ult = falas.length - 1;
+  escutaNpc.aoTexto = t => {
+    const i = casarAlternativa(t, escolhas);
+    if (i >= 0) { casado = t; dialogo.escolherFora(i); } else { falado = t; dialogo.fechar(); }
+  };
+  try {
+    const r = await dialogo.abrir({ ...quem, falas: falas.map((f, i) => (i < ult ? f : {
+      ...f, escolhas, aoEntrar: () => { escutaNpc.ativa = mic.podeConversar(); abrirEscuta(); } })) });
+    if (falado) return { texto: falado };
+    return r.length ? { valor: r.at(-1), falado: casado } : {};
+  } finally { fecharEscuta(); }
+}
+// o que a criança falou: a IA entende (no Claude); sem IA, o jogo procura nome, elogio, desculpa ou grosseria
+async function entenderFala(id, texto, situacao, p = null) {
+  const v = sim.vida, n = npcsCidade.npcs[id];
+  if (iaNpcs.disponivel) {
+    emotes[id] = { tipo: 'pensando', ate: Infinity };
+    const espera = dialogo.abrir({ nome: n.nome, retrato: n.retrato, falas: [{ texto: limpar(preencher(npcsCidade.textos.pensando, { nome: n.nome })), travada: true, instantaneo: true }] });
+    const r = v.validarRespostaLivre(id, await iaNpcs.resposta({
+      ...contextoParaIA(id), situacao, fala_da_crianca: texto.slice(0, 200),
+      pergunta: p ? { texto: p.texto, alternativas: p.alternativas.map(a => a.rotulo) } : null }));
+    dialogo.fechar(); await espera;
+    delete emotes[id];
+    if (r) return r;
+  }
+  return entenderSemIA(id, texto, situacao);
+}
+function entenderSemIA(id, texto, situacao) {
+  const F = npcsCidade.fala_sem_ia, n = npcsCidade.npcs[id], v = sim.vida, t = palavras(texto);
+  const tem = l => l.some(w => t.includes(' ' + w + ' '));
+  const fr = (tipo, vars = {}) => limpar(preencher(sortearDe(n.falas_reacao[tipo]), { apelido: v.nomeDaCrianca(id, apelidoDaCrianca()), ...vars }));
+  if (situacao === 'desculpas') {
+    const perdoou = (tem(F.desculpa) || tem(F.elogio)) && Math.random() < n.perdao;
+    return { reacao: fr(perdoou ? 'perdoou' : 'nao_perdoou'), perdoou, efeitos: {} };
+  }
+  const baixo = texto.toLowerCase();
+  for (const re of F.nome) {
+    const m = baixo.match(new RegExp(re, 'u'));
+    const r = m && v.validarRespostaLivre(id, { reacao: '.', nome_da_crianca: m[1] });
+    if (r?.nome) return { ...r, reacao: fr('nome', { nome: r.nome }), memoria: F.memoria_nome };
+  }
+  if (tem(F.grosseria)) return { reacao: fr('grosseria'), efeitos: { amizade: npcsCidade.vida.amizade_grosseria }, memoria: F.memoria_grosseria };
+  if (tem(F.elogio)) return { reacao: fr('elogio'), elogio: true, efeitos: {}, memoria: F.memoria_elogio };
+  return null;
+}
+const agoraDoJogo = () => [sim.vida.diaCorrido(), sim.tempo.hora];
+const mostrarEmote = (id, tipo) => { emotes[id] = { tipo, ate: performance.now() / 1000 + npcsCidade.vida.emote_segundos }; };
+
 async function falarComNpc(id) {
-  const n = npcsCidade.npcs[id], v = sim.vida, apelido = apelidoDaCrianca();
-  const tx = t => limpar(preencher(t, { apelido, nome: n.nome }));
+  const n = npcsCidade.npcs[id], v = sim.vida, T = npcsCidade.textos;
+  const apelido = () => v.nomeDaCrianca(id, apelidoDaCrianca());
+  const tx = (t, vars = {}) => limpar(preencher(t, { apelido: apelido(), nome: n.nome, ...vars }));
+  const fr = (tipo, vars) => tx(sortearDe(n.falas_reacao[tipo]), vars);
+  const humor = () => tx(sortearDe(n.falas_humor[v.estadoHumor(id)]));
   const quem = { nome: n.nome, retrato: n.retrato };
+  const fala = texto => ({ texto });
   cena.virarNpc?.(id);
   cena.pausado = true;
   ocupado = true;
@@ -397,38 +570,92 @@ async function falarComNpc(id) {
     v.conversou(id);
     const comeco = [];
     const plano = v.planoParaContar(id);
-    if (plano) comeco.push(tx(preencher(npcsCidade.textos.plano_de_ontem, { plano })));
+    if (plano) comeco.push(tx(preencher(T.plano_de_ontem, { plano })));
     for (const [loja, l] of Object.entries(npcsCidade.lojas_que_abrem || {}))
-      if (l.npc === id && v.lojaAberta(loja) && !v.marcado(id, 'aberta_' + loja)) { v.marcar(id, 'aberta_' + loja); comeco.push(tx(npcsCidade.textos.loja_aberta)); }
-    if (!v.podePerguntar(id)) {
-      await dialogo.abrir({ ...quem, falas: [...comeco, tx(sortearDe(n.falas_humor[v.estadoHumor(id)]))].map(texto => ({ texto })) });
+      if (l.npc === id && v.lojaAberta(loja) && !v.marcado(id, 'aberta_' + loja)) { v.marcar(id, 'aberta_' + loja); comeco.push(tx(T.loja_aberta)); }
+    // apaixonado: guarda um presente para a criança (uma vez por dia)
+    const presente = v.presenteParaCrianca(id);
+    if (presente) {
+      if (sim.mochila.adicionar(presente, 1) > 0) { v.estado(id).presenteHoje = false; comeco.push(tx(T.mochila_cheia)); }
+      else { comeco.push(fr('apaixonado_presente', { item: npcsCidade.itens_nomes[presente] || '' })); mostrarEmote(id, 'apaixonado'); }
+    }
+    const conversar = mic.podeConversar();
+
+    // magoado: não quer conversar; a criança pode pedir desculpas (falando ou clicando)
+    if (v.estado(id).magoado) {
+      const r = await perguntarComMic(quem, [...comeco, fr('magoado')].map(fala),
+        [{ rotulo: T.desculpa, valor: 'desculpa' }, { rotulo: T.tchau, valor: 'tchau' }]);
+      let res = null;
+      if (r.texto) res = await entenderFala(id, r.texto, 'desculpas');
+      else if (r.valor === 'desculpa') res = entenderSemIA(id, T.desculpa, 'desculpas');
+      if (!res) return;
+      if (!res.perdoou) res = { ...res, efeitos: {}, elogio: false }; // sem perdão nada melhora
+      const e = v.aplicarFala(id, res, apelidoDaCrianca());
+      if (r.texto) v.lembrarConversa(id, r.texto, res.reacao);
+      mostrarEmote(id, res.perdoou ? 'feliz' : e.emote);
+      await dialogo.abrir({ ...quem, falas: [fala(res.reacao)] });
       return;
     }
+
+    let antes = [...comeco], voltas = npcsCidade.vida.falas_por_conversa;
     // pergunta: primeiro a IA (com o balão "pensando"); se não vier a tempo, o banco do JSON
     let p = null;
-    if (iaNpcs.disponivel) {
-      emotes[id] = { tipo: 'pensando', ate: Infinity };
-      const espera = dialogo.abrir({ ...quem, falas: [{ texto: tx(npcsCidade.textos.pensando), travada: true, instantaneo: true }] });
-      p = v.validarPergunta(id, await iaNpcs.pergunta(contextoParaIA(id)));
-      dialogo.fechar(); await espera;
-      delete emotes[id];
+    if (v.podePerguntar(id)) {
+      if (iaNpcs.disponivel) {
+        emotes[id] = { tipo: 'pensando', ate: Infinity };
+        const espera = dialogo.abrir({ ...quem, falas: [{ texto: tx(T.pensando), travada: true, instantaneo: true }] });
+        p = v.validarPergunta(id, await iaNpcs.pergunta(contextoParaIA(id)));
+        dialogo.fechar(); await espera;
+        delete emotes[id];
+      }
+      p ||= v.perguntaDoBanco(id);
     }
-    p ||= v.perguntaDoBanco(id);
-    if (!p) { await dialogo.abrir({ ...quem, falas: [{ texto: tx(sortearDe(n.falas_humor[v.estadoHumor(id)])) }] }); return; }
-    const antes = p.falas?.length ? p.falas.map(tx) : [tx(sortearDe(n.falas_humor[v.estadoHumor(id)]))];
-    const rotulos = p.alternativas.map(a => a.rotulo);
-    const escolhas = await dialogo.abrir({ ...quem, falas: [
-      ...[...comeco, ...antes].map(texto => ({ texto })),
-      { texto: tx(p.texto), falar: tx(p.texto) + ' ' + emLista(rotulos.map(r => r.toLowerCase())).replace(/ e ([^ ]+)$/, ' ou $1') + '?',
-        escolhas: p.alternativas.map((a, i) => ({ rotulo: a.rotulo, valor: i })) },
-    ] });
-    const alt = p.alternativas[escolhas.at(-1)];
-    if (!alt) return; // saiu antes de escolher
-    const r = v.responder(id, p, alt, apelido);
-    emotes[id] = { tipo: r.emote, ate: performance.now() / 1000 + npcsCidade.vida.emote_segundos };
-    await dialogo.abrir({ ...quem, falas: [{ texto: tx(alt.reacao) }] });
-    salvarAgora();
+    if (p) {
+      antes.push(...(p.falas?.length ? p.falas.map(f => tx(f)) : [humor()]));
+      const rotulos = p.alternativas.map(a => a.rotulo);
+      const escolhas = p.alternativas.map((a, i) => ({ rotulo: a.rotulo, valor: i }));
+      const pagina = { texto: tx(p.texto), falar: tx(p.texto) + ' ' + emLista(rotulos.map(r => r.toLowerCase())).replace(/ e ([^ ]+)$/, ' ou $1') + '?' };
+      while (voltas-- > 0) {
+        const r = await perguntarComMic(quem, [...antes.map(fala), pagina], escolhas);
+        let alt = null, reacao = null, extra = null;
+        if (r.valor != null) { alt = p.alternativas[r.valor]; reacao = tx(alt.reacao); }
+        else if (r.texto) {
+          extra = await entenderFala(id, r.texto, 'pergunta', p);
+          if (extra?.alternativa != null && p.alternativas[extra.alternativa]) alt = p.alternativas[extra.alternativa];
+          reacao = extra?.reacao || fr('nao_entendi');
+        } else return; // saiu sem responder
+        if (alt) {
+          const e = v.responder(id, p, alt, apelido());
+          mostrarEmote(id, e.emote);
+          v.combinar(id, alt.acao || extra?.acao, ...agoraDoJogo());
+          if (extra) v.aplicarFala(id, { ...extra, efeitos: {}, memoria: null, plano: undefined }, apelidoDaCrianca());
+        } else if (extra) {
+          mostrarEmote(id, v.aplicarFala(id, extra, apelidoDaCrianca()).emote);
+          v.combinar(id, extra.acao, ...agoraDoJogo());
+        }
+        if (r.falado || r.texto) v.lembrarConversa(id, r.falado || r.texto, reacao);
+        if (alt || v.estado(id).magoado) { await dialogo.abrir({ ...quem, falas: [fala(reacao)] }); return; }
+        antes = [reacao]; // não respondeu a pergunta: ele reage e pergunta de novo
+      }
+      return;
+    }
+
+    // já perguntou o bastante hoje: conversa livre (falando), ou só uma fala do humor dele
+    if (!conversar) { await dialogo.abrir({ ...quem, falas: [...antes, humor()].map(fala) }); return; }
+    antes.push(humor());
+    while (voltas-- > 0) {
+      const r = await perguntarComMic(quem, [...antes, tx(T.conversar)].map(fala), [{ rotulo: T.tchau, valor: 'tchau' }]);
+      if (!r.texto) return;
+      const res = await entenderFala(id, r.texto, 'conversa');
+      const reacao = res?.reacao || fr('nao_entendi');
+      if (res) { mostrarEmote(id, v.aplicarFala(id, res, apelidoDaCrianca()).emote); v.combinar(id, res.acao, ...agoraDoJogo()); }
+      v.lembrarConversa(id, r.texto, reacao);
+      if (v.estado(id).magoado) { await dialogo.abrir({ ...quem, falas: [fala(reacao)] }); return; }
+      antes = [reacao];
+    }
   } finally {
+    fecharEscuta();
+    salvarAgora();
     ocupado = false;
     cena.pausado = false;
   }
@@ -439,7 +666,7 @@ const desenhoCidade = {
   desenharPorCima(ctx, cx, cy, { npcs }) {
     const agora = performance.now() / 1000;
     for (const n of npcs) {
-      const e = emotes[n.id]?.ate > agora ? emotes[n.id].tipo : sim.vida.estadoHumor(n.id);
+      const e = emotes[n.id]?.ate > agora ? emotes[n.id].tipo : sim.vida.emoteDe(n.id);
       const arq = EMOTES[e];
       if (!arq) continue;
       const [w, h] = info(arq).tamanho;
@@ -450,7 +677,7 @@ const desenhoCidade = {
 // rotina: cada NPC está na rua ou em casa conforme a hora do relógio
 function aplicarRotina() {
   if (!cena.rotinaNpc || !sim.vida) return;
-  for (const id of sim.vida.ids) cena.rotinaNpc(id, sim.vida.ondeEsta(id, sim.tempo.hora));
+  for (const id of sim.vida.ids) cena.rotinaNpc(id, sim.vida.ondeEsta(id, sim.tempo.hora, sim.vida.diaCorrido()));
 }
 async function portaFechada(id) {
   cena.pausado = true;
@@ -462,27 +689,33 @@ async function portaFechada(id) {
 const INTERAGIR = ['Space', 'Enter', 'KeyE'];
 
 // modo fazenda: mapa + HUD + diálogo
+let chaveColeta = null, simColeta = null;
 const modoFazenda = {
   atualizar(dt) {
     aplicarRotina();
+    // rosas e pedrinhas: refaz ao trocar de mapa ou de dia
+    const chave = cena.nome + ':' + sim.vida.diaCorrido() + ':' + (sim === simColeta);
+    if (chave !== chaveColeta) { chaveColeta = chave; simColeta = sim; atualizarColetaveis(cena); }
     cena.atualizar(dt); hud.atualizar(dt); hudFaz.atualizar(dt); dialogo.atualizar(dt);
     if (relogioAndando()) sim.atualizar(dt);
   },
   desenhar(ctx) {
-    cena.desenhar(ctx); desenharNoite(ctx);
+    cena.desenhar(ctx); desenharItemNaMao(ctx); desenharNoite(ctx);
     hud.desenhar(ctx); hudFaz.desenhar(ctx, r => cena.atras(r));
-    dialogo.desenhar(ctx); hud.desenharPorCima(ctx); desenharBotaoSair(ctx);
+    dialogo.desenhar(ctx); desenharMicNpc(ctx); hud.desenharPorCima(ctx); desenharBotaoSair(ctx);
     if (statusIA) escrever(ctx, statusIA, ui.status_ia[0], ui.status_ia[1], ui.cores.texto_moedas);
   },
   tecla(code) {
     if (code === 'Escape' && exercicio) { sairDoExercicio(); return; }
     if (dialogo.tecla(code)) return;
     if (code === 'KeyQ' && !cena.pausado) { sim.ferramentas.proxima(); hudFaz.mostrarNome(); return; }
+    if ((code === 'KeyM' || code === 'KeyI') && !cena.pausado) { hud.alternar(); return; }
+    if (code === 'Space' && entrada.andandoPeloTeclado()) return; // Espaço andando = correr
     if (INTERAGIR.includes(code)) { const o = cena.perto(); if (o) usar(o); else if (cena === fazenda) usarFerramenta(); }
   },
   clicar(p) {
     if (noBotaoSair(p)) { sairDoExercicio(); return; }
-    dialogo.clicar(p) || hud.clicar(p) || (!cena.pausado && hudFaz.clicar(p));
+    clicarMicNpc(p) || dialogo.clicar(p) || hud.clicar(p) || (!cena.pausado && (hudFaz.clicar(p) || clicarColetavel(p)));
   },
   mover(p) { dialogo.mover(p); },
 };
@@ -512,7 +745,7 @@ if (jogoSalvo?.versao !== 1 || !jogoSalvo.perfil) jogoSalvo = null;
 function fotografia() {
   const j = cena.jogador;
   return {
-    versao: 1, perfil: estado.perfil, moedas: estado.moedas, bolsa: [...estado.bolsa],
+    versao: 1, perfil: estado.perfil, moedas: estado.moedas,
     fonema: estado.fonema, rodada: estado.rodada,
     itens: fazenda.itens.map(i => ({ item: i.item, pos: i.pos })), mapa: cena.nome,
     jogador: { x: Math.round(j.x), y: Math.round(j.y), direcao: j.direcao },
@@ -528,8 +761,10 @@ addEventListener('visibilitychange', () => { if (document.hidden) salvarAgora();
 
 async function continuarJogo() {
   const s = jogoSalvo;
-  Object.assign(estado, { perfil: s.perfil, moedas: s.moedas, bolsa: s.bolsa, fonema: s.fonema, rodada: s.rodada, selecionado: 0 });
+  Object.assign(estado, { perfil: s.perfil, moedas: s.moedas, fonema: s.fonema, rodada: s.rodada });
   novaSimulacao(s.fazendinha || null); // jogo salvo antes da fazendinha começa no dia 1
+  // jogo salvo antes da mochila: os objetos da bolsa vão para a mochila
+  if (!s.fazendinha?.mochila) for (const item of s.bolsa || []) if (item) sim.mochila.adicionar(item, 1);
   const palavras = fonemas.fonemas.flatMap(f => f.palavras);
   fazenda.espalharItens((s.itens || []).map(i => ({ ...palavras.find(p => p.item === i.item), pos: i.pos })).filter(i => i.item));
   // o corredor das frutíferas saiu do jogo: quem salvou lá volta na porteira da fazenda
@@ -543,7 +778,7 @@ async function continuarJogo() {
 async function novoJogo() {
   await armazem.apagar();
   jogoSalvo = null;
-  Object.assign(estado, structuredClone(jogo.estado_inicial), { selecionado: 0, fonema: null, rodada: null, perfil: null });
+  Object.assign(estado, structuredClone(jogo.estado_inicial), { fonema: null, rodada: null, perfil: null });
   fazenda.reiniciar();
   novaSimulacao();
   cena = fazenda;
@@ -637,7 +872,7 @@ entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(
 addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 cena.pausado = true;
 
-window.__jogo = { get sim() { return sim; }, irDormir, get mapaBrasil() { return mapaBrasil; }, abrirMapaBrasil, armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
+window.__jogo = { get sim() { return sim; }, escutaNpc, hud, irDormir, get mapaBrasil() { return mapaBrasil; }, abrirMapaBrasil, armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {

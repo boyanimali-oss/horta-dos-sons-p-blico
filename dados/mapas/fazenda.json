@@ -461,7 +461,8 @@
   {
    "img": "objetos/pedra.png",
    "x": 368,
-   "base": 48
+   "base": 48,
+   "coletavel": true
   },
   {
    "img": "objetos/pedra_grande.png",

@@ -65,3 +65,13 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 - Conversa: o NPC faz uma pergunta da vida dele com 2–3 alternativas (rótulo de até 10 letras); a escolha aplica efeitos (no máximo ±20), vira memória e às vezes plano. Até `perguntas_por_dia` perguntas por NPC por dia.
 - IA: no artifact do Claude, `src/ia/npcs.js` usa a capacidade `sample` com as regras de `dados/ia_npcs.json` (linguagem de criança, sem assuntos pesados, nunca pedir dados da criança; só o primeiro nome vai no pedido). O jogo confere e limita o que a IA devolve; sem IA usa o banco de perguntas do JSON.
 - Impactos visíveis: balão de humor em cima da cabeça (`ui/emote_*`, gerado por `arte/fonte_geradora/npcs_vida.py`), NPC conta o plano de ontem, loja da Dona Rosa abre quando `loja` chega a 100.
+
+## Conversa falada, mochila e presentes (etapa 15)
+- Quando um NPC da cidade mostra alternativas, o microfone também fica aberto (`mic.escutarLivre`, só com o ditado do Claude; a IA de fonemas não transcreve frases). O ditado abre dentro da tecla/clique que chega à página da pergunta (por isso sempre há uma fala antes). O que chega enquanto a voz do jogo fala é ignorado.
+- Falou uma alternativa → escolhe. Falou outra coisa → a IA (`instrucoes_fala` em `dados/ia_npcs.json`) responde e devolve efeitos, nome, elogio, mágoa, perdão, ação; o jogo confere (`validarRespostaLivre`) e aplica (`aplicarFala`). Sem IA: `fala_sem_ia` em `dados/npcs.json` (nome, elogio, desculpa, grosseria).
+- Ícone do microfone no canto de baixo do retrato (`ui.json` → `dialogo.microfone`): clique liga/desliga; desligado, o NPC só entende cliques.
+- Mágoa: amizade baixa ou grosseria deixa o NPC chateado (balão `emote_chateado`); ele só conversa de novo se a criança pedir desculpas e ele perdoar (`perdao` de cada NPC). Conversas ficam guardadas (`conversas_max`).
+- O NPC vai mesmo: `acao {ir_para, quando}` em alternativas e respostas da IA → `vida.combinar`; lugares em `npcs.json` → `lugares`.
+- Mochila (10 espaços, `fazendinha.json` → `mochila`) no lugar dos espaços da bolsa: ícone embaixo, clique ou M/I abre e fecha; clicar num item põe na mão; Espaço perto de um NPC entrega. Gostos e presentes em cada NPC (`gostos`, `presenteia`); 20 presentes amados + amizade 70 = apaixonado (dá um presente por dia).
+- Rosas aparecem em lugares sorteados por mapa e por dia; pedrinhas com `"coletavel": true` no mapa. Espaço perto ou clique pega.
+- Segurar Espaço andando = correr (`jogo.json` → `fator_corrida`).

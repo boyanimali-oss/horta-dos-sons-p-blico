@@ -27,12 +27,13 @@
     "loop": "audio/trilha_fazenda_loop.mp3"
    }
   },
-  "volume": 0.15,
-  "volume_falando": 0.04,
+  "volume": 0.06,
+  "volume_falando": 0.015,
   "transicao_segundos": 0.25,
   "troca_segundos": 1,
   "ligada": true
  },
  "npc_velocidade": 22,
- "npc_para_perto_px": 24
+ "npc_para_perto_px": 24,
+ "fator_corrida": 2
 }

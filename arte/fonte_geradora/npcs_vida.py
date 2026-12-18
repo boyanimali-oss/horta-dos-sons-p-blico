@@ -31,8 +31,10 @@ SIMBOLOS = {
     "feliz": ["..r.r..", ".rrrrr.", ".rrrrr.", "..rrr..", "...r..."],
     "triste": ["...b...", "..bbb..", ".bbbbb.", ".bbbbb.", "..bbb.."],
     "pensando": [".......", ".......", "k.k.k..", ".......", "......."],
+    "apaixonado": ["rr.....", "rrr.rr.", ".r.rrrr", "...rrrr", "....rr."],
+    "chateado": ["g.....g", ".g...g.", ".......", "..ggg..", ".g...g."],
 }
-PAL = {"w": ((252, 248, 236), (214, 206, 190)), "r": (220, 60, 70), "b": (70, 140, 220), "k": (90, 70, 56)}
+PAL = {"w": ((252, 248, 236), (214, 206, 190)), "r": (220, 60, 70), "b": (70, 140, 220), "k": (90, 70, 56), "g": (110, 90, 80)}
 
 
 def balao(nome):
@@ -46,7 +48,7 @@ def balao(nome):
 
 if __name__ == "__main__":
     from PIL import Image
-    prev = Image.new("RGBA", (16 * 3, 16), (120, 170, 90, 255))
+    prev = Image.new("RGBA", (16 * len(SIMBOLOS), 16), (120, 170, 90, 255))
     for i, n in enumerate(SIMBOLOS):
         im = balao(n)
         rel = f"ui/emote_{n}.png"

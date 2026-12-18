@@ -18,6 +18,15 @@ export function criarInventario(slots, maxPilha, salvo = null) {
       for (const p of s) livre += !p ? maxPilha : p.item === item ? maxPilha - p.qtd : 0;
       return livre >= qtd;
     },
+    // tira qtd de um item (de qualquer espaço); devolve quanto tirou
+    remover(item, qtd = 1) {
+      let tirou = 0;
+      for (let i = 0; i < s.length && tirou < qtd; i++) if (s[i]?.item === item) {
+        const k = Math.min(qtd - tirou, s[i].qtd); s[i].qtd -= k; tirou += k;
+        if (!s[i].qtd) s[i] = null;
+      }
+      return tirou;
+    },
     quantidade(item) { return s.reduce((n, p) => n + (p && (item == null || p.item === item) ? p.qtd : 0), 0); },
     // esvazia e devolve [{ item, qtd }] somando pilhas iguais
     tirarTudo() {

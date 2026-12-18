@@ -86,6 +86,12 @@
    10,
    80,
    80
+  ],
+  "microfone": [
+   59,
+   136,
+   13,
+   15
   ]
  },
  "dica_interagir": {
@@ -321,5 +327,20 @@
   ],
   "texto": "SAIR",
   "texto_y": 6
+ },
+ "mochila": {
+  "_sobre": "Mochila: ícone no centro de baixo; aberta mostra os espaços em grade (colunas) logo acima.",
+  "distancia_fundo": 26,
+  "colunas": 5,
+  "espaco": 2,
+  "acima": 6,
+  "borda": 6,
+  "item": [
+   3,
+   3
+  ],
+  "transparencia": 0.35,
+  "margem_transparencia": 4,
+  "item_na_mao_acima": 2
  }
 }

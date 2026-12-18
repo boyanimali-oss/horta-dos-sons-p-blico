@@ -26,7 +26,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   const toca = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
   // objetos fixos: desenhados com a base em "base"; o y de ordenação é o dos pés
-  const objetos = dados.objetos.map(o => {
+  const objetos = dados.objetos.filter(o => !o.coletavel).map(o => {
     const [w, h] = info(o.img).tamanho;
     const topo = o.base - h;
     const i = info(o.img);
@@ -77,6 +77,15 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
 
   // itens coletáveis (aparecem e somem durante o jogo), sem colisão
   let itens = [];
+  // coisas do chão que vão para a mochila (rosas, pedrinhas): { chave, item, x, y } com y = pés
+  let coletaveis = [];
+  function definirColetaveis(lista) {
+    coletaveis = lista.map(c => {
+      const [w, h] = info(c.item).tamanho;
+      return { ...c, x: c.x - w / 2, w, h, topo: c.y - h, pes: c.y, caixa: null, acao: { tipo: 'coletar', chave: c.chave, item: c.item },
+        desenhar(ctx, cx, cy) { ctx.drawImage(img(c.item), Math.round(this.x - cx), Math.round(this.topo - cy)); } };
+    });
+  }
   const brilho = info(BRILHO);
 
   const solidos = () => objetos.filter(o => o.caixa).map(o => o.caixa); // NPCs andam: vistos à parte em livre()
@@ -151,7 +160,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   function perto() {
     if (emCena || opcoes.so_olhar) return null;
     let melhor = null, dist = colisoes.alcance_interacao;
-    for (const o of [...objetos, ...naRua(), ...itens]) {
+    for (const o of [...objetos, ...naRua(), ...itens, ...coletaveis]) {
       if (!o.acao) continue;
       const c = o.caixa || { x: o.x, y: o.topo, w: o.w, h: o.h };
       const dx = Math.max(c.x - jogador.x, 0, jogador.x - (c.x + c.w));
@@ -247,7 +256,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     if (anda) {
       if (Math.abs(dx) >= Math.abs(dy) && dx) jogador.direcao = dx < 0 ? 'esquerda' : 'direita';
       else jogador.direcao = dy < 0 ? 'cima' : 'baixo';
-      const n = Math.hypot(dx, dy), v = jogo.velocidade_jogador * dt;
+      const n = Math.hypot(dx, dy), v = jogo.velocidade_jogador * (entrada.correndo() ? jogo.fator_corrida : 1) * dt;
       const nx = jogador.x + (dx / n) * v, ny = jogador.y + (dy / n) * v;
       let moveu = false;
       if (livre(nx, jogador.y)) { jogador.x = nx; moveu = true; }
@@ -269,7 +278,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     ctx.drawImage(mapa.chao(quadro), -cam.x, -cam.y);
     extras?.desenharChao(ctx, cam.x, cam.y);
     // y-sort pelos pés
-    const lista = [...objetos, ...naRua(), ...itens, ...veiculos, ...(extras?.objetos() || []), ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
+    const lista = [...objetos, ...naRua(), ...itens, ...coletaveis, ...veiculos, ...(extras?.objetos() || []), ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
     for (const s of lista) s.desenhar(ctx, cam.x, cam.y, tempo);
     if (!emCena) extras?.desenharPorCima(ctx, cam.x, cam.y, { pausado, npcs: naRua(), tempo });
     // comemoração: brilhos girando em volta do NPC
@@ -321,6 +330,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
+    definirColetaveis, get coletaveis() { return coletaveis; },
     get _npcs() { return npcs; },
     // rotina dos NPCs: area = [x, y, largura, altura] onde passeia agora, ou null = está em casa
     rotinaNpc(id, area) {

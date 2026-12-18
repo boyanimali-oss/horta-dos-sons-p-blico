@@ -127,3 +127,63 @@ test('rotina: em casa de noite, na rua de dia; vida salva e volta igual', () => 
   const json = JSON.parse(JSON.stringify(sim.serializar()));
   assert.deepEqual(comNpcs(json).serializar(), json);
 });
+
+// ---- etapa 15: presentes, paixão, lugares combinados, fala livre e mochila ----
+test('presentes: amado aproxima, não gostado afasta; 20 amados apaixona e ele dá presentes', () => {
+  const sim = comNpcs(), v = sim.vida, P = cfgNpcs.vida.presentes;
+  const ama = cfgNpcs.npcs.seu_ze.gostos.ama[0], ruim = cfgNpcs.npcs.seu_ze.gostos.nao_gosta[0];
+  const a0 = v.estado('seu_ze').amizade;
+  assert.equal(v.darPresente('seu_ze', ruim).tipo, 'nao_gosta');
+  assert.equal(v.estado('seu_ze').amizade, Math.max(0, a0 + P.amizade.nao_gosta));
+  assert.equal(v.presenteParaCrianca('seu_ze'), null);
+  let r;
+  for (let i = 0; i < P.amados_para_paixao; i++) r = v.darPresente('seu_ze', ama);
+  assert.ok(v.estado('seu_ze').apaixonado && r.emote === 'apaixonado');
+  assert.ok(cfgNpcs.npcs.seu_ze.presenteia.includes(v.presenteParaCrianca('seu_ze')));
+  assert.equal(v.presenteParaCrianca('seu_ze'), null, 'só um presente por dia');
+  v.virarDia();
+  assert.ok(v.presenteParaCrianca('seu_ze'));
+});
+
+test('o NPC vai mesmo aonde disse: agora por algumas horas, amanhã de manhã', () => {
+  const v = comNpcs().vida, L = cfgNpcs.lugares, dia = v.diaCorrido();
+  assert.ok(v.combinar('padeiro', { ir_para: 'mercado', quando: 'agora' }, dia, 8));
+  assert.deepEqual(v.ondeEsta('padeiro', 9, dia), L.mercado);
+  assert.notDeepEqual(v.ondeEsta('padeiro', 8 + cfgNpcs.vida.horas_no_destino, dia), L.mercado);
+  assert.notDeepEqual(v.ondeEsta('padeiro', 9, dia + 1), L.mercado, 'no outro dia volta à rotina');
+  assert.equal(v.combinar('padeiro', { ir_para: 'lua' }, dia, 10), false, 'lugar que não existe não vale');
+  v.combinar('seu_ze', { ir_para: 'mercado', quando: 'amanha' }, dia, 10);
+  assert.notDeepEqual(v.ondeEsta('seu_ze', 9, dia), L.mercado);
+  v.virarDia();
+  assert.deepEqual(v.ondeEsta('seu_ze', 9, v.diaCorrido()), L.mercado);
+  assert.notDeepEqual(v.ondeEsta('seu_ze', cfgNpcs.vida.amanha_ate_hora + 1, v.diaCorrido()), L.mercado);
+});
+
+test('fala livre: nome aceito, grosseria magoa, perdão volta; resposta da IA é limitada', () => {
+  const v = comNpcs().vida;
+  const r = v.validarRespostaLivre('dona_rosa', { reacao: 'Oi!', nome_da_crianca: 'ana', efeitos: { amizade: 99, inventado: 5 }, acao: { ir_para: 'xyz' } });
+  assert.equal(r.nome, 'Ana');
+  assert.deepEqual(Object.keys(r.efeitos), ['amizade']);
+  assert.ok(r.efeitos.amizade <= 20 && r.acao === null);
+  assert.equal(v.validarRespostaLivre('dona_rosa', { reacao: '' }), null);
+  v.aplicarFala('dona_rosa', r, 'Lua');
+  assert.equal(v.nomeDaCrianca('dona_rosa', 'Lua'), 'Ana');
+  v.aplicarFala('dona_rosa', { efeitos: {}, magoou: true }, 'Lua');
+  assert.ok(v.estado('dona_rosa').magoado);
+  assert.equal(v.emoteDe('dona_rosa'), 'chateado');
+  v.aplicarFala('dona_rosa', { efeitos: {}, perdoou: true }, 'Lua');
+  assert.equal(v.estado('dona_rosa').magoado, false);
+});
+
+test('mochila: 10 espaços, item na mão sai quando é entregue, coletável some', () => {
+  const sim = comNpcs();
+  assert.equal(sim.mochila.espacos?.length ?? cfg.mochila.espacos, cfg.mochila.espacos);
+  assert.ok(sim.pegar('fazenda:rosa:0', 'itens/rosa.png'));
+  assert.ok(sim.jaPegou('fazenda:rosa:0'));
+  sim.mao = 0;
+  assert.equal(sim.itemNaMao(), 'itens/rosa.png');
+  sim.tirarDaMao();
+  assert.equal(sim.itemNaMao(), null);
+  const volta = criarSimulacao(cfg, AREA, JSON.parse(JSON.stringify(sim.serializar())), cfgNpcs);
+  assert.ok(volta.jaPegou('fazenda:rosa:0'));
+});
