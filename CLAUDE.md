@@ -36,6 +36,7 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
   - No Claude: capacidade `dictation` (texto), compara a palavra inteira; precisa de tecla/clique para começar (Espaço).
   - Código em `src/fala/microfone.js`; frases do microfone em `dados/fala.json`.
 - Tecla 1 escondida: o terapeuta aprova se o microfone falhar. Não mostrar botões de "acertou/errou".
+- Botão SAIR (canto de cima à direita, ou Esc) durante o exercício de fala: sai sem aprovar; o item fica na bolsa e a ação da horta não acontece (`dados/ui.json` → `botao_sair`).
 - Falas dos personagens e narração são ditas pela voz do sistema (`src/fala/voz.js`, speechSynthesis pt-BR).
 - Quando aparece a figura do objeto, o nome dele vai escrito bem pequeno no canto do quadro.
 - Privacidade: online só apelido e cidade da criança, nunca nome completo ou idade.

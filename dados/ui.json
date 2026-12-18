@@ -310,5 +310,16 @@
   "nome_segundos": 1.5,
   "transparencia": 0.35,
   "margem_transparencia": 4
+ },
+ "botao_sair": {
+  "_sobre": "Botão para sair do exercício de fala (clique ou Esc), no canto de cima à direita, embaixo das moedas.",
+  "area": [
+   274,
+   28,
+   42,
+   18
+  ],
+  "texto": "SAIR",
+  "texto_y": 6
  }
 }

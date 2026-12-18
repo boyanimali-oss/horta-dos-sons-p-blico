@@ -124,16 +124,49 @@ const sortear = l => l[Math.floor(Math.random() * l.length)];
 const embaralhar = l => { const a = [...l]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k], a[i]]; } return a; };
 const fonemaAtual = () => fonemas.fonemas.find(f => f.id === estado.fonema) || {};
 
+// ---- botão SAIR: durante um exercício de fala, sai dele (clique no canto de cima ou Esc) ----
+// exercicio = { cancelado, fecharAtual } enquanto um exercício está aberto
+let exercicio = null;
+async function comExercicio(f) {
+  if (exercicio) return f();
+  exercicio = { cancelado: false, fecharAtual: null };
+  try { return await f(); } finally { exercicio = null; }
+}
+const cancelou = () => !!exercicio?.cancelado;
+function sairDoExercicio() {
+  if (!exercicio || exercicio.cancelado) return;
+  exercicio.cancelado = true;
+  calar();
+  exercicio.fecharAtual?.();
+  dialogo.fechar();
+}
+const B = ui.botao_sair;
+const noBotaoSair = p => exercicio && p.x >= B.area[0] && p.x < B.area[0] + B.area[2] && p.y >= B.area[1] && p.y < B.area[1] + B.area[3];
+function desenharBotaoSair(ctx) {
+  if (!exercicio || exercicio.cancelado) return;
+  const [x, y, w, h] = B.area;
+  painel(ctx, x, y, w, h);
+  escrever(ctx, B.texto, x + w / 2, y + B.texto_y, ui.cores.texto, 'centro');
+}
+
 // Abre a fala travada com a figura, fala a frase e ouve até a criança acertar.
 // O terapeuta pode aprovar em segredo com a tecla 1 (não aparece pergunta na tela).
+// Devolve true quando acertou e false quando saiu pelo botão SAIR.
 function ouvirAteAcertar(vars, { texto, falar, treinoInfo, rigor }) {
   return new Promise(resolver => {
+    if (cancelou()) return resolver(false);
     const p = personagens.tio_david;
     let ouvindo = false, acabou = false;
     const com = status => texto + (status ? '\n' + status : '');
     const status = t => dialogo.trocarTexto(com(t));
     criancaFalando = true;
-    const terminar = () => { if (acabou) return; acabou = true; criancaFalando = false; calar(); dialogo.fechar(); resolver(true); };
+    const terminar = (ok = true) => {
+      if (acabou) return;
+      acabou = true; criancaFalando = false; calar();
+      if (exercicio) exercicio.fecharAtual = null;
+      dialogo.fechar(); resolver(ok);
+    };
+    if (exercicio) exercicio.fecharAtual = () => terminar(false);
     const esperarVez = () => { if (mic.automatico()) tentar(); else status(mic.modo() ? textosFala.aperte : textosFala.sem_mic); };
     // no modo ditado, tentar() roda dentro do evento da tecla (o navegador exige)
     function tentar() {
@@ -161,6 +194,7 @@ function ouvirAteAcertar(vars, { texto, falar, treinoInfo, rigor }) {
       treino: treinoInfo || null,
       aoTecla: code => {
         if (code === 'Digit1' || code === 'Numpad1') terminar();
+        else if (code === 'Escape') sairDoExercicio();
         else if ((code === 'Space' || code === 'Enter' || code === 'Clique') && !mic.automatico()) tentar();
       },
     }] }).then(() => { cena.pausado = false; });
@@ -175,11 +209,12 @@ async function blocoDeRepeticoes(vars, engracado) {
   let cheias = 0, linha2 = engracado ? linhaDoJeito(0) : treino.inicio_normal;
   while (cheias < treino.repeticoes) {
     const texto = preencher(treino.fale, vars) + '\n' + preencher(linha2, vars);
-    await ouvirAteAcertar(vars, {
+    const ok = await ouvirAteAcertar(vars, {
       texto, falar: preencher(linha2, vars) + ' ' + vars.palavra,
       treinoInfo: { cheias, total: treino.repeticoes, engracado },
       rigor: engracado ? jogo.rigor_engracado : jogo.rigor,
     });
+    if (!ok) return false;
     cheias++;
     linha2 = engracado ? linhaDoJeito(cheias) : sortear(treino.acerto);
   }
@@ -192,38 +227,43 @@ async function blocoDeRepeticoes(vars, engracado) {
   await hud.voarMoeda({ x: c.texto[0] + 8, y: c.caixa[1] + c.caixa[3] / 2 - 8 }, treino.moedas_por_tarefa);
   dialogo.fechar();
   await fim;
+  return true;
 }
 
-async function entregarETreinar() {
+// saiu no meio: o item continua na bolsa e dá para recomeçar falando com o Tio David
+const entregarETreinar = () => comExercicio(async () => {
   await abrirDialogo('entrega_inicio');
+  if (cancelou()) return;
   for (let i = 0; i < estado.bolsa.length; i++) {
     const item = estado.bolsa[i];
     if (!item) continue;
     estado.selecionado = i;
     const palavra = fonemas.fonemas.flatMap(f => f.palavras).find(p => p.item === item).palavra;
     const vars = { item, palavra };
-    await ouvirAteAcertar(vars, { texto: dialogos.entrega_pergunta.falas[0].texto, rigor: jogo.rigor });
+    if (!await ouvirAteAcertar(vars, { texto: dialogos.entrega_pergunta.falas[0].texto, rigor: jogo.rigor })) return;
     await abrirDialogo('entrega_acertou', vars);
-    await blocoDeRepeticoes(vars, false);
+    if (cancelou() || !await blocoDeRepeticoes(vars, false)) return;
+    cena.pausado = true;
     await dialogo.abrir({ nome: personagens.tio_david.nome, retrato: personagens.tio_david.retrato,
       falas: [{ texto: preencher(treino.inicio_engracado, vars), imagem: item, rotulo: palavra }] });
-    await blocoDeRepeticoes(vars, true);
+    if (cancelou() || !await blocoDeRepeticoes(vars, true)) return;
     await abrirDialogo('treino_fim_item', vars);
     estado.bolsa[i] = null; // o item foi entregue ao Tio David
+    if (cancelou()) return;
   }
   estado.selecionado = 0;
   fazenda.comemorar('tio_david');
   await abrirDialogo('rodada_fim');
   estado.rodada = null;
-}
-async function pegarItem(o) {
+});
+const pegarItem = o => comExercicio(async () => {
   const vars = { item: o.item, palavra: o.palavra };
-  await ouvirAteAcertar(vars, { texto: dialogos.item_pergunta.falas[0].texto, rigor: jogo.rigor });
+  if (!await ouvirAteAcertar(vars, { texto: dialogos.item_pergunta.falas[0].texto, rigor: jogo.rigor })) return;
   const vaga = estado.bolsa.indexOf(null);
   if (vaga >= 0) estado.bolsa[vaga] = o.item;
   fazenda.removerItem(o);
   await abrirDialogo('item_acertou', vars);
-}
+});
 function usar(o) {
   if (o.acao.tipo === 'dialogo') abrirDialogo(o.acao.id);
   else if (o.acao.tipo === 'npc' && o.acao.id === 'tio_david') falarComTioDavid();
@@ -264,7 +304,8 @@ async function usarFerramenta() {
     if (cfgFaz.fala_nas_acoes.includes(v.acao)) {
       if (!estado.fonema) { await abrirDialogo('horta_sem_som'); return; }
       const p = proximaPalavra();
-      await ouvirAteAcertar({ item: p.item, palavra: p.palavra }, { texto: dialogos['horta_fale_' + v.acao].falas[0].texto, rigor: jogo.rigor });
+      const ok = await comExercicio(() => ouvirAteAcertar({ item: p.item, palavra: p.palavra }, { texto: dialogos['horta_fale_' + v.acao].falas[0].texto, rigor: jogo.rigor }));
+      if (!ok) return;
     }
     sim.aplicar(...q);
   } finally { ocupado = false; }
@@ -352,15 +393,19 @@ const modoFazenda = {
   desenhar(ctx) {
     cena.desenhar(ctx); desenharNoite(ctx);
     hud.desenhar(ctx); hudFaz.desenhar(ctx, r => cena.atras(r));
-    dialogo.desenhar(ctx); hud.desenharPorCima(ctx);
+    dialogo.desenhar(ctx); hud.desenharPorCima(ctx); desenharBotaoSair(ctx);
     if (statusIA) escrever(ctx, statusIA, ui.status_ia[0], ui.status_ia[1], ui.cores.texto_moedas);
   },
   tecla(code) {
+    if (code === 'Escape' && exercicio) { sairDoExercicio(); return; }
     if (dialogo.tecla(code)) return;
     if (code === 'KeyQ' && !cena.pausado) { sim.ferramentas.proxima(); hudFaz.mostrarNome(); return; }
     if (INTERAGIR.includes(code)) { const o = cena.perto(); if (o) usar(o); else if (cena === fazenda) usarFerramenta(); }
   },
-  clicar(p) { dialogo.clicar(p) || hud.clicar(p) || (!cena.pausado && hudFaz.clicar(p)); },
+  clicar(p) {
+    if (noBotaoSair(p)) { sairDoExercicio(); return; }
+    dialogo.clicar(p) || hud.clicar(p) || (!cena.pausado && hudFaz.clicar(p));
+  },
   mover(p) { dialogo.mover(p); },
 };
 
