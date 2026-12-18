@@ -81,3 +81,49 @@ test('inventário empilha e respeita o máximo', () => {
   assert.equal(inv.adicionar('b', 1), 1);
   assert.deepEqual(inv.tirarTudo(), [{ item: 'a', qtd: 7 }]);
 });
+
+// ---- vida dos NPCs ----
+const cfgNpcs = JSON.parse(readFileSync(new URL('../dados/npcs.json', import.meta.url)));
+const comNpcs = (salvo = null) => criarSimulacao(cfg, AREA, salvo, cfgNpcs);
+
+test('resposta da criança muda a vida do NPC, vira memória e plano', () => {
+  const sim = comNpcs(), v = sim.vida;
+  const p = cfgNpcs.npcs.seu_ze.perguntas.find(q => q.id === 'regar');
+  const antes = v.estado('seu_ze').medidores.roca;
+  const r = v.responder('seu_ze', p, p.alternativas[0], 'Lua');
+  assert.equal(r.emote, 'feliz');
+  assert.equal(v.estado('seu_ze').medidores.roca, antes + 12);
+  assert.match(v.estado('seu_ze').memorias.at(-1), /Lua/);
+  sim.dormir();
+  assert.equal(v.estado('seu_ze').planoOntem, p.alternativas[0].plano);
+  assert.equal(v.estado('seu_ze').medidores.roca, antes + 12 + cfgNpcs.npcs.seu_ze.medidores.roca.por_dia);
+});
+
+test('limite de perguntas por dia e loja que abre', () => {
+  const v = comNpcs().vida;
+  const p = cfgNpcs.npcs.dona_rosa.perguntas[0];
+  for (let i = 0; i < cfgNpcs.vida.perguntas_por_dia; i++) v.responder('dona_rosa', p, p.alternativas[0], 'Lua');
+  assert.equal(v.podePerguntar('dona_rosa'), false);
+  assert.equal(v.lojaAberta('roupas'), false);
+  for (let i = 0; i < 10; i++) v.responder('dona_rosa', p, { efeitos: { loja: 50 } }, 'Lua'); // passa do limite de 20
+  assert.equal(v.estado('dona_rosa').medidores.loja, 100);
+  assert.equal(v.lojaAberta('roupas'), true);
+});
+
+test('pergunta da IA é conferida: medidor inventado some, efeito é limitado, rótulo longo recusa', () => {
+  const v = comNpcs().vida;
+  const ok = v.validarPergunta('padeiro', { pergunta: 'Qual pão?', alternativas: [
+    { rotulo: 'sonho', reacao: 'Oba!', memoria: 'x', efeitos: { fornada: 99, foguete: 5 } },
+    { rotulo: 'broa', reacao: 'Boa!', memoria: 'y', efeitos: {} }] });
+  assert.deepEqual(ok.alternativas[0].efeitos, { fornada: 20 });
+  assert.equal(ok.alternativas[0].rotulo, 'SONHO');
+  assert.equal(v.validarPergunta('padeiro', { pergunta: 'Qual?', alternativas: [{ rotulo: 'UM RÓTULO GIGANTE', reacao: 'a', memoria: 'b' }, { rotulo: 'B', reacao: 'a', memoria: 'b' }] }), null);
+});
+
+test('rotina: em casa de noite, na rua de dia; vida salva e volta igual', () => {
+  const sim = comNpcs();
+  assert.equal(sim.vida.ondeEsta('seu_ze', 23), null);
+  assert.ok(sim.vida.ondeEsta('seu_ze', 10));
+  const json = JSON.parse(JSON.stringify(sim.serializar()));
+  assert.deepEqual(comNpcs(json).serializar(), json);
+});

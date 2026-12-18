@@ -58,3 +58,10 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 - Plantar e colher só depois da fala certa de uma palavra do fonema (com o som). O relógio para em diálogo, treino e microfone. Planta fora da estação não morre.
 - Arte da fazendinha gerada por `arte/fonte_geradora/fazendinha.py` (ferramentas/, itens/alface, objetos/caixa_envio, ui/estacao_*, ui/alvo_tile).
 - Treino DTTC: 5 repetições por bloco (`dados/treino.json`).
+
+## Mapa sem corredor e NPCs com vida (etapa 14)
+- O corredor das frutíferas saiu: a porteira da fazenda leva direto ao mapa do Brasil; no mapa, clicar no seu pino (sua casa) ou Esc volta para a fazenda (`dados/brasil.json` → `volta_fazenda`).
+- Vida dos NPCs em `src/simulacao/vida_npcs.js` (lógica pura, salva junto da fazendinha): medidores da vida de cada um, amizade, humor, memórias, plano de amanhã, rotina por hora (em casa = some da rua). Tudo em `dados/npcs.json`.
+- Conversa: o NPC faz uma pergunta da vida dele com 2–3 alternativas (rótulo de até 10 letras); a escolha aplica efeitos (no máximo ±20), vira memória e às vezes plano. Até `perguntas_por_dia` perguntas por NPC por dia.
+- IA: no artifact do Claude, `src/ia/npcs.js` usa a capacidade `sample` com as regras de `dados/ia_npcs.json` (linguagem de criança, sem assuntos pesados, nunca pedir dados da criança; só o primeiro nome vai no pedido). O jogo confere e limita o que a IA devolve; sem IA usa o banco de perguntas do JSON.
+- Impactos visíveis: balão de humor em cima da cabeça (`ui/emote_*`, gerado por `arte/fonte_geradora/npcs_vida.py`), NPC conta o plano de ontem, loja da Dona Rosa abre quando `loja` chega a 100.

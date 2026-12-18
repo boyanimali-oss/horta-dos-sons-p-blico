@@ -1,6 +1,6 @@
 // Simulação da fazendinha: junta relógio, horta, plantas, ferramentas, cesta e caixa de envio.
 // Lógica pura: não desenha nada e não conhece a tela. A cena e o HUD só leem o estado daqui.
-// Ponto de expansão: energia, NPCs, pesca entram como novos módulos registrados aqui.
+// Ponto de expansão: energia e pesca entram como novos módulos registrados aqui (a vida dos NPCs já entrou).
 import { criarEventos } from './eventos.js';
 import { criarTempo } from './tempo.js';
 import { criarCatalogo } from './plantas.js';
@@ -8,11 +8,13 @@ import { criarHorta } from './horta.js';
 import { criarInventario } from './inventario.js';
 import { criarCaixaEnvio } from './caixa_envio.js';
 import { criarFerramentas, quadradoEmFrente } from './ferramentas.js';
+import { criarVidaNpcs } from './vida_npcs.js';
 
 export const VERSAO = 1;
 
-// cfg = dados/fazendinha.json; area = [x0, y0, x1, y1] em tiles (vem do mapa); salvo = serializar() anterior
-export function criarSimulacao(cfg, area, salvo = null) {
+// cfg = dados/fazendinha.json; area = [x0, y0, x1, y1] em tiles (vem do mapa); salvo = serializar() anterior;
+// cfgNpcs = dados/npcs.json (vida dos NPCs da cidade, opcional)
+export function criarSimulacao(cfg, area, salvo = null, cfgNpcs = null) {
   if (salvo?.versao !== VERSAO) salvo = null;
   const eventos = criarEventos();
   const tempo = criarTempo(cfg.tempo, eventos, salvo?.tempo);
@@ -21,6 +23,7 @@ export function criarSimulacao(cfg, area, salvo = null) {
   const cesta = criarInventario(cfg.cesta.slots, cfg.cesta.max_pilha, salvo?.cesta);
   const caixa = criarCaixaEnvio(salvo?.caixa);
   const ferramentas = criarFerramentas(cfg.ferramentas, salvo?.ferramentas);
+  const vida = cfgNpcs ? criarVidaNpcs(cfgNpcs, salvo?.vida) : null;
   const energia = { atual: salvo?.energia ?? cfg.energia.max, max: cfg.energia.max }; // ainda não gasta (reservado)
 
   const precoDe = item => cfg.plantas.find(p => p.item === item)?.preco ?? 0;
@@ -62,6 +65,7 @@ export function criarSimulacao(cfg, area, salvo = null) {
   // virada do dia (OnNewDay): plantas regadas crescem, solo seca, caixa vende, relógio volta às 06:00
   function dormir({ desmaiou = false } = {}) {
     horta.virarDia();
+    vida?.virarDia();
     const vendas = caixa.vender(precoDe);
     tempo.proximoDia();
     energia.atual = energia.max;
@@ -71,7 +75,7 @@ export function criarSimulacao(cfg, area, salvo = null) {
   }
 
   return {
-    eventos, tempo, catalogo, horta, cesta, caixa, ferramentas, energia,
+    eventos, tempo, catalogo, horta, cesta, caixa, ferramentas, energia, vida,
     verificar, aplicar, guardarNaCaixa, dormir, precoDe,
     quadradoEmFrente: (x, y, direcao, tile) => quadradoEmFrente(x, y, direcao, tile, cfg.alcance_ferramenta_px, horta.dentro),
     atualizar(dt) { tempo.atualizar(dt); },
@@ -79,6 +83,7 @@ export function criarSimulacao(cfg, area, salvo = null) {
       return {
         versao: VERSAO, tempo: tempo.serializar(), horta: horta.serializar(), cesta: cesta.serializar(),
         caixa: caixa.serializar(), ferramentas: ferramentas.serializar(), energia: energia.atual,
+        ...(vida ? { vida: vida.serializar() } : {}),
       };
     },
   };

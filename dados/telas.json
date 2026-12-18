@@ -29,7 +29,7 @@
   "terapeuta": "TERAPEUTA: {nome}",
   "voce": "VOCÊ",
   "cidade_npcs": "CIDADE DOS FONEMAS",
-  "dica": "CLIQUE NUM PINO PARA VISITAR  -  ESC: VOLTAR"
+  "dica": "CLIQUE NUM PINO  -  SUA CASA OU ESC: FAZENDA"
  },
  "visita": {
   "titulo": "FAZENDA DE {apelido}",

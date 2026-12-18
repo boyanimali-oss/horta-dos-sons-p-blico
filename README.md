@@ -15,6 +15,10 @@ Depois abra http://localhost:8000 no navegador. Andar: setas ou WASD. Clique dir
 - Caixa de envio: guarda a cesta; ao dormir vira moedas.
 - Regras em `dados/fazendinha.json`. Lógica em `src/simulacao/` (sem tela). Testes: `node --test testes/simulacao.test.mjs`.
 
+## Cidade dos NPCs com vida
+- Porteira da fazenda → mapa do Brasil. No mapa, clique na sua casa (ou Esc) para voltar à fazenda.
+- Os moradores da cidade fazem perguntas sobre a vida deles; a resposta escolhida muda a vida deles (humor, roça, loja, padaria...). Regras em `dados/npcs.json`; no artifact do Claude a IA cria perguntas novas (`dados/ia_npcs.json`).
+
 ## Horta dos Sons (versão anterior)
 
 Jogo de fazenda em pixel art para treinar fonemas do português (fonoaudiologia).

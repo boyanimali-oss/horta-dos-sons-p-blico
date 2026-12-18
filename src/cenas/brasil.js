@@ -1,6 +1,7 @@
 // Mapa do Brasil (GAME_DESIGN §6, mockup 09): estados desenhados da malha do IBGE (imagem gerada em
 // arte/fonte_geradora/mapa_brasil.py), pino azul na cidade do jogador, pinos vermelhos nas cidades das
 // outras crianças e o ícone da cidade dos NPCs. Mouse em cima mostra apelido e terapeuta; clique visita.
+// Clique no seu pino (sua casa) ou Esc: volta para a fazenda.
 // Teclado: setas trocam o pino escolhido, Enter abre, Esc volta.
 import { carregarImagens, info, img } from '../motor/assets.js';
 import { IMAGENS_CHAO } from '../motor/mapa.js';
@@ -29,13 +30,15 @@ export async function criarMapaBrasil(tela, ui, textos, cfg, { perfil, jogadores
     ...jogadores.map(j => ({ tipo: 'crianca', j, img: PINO, ...caixa(PINO, ponto(j.lat, j.lon)), linhas: [j.apelido.toUpperCase(), T.terapeuta.replace('{nome}', j.terapeuta.toUpperCase())] })),
     ...(perfil?.lat != null ? [{ tipo: 'voce', img: VOCE, ...caixa(VOCE, ponto(perfil.lat, perfil.lon)), linhas: [T.voce, perfil.cidade.toUpperCase()] }] : []),
     { tipo: 'cidade', img: CIDADE, ...caixa(CIDADE, ponto(cfg.cidade_npcs.lat, cfg.cidade_npcs.lon), 'centro'), linhas: [T.cidade_npcs] },
-  ].sort((a, b) => a.y + a.h - (b.y + b.h));
+  ].sort((a, b) => a.y + a.h - (b.y + b.h))
+    .sort((a, b) => (a.tipo === 'voce') - (b.tipo === 'voce')); // o seu pino fica por cima de todos
   let sel = -1, tempo = 0;
   const dentro = (p, a) => p.x >= a.x && p.x < a.x + a.w && p.y >= a.y && p.y < a.y + a.h;
   function abrir(a) {
     if (!a) return;
     if (a.tipo === 'crianca') aoVisitar(a.j);
     else if (a.tipo === 'cidade') aoCidade();
+    else if (a.tipo === 'voce') aoVoltar(); // a sua casa: volta para a fazenda
   }
 
   return {
@@ -69,7 +72,7 @@ export async function criarMapaBrasil(tela, ui, textos, cfg, { perfil, jogadores
       else if (code === 'Enter' || code === 'Space') abrir(alvos[sel]);
       return true;
     },
-    clicar(p) { abrir(alvos.find(a => dentro(p, a))); return true; },
+    clicar(p) { abrir(alvos.filter(a => dentro(p, a)).pop()); return true; }, // o de cima (desenhado por último)
     mover(p) {
       const i = alvos.map((a, k) => (dentro(p, a) ? k : -1)).filter(k => k >= 0).pop();
       if (i !== undefined) sel = i; else if (p) sel = -1;

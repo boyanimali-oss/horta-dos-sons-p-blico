@@ -577,12 +577,7 @@
     32,
     7
    ],
-   "destino": "corredor",
-   "chegada": [
-    20,
-    100,
-    "direita"
-   ]
+   "destino": "brasil"
   }
  ],
  "casa_porta": {

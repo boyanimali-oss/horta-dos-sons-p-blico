@@ -1,5 +1,5 @@
 {
- "_sobre": "Mapa do Brasil: onde fica o ícone da cidade dos NPCs (latitude/longitude).",
+ "_sobre": "Mapa do Brasil: onde fica o ícone da cidade dos NPCs (latitude/longitude) e onde a criança aparece ao voltar para a fazenda (clicando na própria casa ou Esc).",
  "cidade_npcs": {
   "lat": -12.5,
   "lon": -47.5,
@@ -9,9 +9,9 @@
    "cima"
   ]
  },
- "volta_corredor": [
-  780,
-  100,
-  "esquerda"
+ "volta_fazenda": [
+  96,
+  298,
+  "cima"
  ]
 }

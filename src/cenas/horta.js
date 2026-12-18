@@ -28,8 +28,8 @@ export function criarDesenhoHorta(simAtual, cfg, tile, alvo) {
       });
     },
     // marca o quadrado onde a ferramenta vai agir (só quando ela faria alguma coisa)
-    desenharPorCima(ctx, cx, cy) {
-      const a = alvo();
+    desenharPorCima(ctx, cx, cy, { pausado } = {}) {
+      const a = !pausado && alvo();
       if (!a) return;
       ctx.drawImage(img(ALVO), a[0] * tile - cx, a[1] * tile - cy);
     },

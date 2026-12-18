@@ -3339,6 +3339,30 @@
    ],
    "tipo": "ui",
    "obs": "marca o tile da horta em frente ao jogador"
+  },
+  "ui/emote_feliz.png": {
+   "tamanho": [
+    11,
+    11
+   ],
+   "tipo": "ui",
+   "obs": "balão de humor em cima da cabeça do NPC (base do balão = ponta)"
+  },
+  "ui/emote_triste.png": {
+   "tamanho": [
+    11,
+    11
+   ],
+   "tipo": "ui",
+   "obs": "balão de humor em cima da cabeça do NPC (base do balão = ponta)"
+  },
+  "ui/emote_pensando.png": {
+   "tamanho": [
+    11,
+    11
+   ],
+   "tipo": "ui",
+   "obs": "balão de humor em cima da cabeça do NPC (base do balão = ponta)"
   }
  },
  "audio": {

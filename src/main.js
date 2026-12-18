@@ -1,5 +1,5 @@
 // Ponto de entrada: carrega manifest e dados, cria a tela, a cena, a interface e roda o laço do jogo.
-import { carregarManifest, carregarJSON, carregarImagens } from './motor/assets.js';
+import { carregarManifest, carregarJSON, carregarImagens, info, img } from './motor/assets.js';
 import { criarTela } from './motor/tela.js';
 import * as entrada from './motor/entrada.js';
 import { criarFazenda } from './cenas/fazenda.js';
@@ -20,6 +20,7 @@ import { criarMusica } from './motor/som.js';
 import { criarSimulacao } from './simulacao/simulacao.js';
 import { criarDesenhoHorta, imagensHorta } from './cenas/horta.js';
 import { criarHudFazendinha } from './ui/relogio.js';
+import { criarIaNpcs } from './ia/npcs.js';
 
 const manifest = await carregarManifest();
 const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textosFala, cfgIA] = await Promise.all(
@@ -28,9 +29,11 @@ const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
 const npcsCidade = await carregarJSON('dados/npcs.json');
 const cfgFaz = await carregarJSON('dados/fazendinha.json');
+const iaNpcs = criarIaNpcs(await carregarJSON('dados/ia_npcs.json'));
 const retratos = [...Object.values(personagens), ...Object.values(npcsCidade.npcs)].map(p => p.retrato).filter(Boolean);
 await Promise.all([
-  carregarImagens([...IMAGENS_PAINEL, ...IMAGENS_FONTE, ...IMAGENS_HUD, ...IMAGENS_DIALOGO, ...retratos, ...imagensItens, ...imagensHorta(cfgFaz)]),
+  carregarImagens([...IMAGENS_PAINEL, ...IMAGENS_FONTE, ...IMAGENS_HUD, ...IMAGENS_DIALOGO, ...retratos, ...imagensItens, ...imagensHorta(cfgFaz),
+    'ui/emote_feliz.png', 'ui/emote_triste.png', 'ui/emote_pensando.png']),
   carregarFonteLonga(ui.fonte_longa),
 ]);
 
@@ -47,7 +50,7 @@ hud.atras = r => cena.atras(r);
 const areaHorta = fazenda.dados.horta.area;
 let sim = null;
 function novaSimulacao(salvo = null) {
-  sim = criarSimulacao(cfgFaz, areaHorta, salvo);
+  sim = criarSimulacao(cfgFaz, areaHorta, salvo, npcsCidade);
   sim.eventos.ouvir('fimDoDia', () => irDormir(true));
 }
 novaSimulacao();
@@ -69,7 +72,7 @@ const cartaoPorPalavra = new Map(biblioteca.filter(b => b.ativo).map(b => [semAc
 const palavraDoItem = new Map(fonemas.fonemas.flatMap(f => f.palavras).map(p => [p.item, p.palavra]));
 const cartaoDe = item => cartaoPorPalavra.get(semAcento(palavraDoItem.get(item) || '')) || null;
 await carregarImagens([...new Set([...palavraDoItem.keys()].map(cartaoDe).filter(Boolean))]);
-const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.texto), cartaoDe);
+const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.falar ?? fala.texto), cartaoDe);
 const musica = criarMusica(jogo.musica.faixas, jogo.musica);
 let criancaFalando = false;
 voz.configurarVoz(ui.voz);
@@ -364,21 +367,95 @@ function desenharNoite(ctx) {
 // o relógio só anda com a criança andando pela fazenda (para em diálogo, treino, microfone e cenas)
 const relogioAndando = () => estado.perfil && !cena.pausado && !cena.emCena && !dialogo.aberto && !ocupado && !dormindo && !indo;
 
-// ---- cidade dos NPCs (Etapa 12): conversas em dados/npcs.json, uma de cada vez, em ordem ----
-const conversasVistas = {};
+// ---- cidade dos NPCs com vida (etapas 12 e 14): eles fazem perguntas, a criança escolhe uma alternativa
+// e a resposta muda a vida deles (src/simulacao/vida_npcs.js). No Claude, a IA cria perguntas novas. ----
+const sortearDe = l => l[Math.floor(Math.random() * l.length)];
+const apelidoDaCrianca = () => (estado.perfil?.nome || '').trim().split(/\s+/)[0] || '';
+const limpar = t => t.replace(/, !/g, '!').replace(/ ,/g, ',').replace(/\s+([!?.])/g, '$1');
+const emotes = {}; // id -> { tipo, ate } (balão por cima da cabeça por um tempo)
+const EMOTES = { feliz: 'ui/emote_feliz.png', triste: 'ui/emote_triste.png', pensando: 'ui/emote_pensando.png' };
+function contextoParaIA(id) {
+  const n = npcsCidade.npcs[id], v = sim.vida, st = v.estado(id), t = sim.tempo;
+  return {
+    morador: { nome: n.nome, ...n.persona },
+    medidores: Object.entries(n.medidores).map(([m, d]) => ({ id: m, nome: d.nome, valor: st.medidores[m] })),
+    humor: v.estadoHumor(id), amizade_com_a_crianca: st.amizade,
+    memorias: st.memorias, plano_de_ontem: st.planoOntem, perguntas_recentes: st.ultimasPerguntas,
+    vizinhos: v.ids.filter(k => k !== id).map(k => ({ nome: npcsCidade.npcs[k].nome, humor: v.estadoHumor(k), lembranca_recente: v.estado(k).memorias.at(-1) || null })),
+    momento: { dia: t.dia, estacao: cfgFaz.nomes_estacoes[t.estacao].nome, hora: t.hora % 24 },
+    crianca: { apelido: apelidoDaCrianca() },
+  };
+}
 async function falarComNpc(id) {
-  const n = npcsCidade.npcs[id];
-  const k = (conversasVistas[id] = (conversasVistas[id] ?? -1) + 1) % n.conversas.length;
+  const n = npcsCidade.npcs[id], v = sim.vida, apelido = apelidoDaCrianca();
+  const tx = t => limpar(preencher(t, { apelido, nome: n.nome }));
+  const quem = { nome: n.nome, retrato: n.retrato };
   cena.virarNpc?.(id);
   cena.pausado = true;
-  const nome = estado.perfil?.nome || '';
-  await dialogo.abrir({ nome: n.nome, retrato: n.retrato,
-    falas: n.conversas[k].map(t => ({ texto: preencher(t, { nome }).replace(/, !/g, '!').replace(/ ,/g, ',') })) });
-  cena.pausado = false;
+  ocupado = true;
+  try {
+    v.conversou(id);
+    const comeco = [];
+    const plano = v.planoParaContar(id);
+    if (plano) comeco.push(tx(preencher(npcsCidade.textos.plano_de_ontem, { plano })));
+    for (const [loja, l] of Object.entries(npcsCidade.lojas_que_abrem || {}))
+      if (l.npc === id && v.lojaAberta(loja) && !v.marcado(id, 'aberta_' + loja)) { v.marcar(id, 'aberta_' + loja); comeco.push(tx(npcsCidade.textos.loja_aberta)); }
+    if (!v.podePerguntar(id)) {
+      await dialogo.abrir({ ...quem, falas: [...comeco, tx(sortearDe(n.falas_humor[v.estadoHumor(id)]))].map(texto => ({ texto })) });
+      return;
+    }
+    // pergunta: primeiro a IA (com o balão "pensando"); se não vier a tempo, o banco do JSON
+    let p = null;
+    if (iaNpcs.disponivel) {
+      emotes[id] = { tipo: 'pensando', ate: Infinity };
+      const espera = dialogo.abrir({ ...quem, falas: [{ texto: tx(npcsCidade.textos.pensando), travada: true, instantaneo: true }] });
+      p = v.validarPergunta(id, await iaNpcs.pergunta(contextoParaIA(id)));
+      dialogo.fechar(); await espera;
+      delete emotes[id];
+    }
+    p ||= v.perguntaDoBanco(id);
+    if (!p) { await dialogo.abrir({ ...quem, falas: [{ texto: tx(sortearDe(n.falas_humor[v.estadoHumor(id)])) }] }); return; }
+    const antes = p.falas?.length ? p.falas.map(tx) : [tx(sortearDe(n.falas_humor[v.estadoHumor(id)]))];
+    const rotulos = p.alternativas.map(a => a.rotulo);
+    const escolhas = await dialogo.abrir({ ...quem, falas: [
+      ...[...comeco, ...antes].map(texto => ({ texto })),
+      { texto: tx(p.texto), falar: tx(p.texto) + ' ' + emLista(rotulos.map(r => r.toLowerCase())).replace(/ e ([^ ]+)$/, ' ou $1') + '?',
+        escolhas: p.alternativas.map((a, i) => ({ rotulo: a.rotulo, valor: i })) },
+    ] });
+    const alt = p.alternativas[escolhas.at(-1)];
+    if (!alt) return; // saiu antes de escolher
+    const r = v.responder(id, p, alt, apelido);
+    emotes[id] = { tipo: r.emote, ate: performance.now() / 1000 + npcsCidade.vida.emote_segundos };
+    await dialogo.abrir({ ...quem, falas: [{ texto: tx(alt.reacao) }] });
+    salvarAgora();
+  } finally {
+    ocupado = false;
+    cena.pausado = false;
+  }
+}
+// balões de humor em cima da cabeça dos NPCs da cidade
+const desenhoCidade = {
+  desenharChao() {}, objetos: () => [],
+  desenharPorCima(ctx, cx, cy, { npcs }) {
+    const agora = performance.now() / 1000;
+    for (const n of npcs) {
+      const e = emotes[n.id]?.ate > agora ? emotes[n.id].tipo : sim.vida.estadoHumor(n.id);
+      const arq = EMOTES[e];
+      if (!arq) continue;
+      const [w, h] = info(arq).tamanho;
+      ctx.drawImage(img(arq), Math.round(n.x + n.w / 2 - w / 2 - cx), Math.round(n.topo - h - cy + 2));
+    }
+  },
+};
+// rotina: cada NPC está na rua ou em casa conforme a hora do relógio
+function aplicarRotina() {
+  if (!cena.rotinaNpc || !sim.vida) return;
+  for (const id of sim.vida.ids) cena.rotinaNpc(id, sim.vida.ondeEsta(id, sim.tempo.hora));
 }
 async function portaFechada(id) {
   cena.pausado = true;
-  await dialogo.abrir({ nome: npcsCidade.lojas[id] || '', retrato: null, falas: [{ texto: npcsCidade.porta_fechada }] });
+  const aberta = sim.vida.lojaAberta(id);
+  await dialogo.abrir({ nome: npcsCidade.lojas[id] || '', retrato: null, falas: [{ texto: aberta ? npcsCidade.porta_aberta : npcsCidade.porta_fechada }] });
   cena.pausado = false;
 }
 
@@ -387,6 +464,7 @@ const INTERAGIR = ['Space', 'Enter', 'KeyE'];
 // modo fazenda: mapa + HUD + diálogo
 const modoFazenda = {
   atualizar(dt) {
+    aplicarRotina();
     cena.atualizar(dt); hud.atualizar(dt); hudFaz.atualizar(dt); dialogo.atualizar(dt);
     if (relogioAndando()) sim.atualizar(dt);
   },
@@ -454,6 +532,11 @@ async function continuarJogo() {
   novaSimulacao(s.fazendinha || null); // jogo salvo antes da fazendinha começa no dia 1
   const palavras = fonemas.fonemas.flatMap(f => f.palavras);
   fazenda.espalharItens((s.itens || []).map(i => ({ ...palavras.find(p => p.item === i.item), pos: i.pos })).filter(i => i.item));
+  // o corredor das frutíferas saiu do jogo: quem salvou lá volta na porteira da fazenda
+  if (s.mapa === 'corredor') {
+    const [x, y, direcao] = (await carregarJSON('dados/brasil.json')).volta_fazenda;
+    Object.assign(s, { mapa: fazenda.nome, jogador: { x, y, direcao } });
+  }
   const m = await carregarMapa(s.mapa || fazenda.nome);
   irPara(modoFazenda, () => { cena = m; m.posicionarJogador(s.jogador.x, s.jogador.y, s.jogador.direcao); });
 }
@@ -466,9 +549,10 @@ async function novoJogo() {
   cena = fazenda;
 }
 
-// ---- troca de mapa pelas saídas (porteira -> corredor -> mapa do Brasil) ----
+// ---- troca de mapa pelas saídas (porteira da fazenda -> mapa do Brasil) ----
 async function carregarMapa(nome) {
   const m = mapas[nome] ||= await criarFazenda(tela, jogo, manifest, ui, nome);
+  if (nome === 'cidade') m.extras = desenhoCidade;
   m.aoSair = saiu;
   if (estado.perfil) await m.trocarJogador(estado.perfil.sprite);
   return m;
@@ -481,17 +565,16 @@ async function irAoMapa(nome, [x, y, direcao]) {
 function saiu(saida) {
   if (dialogo.aberto || indo) return;
   cena.pausado = true;
-  if (saida.destino === 'brasil') abrirMapaBrasil(cena.nome === 'corredor' ? saida : null);
+  if (saida.destino === 'brasil') abrirMapaBrasil();
   else irAoMapa(saida.destino, saida.chegada);
 }
 // ---- mapa do Brasil (Etapa 11): pinos das crianças, visita só para olhar e a cidade dos NPCs ----
-let voltaDoMapa = null, mapaBrasil = null;
-async function abrirMapaBrasil(saida) {
-  if (saida) voltaDoMapa = saida;
+let mapaBrasil = null;
+async function abrirMapaBrasil() {
   const [cfgBrasil, exemplo] = await Promise.all([carregarJSON('dados/brasil.json'), carregarJSON('dados/jogadores_exemplo.json')]);
   mapaBrasil = await criarMapaBrasil(tela, ui, telas, cfgBrasil, {
     perfil: estado.perfil, jogadores: exemplo.jogadores,
-    aoVoltar: () => irAoMapa('corredor', voltaDoMapa?.chegada || cfgBrasil.volta_corredor),
+    aoVoltar: () => irAoMapa(fazenda.nome, cfgBrasil.volta_fazenda),
     aoVisitar: visitar,
     aoCidade: () => irAoMapa('cidade', cfgBrasil.cidade_npcs.chegada),
   });
@@ -564,7 +647,7 @@ function laco(agora) {
   if (indo) { escuro = Math.min(1, escuro + v); if (escuro >= 1) { aoEscurecer?.(); aoEscurecer = null; atual = proxima; indo = false; if (atual === modoFazenda) cena.pausado = dialogo.aberto; } }
   else escuro = Math.max(0, escuro - v);
   atual.atualizar(dt);
-  // música: abertura no título (some em 1 s ao apertar Enter), trilha na fazenda/corredor, silêncio na história e seleção
+  // música: abertura no título (some em 1 s ao apertar Enter), trilha na fazenda e na cidade, silêncio na história e seleção
   const tela_ = indo ? proxima : atual;
   musica.tocar(tela_ === titulo ? 'abertura' : tela_ === modoFazenda || tela_?.trilhaFazenda ? 'fazenda' : null);
   musica.atualizar(criancaFalando || ('speechSynthesis' in window && speechSynthesis.speaking));

@@ -1,58 +1,583 @@
 {
- "_sobre": "Cidade dos NPCs (etapa 12). Cada NPC tem conversas; a cada vez que o jogador fala com ele, vem a próxima conversa (e depois recomeça). {nome} vira o nome da criança. Portas das lojas ainda fechadas.",
+ "_sobre": "Cidade dos NPCs (etapa 12) e a vida deles (etapa 14). Cada NPC tem uma vida (persona), medidores que mudam todo dia e com as respostas da criança, rotina por hora, falas por humor e um banco de perguntas com alternativas. No artifact do Claude a IA cria perguntas novas a partir disso (dados/ia_npcs.json); sem IA, o jogo usa o banco de perguntas daqui. {apelido} vira o apelido da criança.",
+ "vida": {
+  "perguntas_por_dia": 2,
+  "amizade_inicial": 10,
+  "amizade_por_conversa": 2,
+  "humor_feliz": 65,
+  "humor_triste": 30,
+  "peso_amizade_no_humor": 0.2,
+  "memorias_max": 12,
+  "emote_segundos": 3
+ },
+ "textos": {
+  "pensando": "{nome} está pensando...",
+  "plano_de_ontem": "Ontem eu disse: \"{plano}\". E foi o que eu fiz!",
+  "loja_aberta": "A loja abriu! Muito obrigada pela ajuda, {apelido}! Logo dá para comprar aqui."
+ },
+ "lojas_que_abrem": {
+  "roupas": {
+   "npc": "dona_rosa",
+   "medidor": "loja",
+   "minimo": 100
+  }
+ },
  "npcs": {
   "seu_ze": {
    "nome": "Seu Zé",
    "retrato": "ui/retrato_seu_ze.png",
-   "conversas": [
-    [
-     "Bom dia, {nome}! Que bom ver você aqui na praça!",
-     "Eu adoro ouvir o barulhinho da água do chafariz. Faz: chuá, chuá!"
+   "persona": {
+    "quem": "Seu Zé, um senhor aposentado muito simpático da Cidade dos Fonemas.",
+    "vida": "Mora numa casinha perto da praça com a gata Mimosa. Os netos moram longe e só vêm nas férias. Cuida de uma roça pequena com milho, feijão e abóbora.",
+    "jeito": "Calmo, conta histórias de quando era criança, adora o chafariz da praça e fala devagar.",
+    "sonho": "Ganhar o concurso da maior abóbora na festa da cidade."
+   },
+   "medidores": {
+    "roca": {
+     "nome": "saúde da roça",
+     "inicial": 55,
+     "por_dia": -4
+    },
+    "companhia": {
+     "nome": "se sentir acompanhado",
+     "inicial": 45,
+     "por_dia": -5
+    },
+    "abobora": {
+     "nome": "tamanho da abóbora do concurso",
+     "inicial": 30,
+     "por_dia": 2
+    }
+   },
+   "rotina": [
+    {
+     "das": 7,
+     "ate": 19,
+     "area": [
+      152,
+      212,
+      170,
+      48
+     ]
+    }
+   ],
+   "falas_humor": {
+    "feliz": [
+     "Que dia bonito, {apelido}! Até a Mimosa está ronronando.",
+     "Minha roça está uma beleza! Obrigado pelas ideias."
     ],
-    [
-     "Você sabia que eu também planto na minha roça?",
-     "Lá tem milho, feijão e abóbora. Quando você treina seus sons, a sua horta também cresce!"
+    "normal": [
+     "Bom te ver, {apelido}. Escuta o chafariz: chuá, chuá!",
+     "A Mimosa dormiu a manhã inteira no meu chapéu."
     ],
-    [
-     "Ufa, cansei de passear!",
-     "Vou sentar um pouquinho no banco. Volte sempre, viu?"
+    "triste": [
+     "Ai, {apelido}... hoje estou meio cabisbaixo.",
+     "Minha roça anda tristinha. Sinto falta dos meus netos também."
     ]
+   },
+   "perguntas": [
+    {
+     "id": "regar",
+     "texto": "A minha roça está secando. Será que eu rego de manhã ou de noite?",
+     "alternativas": [
+      {
+       "rotulo": "DE MANHÃ",
+       "reacao": "Isso! Com o sol fraquinho a água não some. Vou regar bem cedinho!",
+       "efeitos": {
+        "roca": 12
+       },
+       "memoria": "{apelido} me ensinou a regar a roça de manhã.",
+       "plano": "Amanhã eu rego a roça bem cedinho."
+      },
+      {
+       "rotulo": "DE NOITE",
+       "reacao": "Pode ser! À noite é fresquinho. Vou tentar.",
+       "efeitos": {
+        "roca": 6
+       },
+       "memoria": "{apelido} sugeriu regar a roça de noite."
+      },
+      {
+       "rotulo": "NÃO REGA",
+       "reacao": "Hum... acho que minhas plantinhas vão ficar com sede.",
+       "efeitos": {
+        "roca": -8
+       },
+       "memoria": "{apelido} disse para eu não regar a roça. Ela secou um pouco."
+      }
+     ]
+    },
+    {
+     "id": "sozinho",
+     "texto": "Às vezes eu me sinto meio sozinho. O que eu posso fazer?",
+     "alternativas": [
+      {
+       "rotulo": "CHAMAR",
+       "reacao": "Boa! Vou chamar a Dona Rosa e o Padeiro para um café na praça.",
+       "efeitos": {
+        "companhia": 15
+       },
+       "memoria": "{apelido} me deu a ideia de chamar os amigos para um café.",
+       "plano": "Amanhã vou chamar os amigos para um café."
+      },
+      {
+       "rotulo": "MIMOSA",
+       "reacao": "É mesmo! A Mimosa adora brincar com um novelo de lã.",
+       "efeitos": {
+        "companhia": 10
+       },
+       "memoria": "{apelido} me lembrou de brincar com a Mimosa."
+      },
+      {
+       "rotulo": "LER",
+       "reacao": "Vou ler meu livro de histórias no banco da praça.",
+       "efeitos": {
+        "companhia": 4
+       },
+       "memoria": "{apelido} sugeriu que eu lesse um livro."
+      }
+     ]
+    },
+    {
+     "id": "abobora",
+     "texto": "Minha abóbora precisa crescer para o concurso. O que eu dou para ela?",
+     "alternativas": [
+      {
+       "rotulo": "ADUBO",
+       "reacao": "Adubo! Ela vai ficar gigante. Vou buscar no mercado.",
+       "efeitos": {
+        "abobora": 15,
+        "roca": 5
+       },
+       "memoria": "{apelido} me disse para pôr adubo na abóbora.",
+       "plano": "Amanhã vou pôr adubo na abóbora."
+      },
+      {
+       "rotulo": "ÁGUA",
+       "reacao": "Água fresquinha todo dia. Combinado!",
+       "efeitos": {
+        "abobora": 10
+       },
+       "memoria": "{apelido} me disse para dar água para a abóbora."
+      },
+      {
+       "rotulo": "MÚSICA",
+       "reacao": "Música para a abóbora? Hahaha! Vou cantar para ela.",
+       "efeitos": {
+        "abobora": 5,
+        "companhia": 6
+       },
+       "memoria": "{apelido} me disse para cantar para a abóbora."
+      }
+     ]
+    },
+    {
+     "id": "historia",
+     "condicao": {
+      "companhia": [
+       60,
+       100
+      ]
+     },
+     "texto": "Hoje estou animado! Quer ouvir uma história de quando eu era menino?",
+     "alternativas": [
+      {
+       "rotulo": "QUERO!",
+       "reacao": "Quando eu era pequeno, eu subia na mangueira para pegar a fruta mais alta!",
+       "efeitos": {
+        "companhia": 10,
+        "amizade": 8
+       },
+       "memoria": "Contei para {apelido} a história da mangueira."
+      },
+      {
+       "rotulo": "DEPOIS",
+       "reacao": "Tudo bem, eu guardo a história para outro dia.",
+       "efeitos": {
+        "companhia": -3
+       },
+       "memoria": "{apelido} quis ouvir minha história outro dia."
+      }
+     ]
+    }
    ]
   },
   "dona_rosa": {
    "nome": "Dona Rosa",
    "retrato": "ui/retrato_dona_rosa.png",
-   "conversas": [
-    [
-     "Olá, {nome}! Eu sou a Dona Rosa, dona da loja de roupas.",
-     "Estou arrumando a loja com roupas novas e chapéus bem coloridos!"
+   "persona": {
+    "quem": "Dona Rosa, costureira e dona da loja de roupas da Cidade dos Fonemas.",
+    "vida": "Costura desde mocinha. Está arrumando a loja nova com roupas e chapéus coloridos, mas a loja ainda não abriu. Mora em cima da loja.",
+    "jeito": "Alegre, falante, adora cores e às vezes fica insegura com a loja nova.",
+    "sonho": "Abrir a loja e ver todo mundo da cidade usando as roupas que ela fez."
+   },
+   "medidores": {
+    "loja": {
+     "nome": "loja pronta para abrir",
+     "inicial": 35,
+     "por_dia": 3
+    },
+    "coragem": {
+     "nome": "coragem para abrir a loja",
+     "inicial": 45,
+     "por_dia": -2
+    },
+    "ideias": {
+     "nome": "ideias de roupas novas",
+     "inicial": 40,
+     "por_dia": -3
+    }
+   },
+   "rotina": [
+    {
+     "das": 8,
+     "ate": 20,
+     "area": [
+      360,
+      138,
+      96,
+      20
+     ]
+    }
+   ],
+   "falas_humor": {
+    "feliz": [
+     "{apelido}! Estou tão feliz com a loja!",
+     "Hoje costurei um chapéu de girassol. Lindo!"
     ],
-    [
-     "A loja ainda não abriu, mas falta pouquinho!",
-     "Quando abrir, você vai poder trocar suas moedas por roupas novas."
+    "normal": [
+     "Olá, {apelido}! Estou arrumando as prateleiras.",
+     "Rosa, vermelho, azul... tantas cores!"
     ],
-    [
-     "Que roupa bonita a sua!",
-     "Rosa, vermelho, azul... de qual cor você mais gosta?"
+    "triste": [
+     "Ai, {apelido}, estou preocupada com a loja...",
+     "Hoje a linha embolou toda. Que dia!"
     ]
+   },
+   "perguntas": [
+    {
+     "id": "cor_porta",
+     "texto": "Qual cor eu pinto a porta da loja?",
+     "alternativas": [
+      {
+       "rotulo": "ROSA",
+       "reacao": "Rosa como o meu nome! Vou pintar hoje mesmo.",
+       "efeitos": {
+        "loja": 8,
+        "ideias": 5
+       },
+       "memoria": "{apelido} escolheu a cor rosa para a porta da loja.",
+       "plano": "Amanhã vou pintar a porta de rosa."
+      },
+      {
+       "rotulo": "AZUL",
+       "reacao": "Azul como o céu! Fica bem calminho.",
+       "efeitos": {
+        "loja": 8,
+        "ideias": 5
+       },
+       "memoria": "{apelido} escolheu a cor azul para a porta da loja.",
+       "plano": "Amanhã vou pintar a porta de azul."
+      },
+      {
+       "rotulo": "AMARELO",
+       "reacao": "Amarelo de sol! Todo mundo vai ver de longe.",
+       "efeitos": {
+        "loja": 8,
+        "ideias": 5
+       },
+       "memoria": "{apelido} escolheu a cor amarela para a porta da loja.",
+       "plano": "Amanhã vou pintar a porta de amarelo."
+      }
+     ]
+    },
+    {
+     "id": "medo",
+     "texto": "Tenho medo de abrir a loja e ninguém aparecer. O que você acha?",
+     "alternativas": [
+      {
+       "rotulo": "VAI DAR!",
+       "reacao": "Você acha mesmo? Obrigada! Fiquei com mais coragem.",
+       "efeitos": {
+        "coragem": 15
+       },
+       "memoria": "{apelido} me deu coragem para abrir a loja."
+      },
+      {
+       "rotulo": "CONVIDAR",
+       "reacao": "Vou fazer convites e entregar na praça!",
+       "efeitos": {
+        "coragem": 8,
+        "loja": 6
+       },
+       "memoria": "{apelido} me deu a ideia de convidar a cidade.",
+       "plano": "Amanhã vou entregar convites na praça."
+      },
+      {
+       "rotulo": "ESPERAR",
+       "reacao": "É... talvez eu espere mais um pouquinho.",
+       "efeitos": {
+        "coragem": -5
+       },
+       "memoria": "{apelido} achou melhor eu esperar para abrir a loja."
+      }
+     ]
+    },
+    {
+     "id": "roupa_nova",
+     "texto": "Que roupa nova eu faço primeiro?",
+     "alternativas": [
+      {
+       "rotulo": "CHAPÉU",
+       "reacao": "Um chapéu de palha com fita! Vou começar agora.",
+       "efeitos": {
+        "ideias": 12,
+        "loja": 5
+       },
+       "memoria": "{apelido} pediu um chapéu de palha com fita."
+      },
+      {
+       "rotulo": "VESTIDO",
+       "reacao": "Um vestido rodado de bolinhas! Que ideia boa.",
+       "efeitos": {
+        "ideias": 12,
+        "loja": 5
+       },
+       "memoria": "{apelido} pediu um vestido de bolinhas."
+      },
+      {
+       "rotulo": "CAMISETA",
+       "reacao": "Uma camiseta com um foguete, igual à do Tio David!",
+       "efeitos": {
+        "ideias": 12,
+        "loja": 5
+       },
+       "memoria": "{apelido} pediu uma camiseta de foguete."
+      }
+     ]
+    },
+    {
+     "id": "vitrine",
+     "condicao": {
+      "loja": [
+       100,
+       100
+      ]
+     },
+     "texto": "A loja abriu! O que eu coloco na vitrine?",
+     "alternativas": [
+      {
+       "rotulo": "CHAPÉUS",
+       "reacao": "Uma pilha de chapéus coloridos. Vai chamar atenção!",
+       "efeitos": {
+        "ideias": 10,
+        "coragem": 5
+       },
+       "memoria": "{apelido} montou a vitrine com chapéus."
+      },
+      {
+       "rotulo": "FLORES",
+       "reacao": "Flores de pano em volta de tudo. Que charme!",
+       "efeitos": {
+        "ideias": 10,
+        "coragem": 5
+       },
+       "memoria": "{apelido} enfeitou a vitrine com flores."
+      }
+     ]
+    }
    ]
   },
   "padeiro": {
    "nome": "Padeiro",
    "retrato": "ui/retrato_padeiro.png",
-   "conversas": [
-    [
-     "Oi, {nome}! Sente esse cheirinho? É pão quentinho saindo do forno!",
-     "Eu acordo bem cedinho para fazer pão, bolo e biscoito."
+   "persona": {
+    "quem": "O Padeiro da Cidade dos Fonemas, que todo mundo chama só de Padeiro.",
+    "vida": "Acorda às quatro da manhã para fazer pão, bolo e biscoito. A padaria vai abrir em breve. Mora nos fundos da padaria e tem um forno a lenha antigo do avô.",
+    "jeito": "Brincalhão, sempre com farinha no nariz, gosta de rimas e de cheirinho de pão.",
+    "sonho": "Inventar um pão novo que a cidade inteira vai amar."
+   },
+   "medidores": {
+    "fornada": {
+     "nome": "qualidade dos pães",
+     "inicial": 60,
+     "por_dia": -3
+    },
+    "clientes": {
+     "nome": "gente visitando a padaria",
+     "inicial": 40,
+     "por_dia": -2
+    },
+    "sono": {
+     "nome": "descanso",
+     "inicial": 50,
+     "por_dia": -5
+    }
+   },
+   "rotina": [
+    {
+     "das": 6,
+     "ate": 13,
+     "area": [
+      24,
+      138,
+      96,
+      20
+     ]
+    },
+    {
+     "das": 13,
+     "ate": 19,
+     "area": [
+      152,
+      212,
+      170,
+      48
+     ]
+    }
+   ],
+   "falas_humor": {
+    "feliz": [
+     "Oi, {apelido}! Pão quentinho, coração contentinho!",
+     "Hoje a fornada ficou perfeita!"
     ],
-    [
-     "Pão de queijo, pão doce, pãozinho francês...",
-     "Tenta falar comigo: PÃO! Isso mesmo, muito bem!"
+    "normal": [
+     "Oi, {apelido}! Sente esse cheirinho de pão?",
+     "Farinha, ovo e fermento... e muito amor!"
     ],
-    [
-     "A padaria vai abrir em breve.",
-     "Junte suas moedas que eu vou guardar um bolo de cenoura para você!"
+    "triste": [
+     "Ah, {apelido}... o pão de hoje murchou.",
+     "Estou com tanto sono que quase dormi na massa."
     ]
+   },
+   "perguntas": [
+    {
+     "id": "receita",
+     "texto": "Hoje eu faço pão de queijo ou bolo de cenoura?",
+     "alternativas": [
+      {
+       "rotulo": "PÃO QUEIJO",
+       "reacao": "Pão de queijo quentinho saindo agora!",
+       "efeitos": {
+        "fornada": 8,
+        "clientes": 4
+       },
+       "memoria": "{apelido} escolheu pão de queijo para a fornada."
+      },
+      {
+       "rotulo": "BOLO",
+       "reacao": "Bolo de cenoura com cobertura de chocolate!",
+       "efeitos": {
+        "fornada": 8,
+        "clientes": 4
+       },
+       "memoria": "{apelido} escolheu bolo de cenoura."
+      },
+      {
+       "rotulo": "OS DOIS",
+       "reacao": "Os dois? Vou trabalhar dobrado, mas vai ficar uma delícia!",
+       "efeitos": {
+        "fornada": 12,
+        "sono": -8
+       },
+       "memoria": "{apelido} pediu pão de queijo e bolo no mesmo dia."
+      }
+     ]
+    },
+    {
+     "id": "sono",
+     "texto": "Acordei muito cedo e estou com sono. O que eu faço?",
+     "alternativas": [
+      {
+       "rotulo": "COCHILO",
+       "reacao": "Um cochilo depois do almoço. Boa ideia!",
+       "efeitos": {
+        "sono": 15,
+        "fornada": -3
+       },
+       "memoria": "{apelido} me mandou tirar um cochilo.",
+       "plano": "Amanhã vou tirar um cochilo depois do almoço."
+      },
+      {
+       "rotulo": "DORMIR",
+       "reacao": "Vou dormir mais cedo hoje, combinado!",
+       "efeitos": {
+        "sono": 10
+       },
+       "memoria": "{apelido} me disse para dormir mais cedo."
+      },
+      {
+       "rotulo": "TRABALHAR",
+       "reacao": "Tá bom... mas meus olhos estão fechando.",
+       "efeitos": {
+        "sono": -6,
+        "fornada": 4
+       },
+       "memoria": "{apelido} me disse para continuar trabalhando."
+      }
+     ]
+    },
+    {
+     "id": "clientes",
+     "texto": "Como eu faço mais gente vir na padaria?",
+     "alternativas": [
+      {
+       "rotulo": "CHEIRINHO",
+       "reacao": "Vou abrir a janela do forno. O cheiro vai chamar todo mundo!",
+       "efeitos": {
+        "clientes": 10
+       },
+       "memoria": "{apelido} me deu a ideia de espalhar o cheirinho de pão."
+      },
+      {
+       "rotulo": "PLACA",
+       "reacao": "Uma placa bem grande escrito PÃO QUENTINHO!",
+       "efeitos": {
+        "clientes": 8
+       },
+       "memoria": "{apelido} me deu a ideia de fazer uma placa.",
+       "plano": "Amanhã vou pintar uma placa nova."
+      },
+      {
+       "rotulo": "PROMOÇÃO",
+       "reacao": "Leve dois pãezinhos e ganhe um biscoito!",
+       "efeitos": {
+        "clientes": 12,
+        "fornada": -3
+       },
+       "memoria": "{apelido} inventou uma promoção de biscoito."
+      }
+     ]
+    },
+    {
+     "id": "provar",
+     "condicao": {
+      "fornada": [
+       70,
+       100
+      ]
+     },
+     "texto": "Meu pão ficou fofinho hoje! Quer provar?",
+     "alternativas": [
+      {
+       "rotulo": "QUERO!",
+       "reacao": "Toma! Cuidado que está quentinho.",
+       "efeitos": {
+        "amizade": 8,
+        "clientes": 4
+       },
+       "memoria": "{apelido} provou meu pão fofinho e gostou."
+      },
+      {
+       "rotulo": "DEPOIS",
+       "reacao": "Guardo um para você, tá bom?",
+       "efeitos": {
+        "amizade": 2
+       },
+       "memoria": "Guardei um pão para {apelido}."
+      }
+     ]
+    }
    ]
   }
  },
@@ -61,5 +586,6 @@
   "mercado": "MERCADO",
   "roupas": "LOJA DE ROUPAS"
  },
- "porta_fechada": "Em breve!"
+ "porta_fechada": "Em breve!",
+ "porta_aberta": "A loja está aberta! As compras chegam em breve."
 }
