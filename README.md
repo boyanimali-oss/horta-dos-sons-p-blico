@@ -8,6 +8,13 @@ python3 -m http.server 8000
 ```
 Depois abra http://localhost:8000 no navegador. Andar: setas ou WASD. Clique direito: andar até o ponto.
 
+## Fazendinha (relógio, horta e caixa de envio)
+- Relógio: anda de 10 em 10 minutos (para em diálogos, treino e microfone), 28 dias por estação, 4 estações. Dormir na porta da casa vira o dia; às 02:00 a criança dorme sozinha.
+- Horta: Q troca a ferramenta (ou clique na coluna da esquerda); Espaço usa no quadrado em frente. Enxada ara, regador molha, sementes plantam, cesta colhe. Só cresce o que foi regado antes de dormir.
+- Plantar e colher pedem uma palavra do som escolhido com o Tio David (microfone; tecla 1 escondida para o terapeuta).
+- Caixa de envio: guarda a cesta; ao dormir vira moedas.
+- Regras em `dados/fazendinha.json`. Lógica em `src/simulacao/` (sem tela). Testes: `node --test testes/simulacao.test.mjs`.
+
 ## Horta dos Sons (versão anterior)
 
 Jogo de fazenda em pixel art para treinar fonemas do português (fonoaudiologia).

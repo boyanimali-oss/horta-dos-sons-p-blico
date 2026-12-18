@@ -17,6 +17,9 @@ import { criarHud, IMAGENS_HUD } from './ui/hud.js';
 import { criarDialogo, IMAGENS_DIALOGO } from './ui/dialogo.js';
 import { abrirArmazem } from './motor/salvar.js';
 import { criarMusica } from './motor/som.js';
+import { criarSimulacao } from './simulacao/simulacao.js';
+import { criarDesenhoHorta, imagensHorta } from './cenas/horta.js';
+import { criarHudFazendinha } from './ui/relogio.js';
 
 const manifest = await carregarManifest();
 const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textosFala, cfgIA] = await Promise.all(
@@ -24,9 +27,10 @@ const [jogo, ui, dialogos, personagens, fonemas, treino, telas, historia, textos
 const imagensItens = fonemas.fonemas.flatMap(f => f.palavras.map(p => p.item));
 document.title = jogo.titulo;
 const npcsCidade = await carregarJSON('dados/npcs.json');
+const cfgFaz = await carregarJSON('dados/fazendinha.json');
 const retratos = [...Object.values(personagens), ...Object.values(npcsCidade.npcs)].map(p => p.retrato).filter(Boolean);
 await Promise.all([
-  carregarImagens([...IMAGENS_PAINEL, ...IMAGENS_FONTE, ...IMAGENS_HUD, ...IMAGENS_DIALOGO, ...retratos, ...imagensItens]),
+  carregarImagens([...IMAGENS_PAINEL, ...IMAGENS_FONTE, ...IMAGENS_HUD, ...IMAGENS_DIALOGO, ...retratos, ...imagensItens, ...imagensHorta(cfgFaz)]),
   carregarFonteLonga(ui.fonte_longa),
 ]);
 
@@ -38,6 +42,26 @@ const mapas = { [fazenda.nome]: fazenda };
 let cena = fazenda;
 const hud = criarHud(tela, ui, estado);
 hud.atras = r => cena.atras(r);
+
+// ---- fazendinha: relógio, horta, ferramentas, cesta e caixa de envio (lógica em src/simulacao/) ----
+const areaHorta = fazenda.dados.horta.area;
+let sim = null;
+function novaSimulacao(salvo = null) {
+  sim = criarSimulacao(cfgFaz, areaHorta, salvo);
+  sim.eventos.ouvir('fimDoDia', () => irDormir(true));
+}
+novaSimulacao();
+const hudFaz = criarHudFazendinha(tela, ui, () => sim, cfgFaz);
+// quadrado da horta em frente ao jogador (só na fazenda, quando não há outra coisa para usar ali)
+const MOTIVOS_COM_AVISO = { verde: 'horta_verde', fora_da_estacao: 'horta_fora_da_estacao', cesta_cheia: 'horta_cesta_cheia' };
+function alvoHorta() {
+  if (cena !== fazenda || cena.pausado || cena.emCena || !estado.perfil || cena.perto()) return null;
+  const j = cena.jogador, q = sim.quadradoEmFrente(j.x, j.y, j.direcao, manifest.tile);
+  if (!q) return null;
+  const { motivo } = sim.verificar(...q);
+  return !motivo || MOTIVOS_COM_AVISO[motivo] ? q : null;
+}
+fazenda.extras = criarDesenhoHorta(() => sim, cfgFaz, manifest.tile, alvoHorta);
 // figura grande e nítida (cartão 64x64 da biblioteca de arte) para cada item que tiver
 const biblioteca = await carregarJSON('arte/biblioteca_lote01.json');
 const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -206,7 +230,98 @@ function usar(o) {
   else if (o.acao.tipo === 'npc' && npcsCidade.npcs[o.acao.id]) falarComNpc(o.acao.id);
   else if (o.acao.tipo === 'porta') portaFechada(o.acao.id);
   else if (o.acao.tipo === 'item') pegarItem(o);
+  else if (o.acao.tipo === 'dormir') irDormir(false);
+  else if (o.acao.tipo === 'caixa_envio') guardarNaCaixa();
 }
+
+// ---- horta: a ferramenta age no quadrado em frente; plantar e colher pedem uma palavra do som escolhido ----
+let ocupado = false, filaPalavras = [];
+function proximaPalavra() {
+  if (!filaPalavras.length || filaPalavras.fonema !== estado.fonema) {
+    // só palavras que têm o som (as de contraste ficam para a busca com o Tio David)
+    const todas = fonemaAtual().palavras || [], comSom = todas.filter(p => p.tem_o_som);
+    filaPalavras = embaralhar(comSom.length ? comSom : todas);
+    filaPalavras.fonema = estado.fonema;
+  }
+  return filaPalavras.pop();
+}
+const nomeDoItem = (item, qtd) => {
+  const p = cfgFaz.plantas.find(x => x.item === item);
+  return `${qtd} ${qtd === 1 ? p.nome : p.plural}`;
+};
+const emLista = l => (l.length > 1 ? l.slice(0, -1).join(', ') + ' e ' + l[l.length - 1] : l[0] || '');
+async function usarFerramenta() {
+  const q = alvoHorta();
+  if (!q || ocupado) return;
+  const v = sim.verificar(...q);
+  if (v.motivo) {
+    const estacoes = emLista((sim.catalogo.def(v.planta)?.estacoes || []).map(e => cfgFaz.nomes_estacoes[e].nome));
+    await abrirDialogo(MOTIVOS_COM_AVISO[v.motivo], { estacoes });
+    return;
+  }
+  ocupado = true;
+  try {
+    if (cfgFaz.fala_nas_acoes.includes(v.acao)) {
+      if (!estado.fonema) { await abrirDialogo('horta_sem_som'); return; }
+      const p = proximaPalavra();
+      await ouvirAteAcertar({ item: p.item, palavra: p.palavra }, { texto: dialogos['horta_fale_' + v.acao].falas[0].texto, rigor: jogo.rigor });
+    }
+    sim.aplicar(...q);
+  } finally { ocupado = false; }
+}
+async function guardarNaCaixa() {
+  const lista = sim.guardarNaCaixa();
+  if (!lista.length) return abrirDialogo('caixa_envio_vazia');
+  await abrirDialogo('caixa_envio_guardou', { lista: emLista(lista.map(l => nomeDoItem(l.item, l.qtd))) });
+}
+
+// ---- dormir: a porta da casa (ou 02:00) vira o dia; de manhã, resumo e moedas da caixa de envio ----
+let dormindo = false;
+async function irDormir(desmaiou) {
+  if (dormindo) return;
+  dormindo = true;
+  try {
+    if (!desmaiou) {
+      const [r] = await abrirDialogo('casa_dormir');
+      if (r !== 'sim') return;
+    } else await abrirDialogo('desmaiou');
+    cena.pausado = true;
+    const resumo = await new Promise(ok => irPara(modoFazenda, () => {
+      const r = sim.dormir({ desmaiou });
+      cena = fazenda;
+      const [x, y, d] = fazenda.dados.porta_casa_acordar;
+      fazenda.posicionarJogador(x, y, d);
+      ok(r);
+    }));
+    salvarAgora();
+    await bomDia(resumo);
+    salvarAgora();
+  } finally { dormindo = false; }
+}
+async function bomDia(r) {
+  const est = cfgFaz.nomes_estacoes[r.estacao];
+  await abrirDialogo(r.dia === 1 ? 'bom_dia_estacao' : 'bom_dia', { dia: r.dia, estacao: est.nome, artigo_estacao: est.artigo });
+  if (!r.vendas.total) return abrirDialogo('vendas_nada');
+  const d = dialogos.vendas, p = personagens[d.quem] || {}, c = ui.dialogo;
+  cena.pausado = true;
+  await Promise.all([
+    dialogo.abrir({ nome: p.nome, retrato: p.retrato, falas: montarFalas(d, { lista: emLista(r.vendas.linhas.map(l => nomeDoItem(l.item, l.qtd))), total: r.vendas.total }) }),
+    hud.voarMoeda({ x: c.texto[0] + 8, y: c.caixa[1] + c.caixa[3] / 2 - 8 }, r.vendas.total),
+  ]);
+  cena.pausado = false;
+}
+// céu da noite: escurece aos poucos depois das 18:00
+function desenharNoite(ctx) {
+  const n = cfgFaz.noite, t = sim.tempo, h = t.hora + t.minuto / 60;
+  if (h <= n.comeca_hora) return;
+  ctx.save();
+  ctx.globalAlpha = Math.min(1, (h - n.comeca_hora) / (cfgFaz.tempo.hora_limite - n.comeca_hora)) * n.opacidade_max;
+  ctx.fillStyle = n.cor;
+  ctx.fillRect(0, 0, tela.W, tela.H);
+  ctx.restore();
+}
+// o relógio só anda com a criança andando pela fazenda (para em diálogo, treino, microfone e cenas)
+const relogioAndando = () => estado.perfil && !cena.pausado && !cena.emCena && !dialogo.aberto && !ocupado && !dormindo && !indo;
 
 // ---- cidade dos NPCs (Etapa 12): conversas em dados/npcs.json, uma de cada vez, em ordem ----
 const conversasVistas = {};
@@ -230,16 +345,22 @@ const INTERAGIR = ['Space', 'Enter', 'KeyE'];
 
 // modo fazenda: mapa + HUD + diálogo
 const modoFazenda = {
-  atualizar(dt) { cena.atualizar(dt); hud.atualizar(dt); dialogo.atualizar(dt); },
+  atualizar(dt) {
+    cena.atualizar(dt); hud.atualizar(dt); hudFaz.atualizar(dt); dialogo.atualizar(dt);
+    if (relogioAndando()) sim.atualizar(dt);
+  },
   desenhar(ctx) {
-    cena.desenhar(ctx); hud.desenhar(ctx); dialogo.desenhar(ctx); hud.desenharPorCima(ctx);
+    cena.desenhar(ctx); desenharNoite(ctx);
+    hud.desenhar(ctx); hudFaz.desenhar(ctx, r => cena.atras(r));
+    dialogo.desenhar(ctx); hud.desenharPorCima(ctx);
     if (statusIA) escrever(ctx, statusIA, ui.status_ia[0], ui.status_ia[1], ui.cores.texto_moedas);
   },
   tecla(code) {
     if (dialogo.tecla(code)) return;
-    if (INTERAGIR.includes(code)) { const o = cena.perto(); if (o) usar(o); }
+    if (code === 'KeyQ' && !cena.pausado) { sim.ferramentas.proxima(); hudFaz.mostrarNome(); return; }
+    if (INTERAGIR.includes(code)) { const o = cena.perto(); if (o) usar(o); else if (cena === fazenda) usarFerramenta(); }
   },
-  clicar(p) { dialogo.clicar(p) || hud.clicar(p); },
+  clicar(p) { dialogo.clicar(p) || hud.clicar(p) || (!cena.pausado && hudFaz.clicar(p)); },
   mover(p) { dialogo.mover(p); },
 };
 
@@ -272,6 +393,7 @@ function fotografia() {
     fonema: estado.fonema, rodada: estado.rodada,
     itens: fazenda.itens.map(i => ({ item: i.item, pos: i.pos })), mapa: cena.nome,
     jogador: { x: Math.round(j.x), y: Math.round(j.y), direcao: j.direcao },
+    fazendinha: sim.serializar(),
   };
 }
 function salvarAgora() {
@@ -284,6 +406,7 @@ addEventListener('visibilitychange', () => { if (document.hidden) salvarAgora();
 async function continuarJogo() {
   const s = jogoSalvo;
   Object.assign(estado, { perfil: s.perfil, moedas: s.moedas, bolsa: s.bolsa, fonema: s.fonema, rodada: s.rodada, selecionado: 0 });
+  novaSimulacao(s.fazendinha || null); // jogo salvo antes da fazendinha começa no dia 1
   const palavras = fonemas.fonemas.flatMap(f => f.palavras);
   fazenda.espalharItens((s.itens || []).map(i => ({ ...palavras.find(p => p.item === i.item), pos: i.pos })).filter(i => i.item));
   const m = await carregarMapa(s.mapa || fazenda.nome);
@@ -294,6 +417,7 @@ async function novoJogo() {
   jogoSalvo = null;
   Object.assign(estado, structuredClone(jogo.estado_inicial), { selecionado: 0, fonema: null, rodada: null, perfil: null });
   fazenda.reiniciar();
+  novaSimulacao();
   cena = fazenda;
 }
 
@@ -385,7 +509,7 @@ entrada.ligarMouse(tela, p => { if (!indo) atual.clicar(p); }, p => atual.mover(
 addEventListener('keydown', e => { if (INTERAGIR.includes(e.code)) e.preventDefault(); });
 cena.pausado = true;
 
-window.__jogo = { get mapaBrasil() { return mapaBrasil; }, abrirMapaBrasil, armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
+window.__jogo = { get sim() { return sim; }, irDormir, get mapaBrasil() { return mapaBrasil; }, abrirMapaBrasil, armazem, fotografia, get cena() { return cena; }, fazenda, irAoMapa, tela, estado, dialogo, abrirDialogo, irPara, modoFazenda, comecarSelecao, get atual() { return atual; } };
 
 let antes = performance.now();
 function laco(agora) {

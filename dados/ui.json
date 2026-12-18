@@ -169,8 +169,8 @@
   "tom": 1.05
  },
  "status_ia": [
-  4,
-  4
+  110,
+  9
  ],
  "selecao": {
   "painel": [
@@ -279,5 +279,36 @@
    5,
    14
   ]
+ },
+ "relogio": {
+  "_sobre": "Relógio da fazendinha (canto de cima à esquerda): painel, ícone da estação, DIA e hora.",
+  "painel": [
+   4,
+   4,
+   0,
+   20
+  ],
+  "icone": [
+   7,
+   6
+  ],
+  "texto_x": 19,
+  "texto_y": 7,
+  "espaco_hora": 8,
+  "folga": 8,
+  "dia": "DIA"
+ },
+ "ferramentas": {
+  "_sobre": "Barra de ferramentas da fazendinha (coluna na esquerda). Q troca, clique escolhe.",
+  "x": 4,
+  "y": 28,
+  "espaco": 2,
+  "icone": [
+   3,
+   3
+  ],
+  "nome_segundos": 1.5,
+  "transparencia": 0.35,
+  "margem_transparencia": 4
  }
 }

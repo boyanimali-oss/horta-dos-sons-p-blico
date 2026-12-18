@@ -49,3 +49,11 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 - Arte gerada por `arte/fonte_geradora/cidade.py` (fachadas em `objetos/cidade/`, porta_x no manifest; retratos dos NPCs).
 - NPC com `passeio` [x,y,l,a] anda sozinho na área e para quando o jogador chega perto. Falas em `dados/npcs.json` (conversas em ordem).
 - Objeto com `porta` cria área de interação na porta; por enquanto mostra "Em breve!".
+
+## Fazendinha (etapa 13)
+- Lógica pura em `src/simulacao/` (tempo, horta, plantas, ferramentas, inventário, caixa de envio, simulacao.js). Não importa nada de tela/DOM; testes em `testes/` (`node --test testes/simulacao.test.mjs`).
+- Desenho só lê a simulação: `src/cenas/horta.js` (camada `extras` da cena da fazenda) e `src/ui/relogio.js` (relógio + ferramentas).
+- Regras e números em `dados/fazendinha.json`; área da horta, caixa de envio e porta de dormir em `dados/mapas/fazenda.json`; falas em `dados/dialogos.json`.
+- Plantar e colher só depois da fala certa de uma palavra do fonema (com o som). O relógio para em diálogo, treino e microfone. Planta fora da estação não morre.
+- Arte da fazendinha gerada por `arte/fonte_geradora/fazendinha.py` (ferramentas/, itens/alface, objetos/caixa_envio, ui/estacao_*, ui/alvo_tile).
+- Treino DTTC: 5 repetições por bloco (`dados/treino.json`).

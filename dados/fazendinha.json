@@ -1,0 +1,254 @@
+{
+ "_sobre": "Sistemas de fazendinha: relógio, horta, plantas, ferramentas, cesta e caixa de envio. Tudo editável aqui, sem mexer no código.",
+ "tempo": {
+  "_sobre": "O relógio anda minutos_por_passo a cada segundos_por_passo (só quando o jogo está andando: para em diálogos, treino e microfone). hora_limite 26 = 02:00 da madrugada.",
+  "hora_inicio": 6,
+  "hora_limite": 26,
+  "minutos_por_passo": 10,
+  "segundos_por_passo": 7,
+  "dias_por_estacao": 28,
+  "estacoes": [
+   "primavera",
+   "verao",
+   "outono",
+   "inverno"
+  ]
+ },
+ "nomes_estacoes": {
+  "primavera": {
+   "nome": "primavera",
+   "artigo": "a primavera"
+  },
+  "verao": {
+   "nome": "verão",
+   "artigo": "o verão"
+  },
+  "outono": {
+   "nome": "outono",
+   "artigo": "o outono"
+  },
+  "inverno": {
+   "nome": "inverno",
+   "artigo": "o inverno"
+  }
+ },
+ "icones_estacoes": {
+  "primavera": "ui/estacao_primavera.png",
+  "verao": "ui/estacao_verao.png",
+  "outono": "ui/estacao_outono.png",
+  "inverno": "ui/estacao_inverno.png"
+ },
+ "plantas": [
+  {
+   "id": "cenoura",
+   "nome": "cenoura",
+   "plural": "cenouras",
+   "estacoes": [
+    "primavera",
+    "outono",
+    "inverno"
+   ],
+   "dias_por_estagio": [
+    1,
+    1,
+    1
+   ],
+   "preco": 30,
+   "item": "itens/cenoura.png",
+   "estagios": [
+    "plantacoes/broto_estagio1.png",
+    "plantacoes/broto_estagio2.png",
+    "plantacoes/broto_estagio3.png"
+   ],
+   "madura": "plantacoes/cenoura.png"
+  },
+  {
+   "id": "milho",
+   "nome": "milho",
+   "plural": "milhos",
+   "estacoes": [
+    "primavera",
+    "verao"
+   ],
+   "dias_por_estagio": [
+    1,
+    2,
+    1
+   ],
+   "preco": 45,
+   "item": "itens/milho.png",
+   "estagios": [
+    "plantacoes/broto_estagio1.png",
+    "plantacoes/broto_estagio2.png",
+    "plantacoes/broto_estagio3.png"
+   ],
+   "madura": "plantacoes/milho.png"
+  },
+  {
+   "id": "alface",
+   "nome": "alface",
+   "plural": "alfaces",
+   "estacoes": [
+    "primavera",
+    "verao",
+    "outono",
+    "inverno"
+   ],
+   "dias_por_estagio": [
+    1,
+    1,
+    1
+   ],
+   "preco": 25,
+   "item": "itens/alface.png",
+   "estagios": [
+    "plantacoes/broto_estagio1.png",
+    "plantacoes/broto_estagio2.png",
+    "plantacoes/broto_estagio3.png"
+   ],
+   "madura": "plantacoes/alface.png"
+  }
+ ],
+ "ferramentas": [
+  {
+   "id": "enxada",
+   "nome": "Enxada",
+   "acao": "arar",
+   "icone": "ferramentas/enxada.png"
+  },
+  {
+   "id": "regador",
+   "nome": "Regador",
+   "acao": "regar",
+   "icone": "ferramentas/regador.png"
+  },
+  {
+   "id": "sementes_cenoura",
+   "nome": "Sementes de cenoura",
+   "acao": "plantar",
+   "planta": "cenoura",
+   "icone": "ferramentas/sementes_cenoura.png"
+  },
+  {
+   "id": "sementes_milho",
+   "nome": "Sementes de milho",
+   "acao": "plantar",
+   "planta": "milho",
+   "icone": "ferramentas/sementes_milho.png"
+  },
+  {
+   "id": "sementes_alface",
+   "nome": "Sementes de alface",
+   "acao": "plantar",
+   "planta": "alface",
+   "icone": "ferramentas/sementes_alface.png"
+  },
+  {
+   "id": "cesta",
+   "nome": "Cesta",
+   "acao": "colher",
+   "icone": "ferramentas/cesta.png"
+  }
+ ],
+ "_fala": "Ações que só acontecem depois que a criança fala certo uma palavra do som escolhido com o Tio David.",
+ "fala_nas_acoes": [
+  "plantar",
+  "colher"
+ ],
+ "alcance_ferramenta_px": 12,
+ "cesta": {
+  "slots": 6,
+  "max_pilha": 99
+ },
+ "energia": {
+  "max": 100
+ },
+ "horta_inicial": [
+  {
+   "x": 0,
+   "y": 0,
+   "planta": "cenoura",
+   "estagio": 3
+  },
+  {
+   "x": 1,
+   "y": 0,
+   "planta": "cenoura",
+   "estagio": 3
+  },
+  {
+   "x": 2,
+   "y": 0,
+   "planta": "cenoura",
+   "estagio": 3
+  },
+  {
+   "x": 3,
+   "y": 0,
+   "planta": "milho",
+   "estagio": 3
+  },
+  {
+   "x": 4,
+   "y": 0,
+   "planta": "milho",
+   "estagio": 3
+  },
+  {
+   "x": 5,
+   "y": 0,
+   "planta": "alface",
+   "estagio": 3
+  },
+  {
+   "x": 6,
+   "y": 0,
+   "planta": "alface",
+   "estagio": 3
+  },
+  {
+   "x": 7,
+   "y": 0,
+   "planta": "alface",
+   "estagio": 3
+  },
+  {
+   "x": 0,
+   "y": 1
+  },
+  {
+   "x": 1,
+   "y": 1
+  },
+  {
+   "x": 2,
+   "y": 1
+  },
+  {
+   "x": 3,
+   "y": 1
+  },
+  {
+   "x": 4,
+   "y": 1
+  },
+  {
+   "x": 5,
+   "y": 1
+  },
+  {
+   "x": 6,
+   "y": 1
+  },
+  {
+   "x": 7,
+   "y": 1
+  }
+ ],
+ "noite": {
+  "_sobre": "Céu escurece aos poucos a partir de comeca_hora (cor e opacidade máxima à hora_limite).",
+  "comeca_hora": 18,
+  "cor": "#101838",
+  "opacidade_max": 0.45
+ }
+}

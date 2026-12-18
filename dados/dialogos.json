@@ -101,5 +101,127 @@
    "Uhuuul! Você treinou todos os objetos! Estou muito orgulhoso de você! Fale comigo para treinar de novo.",
    "Que dia incrível na fazenda! Você é um campeão dos sons! Quando quiser, fale comigo de novo."
   ]
+ },
+ "casa_dormir": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Quer dormir e começar um novo dia?",
+    "escolhas": [
+     {
+      "rotulo": "Dormir",
+      "valor": "sim"
+     },
+     {
+      "rotulo": "Ainda não",
+      "valor": "nao"
+     }
+    ]
+   }
+  ]
+ },
+ "desmaiou": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Que sono! Já são duas da manhã. Hora de ir para a cama!"
+   }
+  ]
+ },
+ "bom_dia": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Bom dia! Hoje é o dia {dia} de {estacao}."
+   }
+  ]
+ },
+ "bom_dia_estacao": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Bom dia! Começou {artigo_estacao}! Veja quais sementes gostam dessa estação."
+   }
+  ]
+ },
+ "vendas": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "A caixa de envio vendeu {lista}. Você ganhou {total} moedas!"
+   }
+  ]
+ },
+ "vendas_nada": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "A caixa de envio estava vazia. Guarde a colheita nela para ganhar moedas!"
+   }
+  ]
+ },
+ "caixa_envio_guardou": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Você guardou {lista} na caixa de envio. Amanhã cedinho vira moedas!"
+   }
+  ]
+ },
+ "caixa_envio_vazia": {
+  "quem": "narrador",
+  "falas": [
+   {
+    "texto": "Esta é a caixa de envio. Colha com a cesta e traga aqui: amanhã a colheita vira moedas!"
+   }
+  ]
+ },
+ "horta_fale_plantar": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Para plantar, fale a palavra!"
+   }
+  ]
+ },
+ "horta_fale_colher": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Para colher, fale a palavra!"
+   }
+  ]
+ },
+ "horta_sem_som": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Antes de plantar e colher, venha falar comigo para escolher o som que vamos treinar!"
+   }
+  ]
+ },
+ "horta_fora_da_estacao": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Essa semente não nasce nesta estação. Ela gosta de: {estacoes}."
+   }
+  ]
+ },
+ "horta_verde": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Ainda não está pronta! Regue todo dia para ela crescer."
+   }
+  ]
+ },
+ "horta_cesta_cheia": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "A cesta está cheia! Leve tudo para a caixa de envio."
+   }
+  ]
  }
 }

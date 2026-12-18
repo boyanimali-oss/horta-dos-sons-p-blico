@@ -41,7 +41,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
       desenhar(ctx, cx, cy) { ctx.drawImage(img(this.aberta ? o.aberta : o.img), Math.round(o.x - cx), Math.round(topo - cy)); },
     };
     return {
-      x: o.x, w, h, topo, pes, caixa, acao: o.dialogo ? { tipo: 'dialogo', id: o.dialogo } : null,
+      x: o.x, w, h, topo, pes, caixa, acao: o.dialogo ? { tipo: 'dialogo', id: o.dialogo } : o.acao ? { tipo: o.acao } : null,
       desenhar(ctx, cx, cy) { ctx.drawImage(img(o.img), Math.round(o.x - cx), Math.round(topo - cy)); },
     };
   });
@@ -51,6 +51,12 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     const px = o.x + info(o.img).porta_x, larg = info(o.img).porta_largura || 16;
     objetos.push({ x: px - larg / 2, w: larg, topo: o.base - 30, h: 26, pes: o.base - 6, caixa: null,
       acao: { tipo: 'porta', id: o.porta }, desenhar() {} });
+  }
+
+  // áreas invisíveis que dá para usar (porta da casa para dormir...): { area: [x, y, w, h], acao }
+  for (const a of dados.areas_acao || []) {
+    const [x, y, w, h] = a.area;
+    objetos.push({ x, w, topo: y, h, pes: y + h - 1, caixa: null, acao: { tipo: a.acao }, desenhar() {} });
   }
 
   // NPCs: colisão nos pés; quem tem "passeio" [x, y, largura, altura] anda sozinho por essa área
@@ -251,12 +257,18 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     seguirCamera();
   }
 
+  // extras: camada que outra parte do jogo põe por cima do mapa (a horta da fazendinha)
+  // { desenharChao(ctx, cx, cy), objetos(): [{ pes, desenhar(ctx, cx, cy) }], desenharPorCima(ctx, cx, cy) }
+  let extras = null;
+
   function desenhar(ctx) {
     const quadro = Math.floor((tempo * 1000) / jogo.agua_troca_ms);
     ctx.drawImage(mapa.chao(quadro), -cam.x, -cam.y);
+    extras?.desenharChao(ctx, cam.x, cam.y);
     // y-sort pelos pés
-    const lista = [...objetos, ...npcs, ...itens, ...veiculos, ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
+    const lista = [...objetos, ...npcs, ...itens, ...veiculos, ...(extras?.objetos() || []), ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
     for (const s of lista) s.desenhar(ctx, cam.x, cam.y, tempo);
+    if (!pausado && !emCena) extras?.desenharPorCima(ctx, cam.x, cam.y);
     // comemoração: brilhos girando em volta do NPC
     if (festa && tempo < festa.ate) {
       const c = ui.comemoracao, [qw, qh] = brilho.quadro, n = festa.npc;
@@ -300,6 +312,8 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
       return toca2(jogador.x - 8, jogador.y - 24, 16, 24) || porteiras.some(p => toca2(p.x, p.topo, p.w, p.h));
     },
     set aoSair(f) { aoSair = f; },
+    set extras(e) { extras = e; },
+    dados,
     reiniciar() { itens = []; festa = null; this.posicionarJogador(j.x, j.y, j.direcao); },
     chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
