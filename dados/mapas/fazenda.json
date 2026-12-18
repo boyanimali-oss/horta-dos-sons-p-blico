@@ -158,166 +158,6 @@
    "base": 112
   },
   {
-   "img": "plantacoes/cenoura.png",
-   "x": 208,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 208,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 208,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 208,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 224,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 224,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 224,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 224,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 240,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 240,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 240,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/cenoura.png",
-   "x": 240,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 256,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 256,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 256,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 256,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 272,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 272,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 272,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 272,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 288,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 288,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 288,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/milho.png",
-   "x": 288,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 304,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 304,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 304,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 304,
-   "base": 240
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 320,
-   "base": 192
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 320,
-   "base": 208
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 320,
-   "base": 224
-  },
-  {
-   "img": "plantacoes/alface.png",
-   "x": 320,
-   "base": 240
-  },
-  {
    "img": "objetos/cerca_horizontal.png",
    "x": 0,
    "base": 320
@@ -621,12 +461,19 @@
   {
    "img": "objetos/pedra.png",
    "x": 368,
-   "base": 48
+   "base": 48,
+   "coletavel": true
   },
   {
    "img": "objetos/pedra_grande.png",
    "x": 48,
    "base": 272
+  },
+  {
+   "img": "objetos/caixa_envio.png",
+   "x": 170,
+   "base": 238,
+   "acao": "caixa_envio"
   }
  ],
  "npcs": [
@@ -731,12 +578,7 @@
     32,
     7
    ],
-   "destino": "corredor",
-   "chegada": [
-    20,
-    100,
-    "direita"
-   ]
+   "destino": "brasil"
   }
  ],
  "casa_porta": {
@@ -746,5 +588,31 @@
    "2": 57,
    "3": 73
   }
- }
+ },
+ "horta": {
+  "_sobre": "Área da horta em tiles [x0, y0, x1, y1]: só aqui dá para arar, regar, plantar e colher (dados/fazendinha.json).",
+  "area": [
+   13,
+   11,
+   20,
+   15
+  ]
+ },
+ "areas_acao": [
+  {
+   "_sobre": "porta da casa: dormir",
+   "area": [
+    88,
+    116,
+    16,
+    16
+   ],
+   "acao": "dormir"
+  }
+ ],
+ "porta_casa_acordar": [
+  96,
+  140,
+  "baixo"
+ ]
 }

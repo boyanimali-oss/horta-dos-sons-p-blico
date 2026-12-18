@@ -32,7 +32,8 @@
      "tem_o_som": false
     }
    ],
-   "pid": "r"
+   "pid": "r",
+   "sons_biblioteca": "^R "
   },
   {
    "id": "L",
@@ -65,7 +66,8 @@
      "tem_o_som": false
     }
    ],
-   "pid": "l"
+   "pid": "l",
+   "sons_biblioteca": "/l/|^L final de sílaba|encontro /[a-z]l/"
   },
   {
    "id": "S",
@@ -98,7 +100,8 @@
      "tem_o_som": false
     }
    ],
-   "pid": "s"
+   "pid": "s",
+   "sons_biblioteca": "/s/|^S "
   },
   {
    "id": "CH",
@@ -131,7 +134,8 @@
      "tem_o_som": false
     }
    ],
-   "pid": "x"
+   "pid": "x",
+   "sons_biblioteca": "CH|X \\(som de CH\\)"
   },
   {
    "id": "LH",
@@ -164,7 +168,9 @@
      "tem_o_som": false
     }
    ],
-   "pid": "L"
+   "pid": "L",
+   "sons_biblioteca": "LH"
   }
- ]
+ ],
+ "_sobre_sons_biblioteca": "sons_biblioteca: expressão que acha, nos 'sons' de arte/biblioteca_lote01.json, as palavras que têm esse som (usadas nos desafios do Tio David)."
 }

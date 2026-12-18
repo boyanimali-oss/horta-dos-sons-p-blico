@@ -1,0 +1,29 @@
+{
+ "_sobre": "Gravações da voz do David (pasta audio/tio_david/). Quando uma fala do jogo COMEÇA com uma destas frases, toca a gravação e a voz do sistema fala só o resto. Para incluir uma gravação nova: ponha o .mp3 na pasta e acrescente a frase aqui. 'nomes': gravação do nome da criança (o Tio David chama pelo nome).",
+ "pasta": "audio/tio_david/",
+ "frases": [
+  {
+   "texto": "Oi, meu amiguinho! O que é que você quer?",
+   "arquivo": "oi_amiguinho.mp3"
+  },
+  {
+   "texto": "Errou de novo!",
+   "arquivo": "errou_de_novo.mp3"
+  },
+  {
+   "texto": "Essa passou perto! Tenta mais uma vez.",
+   "arquivo": "passou_perto.mp3"
+  },
+  {
+   "texto": "Vamos conversar, então!",
+   "arquivo": "vamos_conversar.mp3"
+  },
+  {
+   "texto": "Tá, para de bobeira e vamos treinar!",
+   "arquivo": "vamos_treinar.mp3"
+  }
+ ],
+ "nomes": {
+  "Raquel": "raquel.mp3"
+ }
+}

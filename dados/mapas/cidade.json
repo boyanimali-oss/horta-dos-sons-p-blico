@@ -186,12 +186,14 @@
   {
    "img": "objetos/pedra.png",
    "x": 60,
-   "base": 200
+   "base": 200,
+   "coletavel": true
   },
   {
    "img": "objetos/pedra.png",
    "x": 410,
-   "base": 190
+   "base": 190,
+   "coletavel": true
   }
  ],
  "npcs": [

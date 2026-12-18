@@ -1,4 +1,4 @@
-// Cena de mapa (fazenda, corredor...): mapa, objetos com colisão, NPCs, itens com brilho, jogador andando,
+// Cena de mapa (fazenda, cidade...): mapa, objetos com colisão, NPCs, itens com brilho, jogador andando,
 // câmera, porteiras que abrem quando o jogador chega perto e saídas para outros mapas.
 import { carregarImagens, carregarJSON, info, img, ancora } from '../motor/assets.js';
 import { criarMapa, IMAGENS_CHAO } from '../motor/mapa.js';
@@ -26,7 +26,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   const toca = (a, b) => a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
 
   // objetos fixos: desenhados com a base em "base"; o y de ordenação é o dos pés
-  const objetos = dados.objetos.map(o => {
+  const objetos = dados.objetos.filter(o => !o.coletavel).map(o => {
     const [w, h] = info(o.img).tamanho;
     const topo = o.base - h;
     const i = info(o.img);
@@ -41,7 +41,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
       desenhar(ctx, cx, cy) { ctx.drawImage(img(this.aberta ? o.aberta : o.img), Math.round(o.x - cx), Math.round(topo - cy)); },
     };
     return {
-      x: o.x, w, h, topo, pes, caixa, acao: o.dialogo ? { tipo: 'dialogo', id: o.dialogo } : null,
+      x: o.x, w, h, topo, pes, caixa, acao: o.dialogo ? { tipo: 'dialogo', id: o.dialogo } : o.acao ? { tipo: o.acao } : null,
       desenhar(ctx, cx, cy) { ctx.drawImage(img(o.img), Math.round(o.x - cx), Math.round(topo - cy)); },
     };
   });
@@ -53,12 +53,18 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
       acao: { tipo: 'porta', id: o.porta }, desenhar() {} });
   }
 
+  // áreas invisíveis que dá para usar (porta da casa para dormir...): { area: [x, y, w, h], acao }
+  for (const a of dados.areas_acao || []) {
+    const [x, y, w, h] = a.area;
+    objetos.push({ x, w, topo: y, h, pes: y + h - 1, caixa: null, acao: { tipo: a.acao }, desenhar() {} });
+  }
+
   // NPCs: colisão nos pés; quem tem "passeio" [x, y, largura, altura] anda sozinho por essa área
   const npcs = dados.npcs.map(n => {
     const p = criarPersonagem(n.sprite, n.x, n.y, n.direcao);
     const [qw, qh] = info(n.sprite).quadro, [ax, ay] = info(n.sprite).ancora_pes;
     return {
-      id: n.id, p, passeio: n.passeio, alvo: null, espera: Math.random() * 2, w: qw, h: qh,
+      id: n.id, p, passeio: n.passeio, alvo: null, emCasa: false, espera: Math.random() * 2, w: qw, h: qh,
       get x() { return p.x - ax; }, get topo() { return p.y - ay; }, get pes() { return p.y; },
       get caixa() { return caixaPes(p.x, p.y); },
       acao: { tipo: 'npc', id: n.id },
@@ -66,8 +72,20 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     };
   });
 
+  // NPCs que estão na rua (quem está em casa não aparece, não bate e não conversa)
+  const naRua = () => npcs.filter(n => !n.emCasa);
+
   // itens coletáveis (aparecem e somem durante o jogo), sem colisão
   let itens = [];
+  // coisas do chão que vão para a mochila (rosas, pedrinhas): { chave, item, x, y } com y = pés
+  let coletaveis = [];
+  function definirColetaveis(lista) {
+    coletaveis = lista.map(c => {
+      const [w, h] = info(c.item).tamanho;
+      return { ...c, x: c.x - w / 2, w, h, topo: c.y - h, pes: c.y, caixa: null, acao: { tipo: 'coletar', chave: c.chave, item: c.item },
+        desenhar(ctx, cx, cy) { ctx.drawImage(img(c.item), Math.round(this.x - cx), Math.round(this.topo - cy)); } };
+    });
+  }
   const brilho = info(BRILHO);
 
   const solidos = () => objetos.filter(o => o.caixa).map(o => o.caixa); // NPCs andam: vistos à parte em livre()
@@ -100,7 +118,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     const ty0 = Math.floor(c.y / T), ty1 = Math.floor((c.y + c.h - 0.01) / T);
     for (let ty = ty0; ty <= ty1; ty++) for (let tx = tx0; tx <= tx1; tx++) if (mapa.bloqueado(tx, ty)) return false;
     if (fixos.some(s => toca(c, s))) return false;
-    if (npcs.some(n => n !== quem && toca(c, n.caixa))) return false;
+    if (naRua().some(n => n !== quem && toca(c, n.caixa))) return false;
     return !(quem && toca(c, caixaPes(jogador.x, jogador.y)));
   }
 
@@ -110,7 +128,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     n.p.direcao = Math.abs(ax) >= Math.abs(ay) ? (ax < 0 ? 'esquerda' : 'direita') : (ay < 0 ? 'cima' : 'baixo');
   }
   function passear(dt) {
-    for (const n of npcs) {
+    for (const n of naRua()) {
       if (!n.passeio) continue;
       const p = n.p;
       if (Math.hypot(jogador.x - p.x, jogador.y - p.y) < (jogo.npc_para_perto_px || 24)) {
@@ -142,7 +160,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
   function perto() {
     if (emCena || opcoes.so_olhar) return null;
     let melhor = null, dist = colisoes.alcance_interacao;
-    for (const o of [...objetos, ...npcs, ...itens]) {
+    for (const o of [...objetos, ...naRua(), ...itens, ...coletaveis]) {
       if (!o.acao) continue;
       const c = o.caixa || { x: o.x, y: o.topo, w: o.w, h: o.h };
       const dx = Math.max(c.x - jogador.x, 0, jogador.x - (c.x + c.w));
@@ -238,7 +256,7 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     if (anda) {
       if (Math.abs(dx) >= Math.abs(dy) && dx) jogador.direcao = dx < 0 ? 'esquerda' : 'direita';
       else jogador.direcao = dy < 0 ? 'cima' : 'baixo';
-      const n = Math.hypot(dx, dy), v = jogo.velocidade_jogador * dt;
+      const n = Math.hypot(dx, dy), v = jogo.velocidade_jogador * (entrada.correndo() ? jogo.fator_corrida : 1) * dt;
       const nx = jogador.x + (dx / n) * v, ny = jogador.y + (dy / n) * v;
       let moveu = false;
       if (livre(nx, jogador.y)) { jogador.x = nx; moveu = true; }
@@ -251,12 +269,18 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
     seguirCamera();
   }
 
+  // extras: camada que outra parte do jogo põe por cima do mapa (a horta da fazendinha)
+  // { desenharChao(ctx, cx, cy), objetos(): [{ pes, desenhar(ctx, cx, cy) }], desenharPorCima(ctx, cx, cy) }
+  let extras = null;
+
   function desenhar(ctx) {
     const quadro = Math.floor((tempo * 1000) / jogo.agua_troca_ms);
     ctx.drawImage(mapa.chao(quadro), -cam.x, -cam.y);
+    extras?.desenharChao(ctx, cam.x, cam.y);
     // y-sort pelos pés
-    const lista = [...objetos, ...npcs, ...itens, ...veiculos, ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
+    const lista = [...objetos, ...naRua(), ...itens, ...coletaveis, ...veiculos, ...(extras?.objetos() || []), ...(jogadorVisivel ? [jogador] : [])].sort((a, b) => a.pes - b.pes);
     for (const s of lista) s.desenhar(ctx, cam.x, cam.y, tempo);
+    if (!emCena) extras?.desenharPorCima(ctx, cam.x, cam.y, { pausado, npcs: naRua(), tempo });
     // comemoração: brilhos girando em volta do NPC
     if (festa && tempo < festa.ate) {
       const c = ui.comemoracao, [qw, qh] = brilho.quadro, n = festa.npc;
@@ -300,11 +324,26 @@ export async function criarFazenda(tela, jogo, manifest, ui, nomeMapa = jogo.map
       return toca2(jogador.x - 8, jogador.y - 24, 16, 24) || porteiras.some(p => toca2(p.x, p.topo, p.w, p.h));
     },
     set aoSair(f) { aoSair = f; },
+    set extras(e) { extras = e; },
+    dados,
     reiniciar() { itens = []; festa = null; this.posicionarJogador(j.x, j.y, j.direcao); },
     chegada, get emCena() { return emCena; }, livre, mapa, perto, espalharItens, removerItem,
     comemorar(id) { festa = { npc: npcs.find(n => n.id === id), ate: tempo + ui.comemoracao.duracao }; },
     get itens() { return itens; },
+    definirColetaveis, get coletaveis() { return coletaveis; },
     get _npcs() { return npcs; },
+    // rotina dos NPCs: area = [x, y, largura, altura] onde passeia agora, ou null = está em casa
+    rotinaNpc(id, area) {
+      const n = npcs.find(k => k.id === id);
+      if (!n) return;
+      const emCasa = !area;
+      if (!emCasa && (n.emCasa || !n.passeio || n.passeio.join() !== area.join())) {
+        // saiu de casa ou mudou de lugar: aparece/anda até a nova área
+        if (n.emCasa) { n.p.x = area[0] + area[2] / 2; n.p.y = area[1] + area[3] / 2; }
+        n.passeio = area; n.alvo = null;
+      }
+      n.emCasa = emCasa;
+    },
     virarNpc(id) { const n = npcs.find(n => n.id === id); if (n) olharParaJogador(n); },
     set pausado(v) { pausado = v; if (v) entrada.limparAlvo(); },
     get pausado() { return pausado; },
