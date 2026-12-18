@@ -39,7 +39,9 @@
   "tchau": "TCHAU",
   "conversar": "Quer me contar alguma coisa?",
   "desculpa": "DESCULPA",
-  "ouvindo": "{nome} está ouvindo..."
+  "ouvindo": "{nome} está ouvindo...",
+  "atividade": "ATIVIDADE",
+  "conversar_botao": "CONVERSAR"
  },
  "lojas_que_abrem": {
   "roupas": {
@@ -799,6 +801,186 @@
      "Hum... essa doeu, {apelido}."
     ]
    }
+  },
+  "tio_david": {
+   "nome": "Tio David",
+   "retrato": "ui/retrato_tio_david.png",
+   "fica_na_fazenda": true,
+   "persona": {
+    "quem": "Tio David, o tio mais legal de toda a Terra. Todo mundo da Cidade dos Fonemas ama o Tio David.",
+    "vida": "Mora na fazenda com a criança, cuida dos bichos e da horta e adora ensinar os sons das palavras brincando. Conhece todos os moradores da cidade: o Seu Zé, a Dona Rosa e o Padeiro.",
+    "jeito": "Engraçado, brincalhão, faz piada de tudo, ri alto, inventa desafios malucos e sempre anima a criança. Nunca dá bronca.",
+    "sonho": "Ver todas as crianças falando todos os sons e fazer a maior festa da fazenda.",
+    "perdao": "Perdoa sempre e na hora: é o tio mais legal da Terra."
+   },
+   "medidores": {
+    "alegria": {
+     "nome": "alegria do Tio David",
+     "inicial": 85,
+     "por_dia": -3
+    },
+    "disposicao": {
+     "nome": "disposição para brincar",
+     "inicial": 75,
+     "por_dia": -4
+    }
+   },
+   "rotina": [
+    {
+     "das": 0,
+     "ate": 24,
+     "area": [
+      120,
+      160,
+      90,
+      50
+     ]
+    }
+   ],
+   "perdao": 1,
+   "gostos": {
+    "ama": [
+     "itens/rosa.png",
+     "itens/bola.png",
+     "itens/milho.png"
+    ],
+    "gosta": [
+     "itens/maca.png",
+     "itens/banana.png",
+     "objetos/pedra.png"
+    ],
+    "nao_gosta": []
+   },
+   "presenteia": [
+    "itens/maca.png",
+    "itens/banana.png",
+    "itens/bola.png"
+   ],
+   "falas_humor": {
+    "feliz": [
+     "Ô {apelido}, você é a alegria da minha fazenda!",
+     "Hoje acordei tão feliz que dei bom dia até para a minhoca!"
+    ],
+    "normal": [
+     "E aí, {apelido}! A vaca me perguntou de você hoje. Juro!",
+     "Sabia que a galinha tentou aprender a falar R? Saiu cocoricó!"
+    ],
+    "triste": [
+     "Ai, {apelido}, hoje estou meio murchinho que nem alface sem água.",
+     "Estou cansadinho... mas um abraço seu me levanta!"
+    ]
+   },
+   "falas_reacao": {
+    "ama": [
+     "Uau! {item}! Isso é presente de rei! Obrigado, {apelido}!"
+    ],
+    "gosta": [
+     "Que legal, {apelido}! Adorei {item}!"
+    ],
+    "neutro": [
+     "Obrigado, {apelido}! Vou guardar no meu bolso mágico."
+    ],
+    "nao_gosta": [
+     "Hum, {item}... vou usar de peso de papel! Obrigado mesmo assim!"
+    ],
+    "magoado": [
+     "Ei, {apelido}... aquilo me deixou chateadinho."
+    ],
+    "perdoou": [
+     "Desculpa aceita na hora! Vem cá, abraço de urso!"
+    ],
+    "nao_perdoou": [
+     "Tá bom, já passou! Tio David não fica bravo!"
+    ],
+    "apaixonado_presente": [
+     "Olha só o que eu guardei para o meu sobrinho favorito: {item}!"
+    ],
+    "nome": [
+     "{nome}! Que nome lindo! Vou gritar para a fazenda toda ouvir!"
+    ],
+    "nao_entendi": [
+     "Hã? Acho que tinha uma galinha cacarejando no meu ouvido. Fala de novo?"
+    ],
+    "elogio": [
+     "Para, {apelido}, assim eu fico vermelho que nem tomate!"
+    ],
+    "grosseria": [
+     "Ui! Essa doeu no meu chapéu, {apelido}!"
+    ]
+   },
+   "perguntas": [
+    {
+     "id": "td_bicho",
+     "texto": "Qual bicho da fazenda eu devia ensinar a falar primeiro?",
+     "alternativas": [
+      {
+       "rotulo": "A VACA",
+       "reacao": "Muuuito bem pensado! Amanhã começo a aula: mu, mu, MUITO!",
+       "efeitos": {
+        "alegria": 10
+       },
+       "memoria": "{apelido} escolheu a vaca para aprender a falar.",
+       "plano": "Amanhã dou aula de fala para a vaca."
+      },
+      {
+       "rotulo": "A GALINHA",
+       "reacao": "Cocoricó! Ela vai ser a galinha mais falante do Brasil!",
+       "efeitos": {
+        "alegria": 8,
+        "disposicao": 4
+       },
+       "memoria": "{apelido} escolheu a galinha para aprender a falar."
+      }
+     ]
+    },
+    {
+     "id": "td_festa",
+     "texto": "Estou pensando numa festa na fazenda. Faço com bolo ou com pipoca?",
+     "alternativas": [
+      {
+       "rotulo": "BOLO",
+       "reacao": "Bolo de cenoura com chocolate! Já estou com água na boca!",
+       "efeitos": {
+        "alegria": 12
+       },
+       "memoria": "{apelido} quer bolo na festa da fazenda.",
+       "plano": "Amanhã vou treinar a receita de bolo."
+      },
+      {
+       "rotulo": "PIPOCA",
+       "reacao": "Pipoca! Pof, pof, pof! Vai ser barulhenta!",
+       "efeitos": {
+        "alegria": 8,
+        "disposicao": 6
+       },
+       "memoria": "{apelido} quer pipoca na festa da fazenda."
+      }
+     ]
+    },
+    {
+     "id": "td_cansado",
+     "texto": "Ufa, trabalhei muito hoje. Tiro um cochilo ou danço para acordar?",
+     "alternativas": [
+      {
+       "rotulo": "COCHILO",
+       "reacao": "Zzz... só cinco minutinhos! Ronco igual trator!",
+       "efeitos": {
+        "disposicao": 14
+       },
+       "memoria": "{apelido} me mandou tirar um cochilo."
+      },
+      {
+       "rotulo": "DANÇAR",
+       "reacao": "Olha o passinho do Tio David! Até o espantalho dançou!",
+       "efeitos": {
+        "alegria": 10,
+        "disposicao": 4
+       },
+       "memoria": "{apelido} me fez dançar na fazenda."
+      }
+     ]
+    }
+   ]
   }
  },
  "lojas": {

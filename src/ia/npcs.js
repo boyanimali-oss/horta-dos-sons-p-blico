@@ -31,5 +31,7 @@ export function criarIaNpcs(cfg) {
     pergunta: contexto => pedir(cfg.instrucoes, contexto),
     // a criança falou alguma coisa (resposta, nome, elogio, pedido de desculpas...): o NPC reage
     resposta: contexto => pedir(cfg.instrucoes_fala, contexto),
+    // Tio David inventa um desafio com palavras do som (o jogo confere se as palavras são do banco)
+    desafio: contexto => pedir(cfg.instrucoes_desafio, contexto),
   };
 }

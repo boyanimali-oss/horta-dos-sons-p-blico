@@ -75,3 +75,10 @@ Antes de mudar qualquer coisa, leia `arte/ASSETS.md`, `arte/GAME_DESIGN.md` e `a
 - Mochila (10 espaços, `fazendinha.json` → `mochila`) no lugar dos espaços da bolsa: ícone embaixo, clique ou M/I abre e fecha; clicar num item põe na mão; Espaço perto de um NPC entrega. Gostos e presentes em cada NPC (`gostos`, `presenteia`); 20 presentes amados + amizade 70 = apaixonado (dá um presente por dia).
 - Rosas aparecem em lugares sorteados por mapa e por dia; pedrinhas com `"coletavel": true` no mapa. Espaço perto ou clique pega.
 - Segurar Espaço andando = correr (`jogo.json` → `fator_corrida`).
+
+## Tio David com vida e IA (etapa 16)
+- O Tio David está em `dados/npcs.json` (`fica_na_fazenda: true`): tem vida, memórias, presentes e conversa falada como os moradores, mas passeia só na fazenda (rotina com área do mapa da fazenda) e não vai para lugares da cidade.
+- Clicar/Espaço nele: menu ATIVIDADE / CONVERSAR (também dá para falar). Atividade → "Vamos treinar!" → BUSCA (a rodada de sempre) ou DESAFIO.
+- Desafio: a IA (`instrucoes_desafio` em `dados/ia_npcs.json`) inventa uma historinha com 3 palavras do som; o jogo só aceita palavras do banco (as do fonema com `tem_o_som` + as da biblioteca cujos `sons` batem com `sons_biblioteca` em `dados/fonemas.json`). Sem IA: `desafios_sem_ia` em `dados/dialogos.json`. Dá `treino.moedas_por_tarefa`.
+- Gravações do David em `audio/tio_david/` (mp3 mono) listadas em `dados/gravacoes.json`: quando uma fala começa com a frase gravada, toca a gravação e a voz do sistema fala o resto (`src/fala/voz.js`). `nomes`: gravação do nome da criança. Não dá para clonar a voz: o que a IA inventa sai na voz do sistema.
+- Música de fundo bem baixa (`jogo.json` → `musica.volume` 0.06).

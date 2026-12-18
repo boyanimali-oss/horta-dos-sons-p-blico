@@ -71,9 +71,13 @@ const biblioteca = await carregarJSON('arte/biblioteca_lote01.json');
 const semAcento = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const cartaoPorPalavra = new Map(biblioteca.filter(b => b.ativo).map(b => [semAcento(b.palavra), b.cartao.replace(/^arte\/assets\//, '')]));
 const palavraDoItem = new Map(fonemas.fonemas.flatMap(f => f.palavras).map(p => [p.item, p.palavra]));
+// palavras da biblioteca (ícone 16x16 + cartão 64x64), usadas nos desafios do Tio David
+const daBiblioteca = biblioteca.filter(b => b.ativo).map(b => ({ item: b.icone.replace(/^arte\/assets\//, ''), palavra: b.palavra, sons: b.sons }));
+for (const b of daBiblioteca) palavraDoItem.set(b.item, b.palavra);
 const cartaoDe = item => cartaoPorPalavra.get(semAcento(palavraDoItem.get(item) || '')) || null;
-await carregarImagens([...new Set([...palavraDoItem.keys()].map(cartaoDe).filter(Boolean))]);
-const dialogo = criarDialogo(tela, ui, fala => voz.falar(fala.falar ?? fala.texto), cartaoDe);
+await carregarImagens([...new Set([...palavraDoItem.keys()].map(cartaoDe).filter(Boolean)), ...daBiblioteca.map(b => b.item)]);
+const dialogo = criarDialogo(tela, ui, fala => (fala.gravacao ? voz.tocar(fala.gravacao) : voz.falar(fala.falar ?? fala.texto)), cartaoDe);
+voz.configurarGravacoes(await carregarJSON('dados/gravacoes.json'));
 const musica = criarMusica(jogo.musica.faixas, jogo.musica);
 let criancaFalando = false;
 voz.configurarVoz(ui.voz);
@@ -267,7 +271,7 @@ const pegarItem = o => comExercicio(async () => {
 });
 function usar(o) {
   if (o.acao.tipo === 'dialogo') abrirDialogo(o.acao.id);
-  else if (o.acao.tipo === 'npc' && o.acao.id === 'tio_david') falarComTioDavid();
+  else if (o.acao.tipo === 'npc' && o.acao.id === 'tio_david') (sim.itemNaMao() ? darPresente('tio_david') : menuTioDavid());
   else if (o.acao.tipo === 'npc' && npcsCidade.npcs[o.acao.id]) (sim.itemNaMao() ? darPresente(o.acao.id) : falarComNpc(o.acao.id));
   else if (o.acao.tipo === 'porta') portaFechada(o.acao.id);
   else if (o.acao.tipo === 'item') pegarItem(o);
@@ -458,9 +462,94 @@ function contextoParaIA(id) {
     momento: { dia: t.dia, estacao: cfgFaz.nomes_estacoes[t.estacao].nome, hora: t.hora % 24 },
     crianca: { apelido: apelidoDaCrianca(), nome_que_ela_falou: st.nomeDaCrianca || null },
     conversas: st.conversas, magoado: st.magoado, apaixonado: st.apaixonado,
-    lugares_da_cidade: Object.keys(npcsCidade.lugares).filter(k => k !== '_sobre'),
+    lugares_da_cidade: n.fica_na_fazenda ? [] : Object.keys(npcsCidade.lugares).filter(k => k !== '_sobre'),
   };
 }
+// ---- Tio David (etapa 16): anda pela fazenda, tem vida e IA como os moradores; menu Atividade / Conversar ----
+async function menuTioDavid() {
+  const T = npcsCidade.textos, p = personagens.tio_david, quem = { nome: p.nome, retrato: p.retrato };
+  const apelido = sim.vida.nomeDaCrianca('tio_david', apelidoDaCrianca());
+  const doNome = apelido && voz.gravacaoDoNome(apelido);
+  const d = dialogos[doNome ? 'tio_david_menu_nome' : 'tio_david_menu'];
+  const falas = montarFalas(d, { apelido }).map(f => ({ ...f, texto: limpar(f.texto) }));
+  if (doNome) falas.at(-1).gravacao = [doNome, ...[].concat(d.gravacao_depois_do_nome || [])];
+  cena.virarNpc?.('tio_david');
+  cena.pausado = true;
+  let r;
+  try {
+    r = await perguntarComMic(quem, falas, [{ rotulo: T.atividade, valor: 'atividade' }, { rotulo: T.conversar_botao, valor: 'conversar' }]);
+  } finally { cena.pausado = false; }
+  // falou "treinar" / "conversar" em vez do nome do botão
+  if (r.texto) r.valor = /trein|ativ|brinc|desaf|jog/i.test(semAcento(r.texto)) ? 'atividade' : 'conversar';
+  if (r.valor === 'conversar') { await abrirDialogo('tio_david_conversar'); return falarComNpc('tio_david'); }
+  if (r.valor !== 'atividade') return;
+  await abrirDialogo('tio_david_treinar');
+  if (estado.rodada) return falarComTioDavid();
+  // com IA ele inventa desafios novos; sem IA também há desafios prontos (dados/dialogos.json)
+  const [tipo] = await abrirDialogo('tio_david_tipo');
+  return tipo === 'desafio' ? desafioDoTioDavid() : falarComTioDavid();
+}
+// desafio novo: a IA inventa uma historinha com 3 palavras do som (só palavras do banco, com figura); sem IA, um pronto
+let desafiosRecentes = [];
+async function desafioDoTioDavid() {
+  let f = fonemas.fonemas.find(x => x.id === estado.fonema);
+  if (!f) {
+    const [id] = await abrirDialogo('desafio_som');
+    f = fonemas.fonemas.find(x => x.id === id);
+    if (!f) return;
+    estado.fonema = f.id;
+  }
+  // palavras com o som: as do fonema (tem_o_som) e as da biblioteca cujos 'sons' batem com sons_biblioteca
+  const re = f.sons_biblioteca ? new RegExp(f.sons_biblioteca) : null;
+  const todas = [...(f.palavras || []).filter(w => w.tem_o_som), ...(re ? daBiblioteca.filter(b => b.sons.some(t => re.test(t))) : [])];
+  const banco = [...new Map(todas.map(w => [semAcento(w.palavra), w])).values()];
+  if (banco.length < 3) return;
+  let des = null;
+  if (iaNpcs.disponivel) {
+    cena.pausado = true;
+    const espera = abrirDialogo('desafio_pensando');
+    des = validarDesafio(await iaNpcs.desafio({
+      som: f.rotulo, palavras: banco.map(w => w.palavra), apelido: apelidoDaCrianca(), desafios_recentes: desafiosRecentes }), banco);
+    dialogo.fechar(); await espera;
+  }
+  if (!des) {
+    const m = sortearDe(dialogos.desafios_sem_ia.lista);
+    des = { ...m, palavras: embaralhar(banco).slice(0, 3) };
+  }
+  desafiosRecentes = [...desafiosRecentes, des.titulo].slice(-5);
+  const ok = await comExercicio(async () => {
+    cena.pausado = true;
+    await dialogo.abrir({ nome: personagens.tio_david.nome, retrato: personagens.tio_david.retrato, falas: [{ texto: des.titulo.toUpperCase() + '\n' + des.intro }] });
+    for (let i = 0; i < des.palavras.length; i++) {
+      const w = des.palavras[i];
+      const [fala] = montarFalas(dialogos.desafio_fale, { fala: des.falas?.[i] || '', palavra: w.palavra });
+      if (!await ouvirAteAcertar({ item: w.item, palavra: w.palavra }, { texto: fala.texto.trim(), rigor: jogo.rigor })) return false;
+    }
+    return true;
+  });
+  cena.pausado = false;
+  if (!ok) return;
+  const moedas = treino.moedas_por_tarefa;
+  fazenda.comemorar('tio_david');
+  const d = dialogos.desafio_fim, p = personagens.tio_david, c = ui.dialogo;
+  cena.pausado = true;
+  await Promise.all([
+    dialogo.abrir({ nome: p.nome, retrato: p.retrato, falas: montarFalas(d, { final: des.final, moedas }) }),
+    hud.voarMoeda({ x: c.texto[0] + 8, y: c.caixa[1] + c.caixa[3] / 2 - 8 }, moedas),
+  ]);
+  cena.pausado = false;
+  salvarAgora();
+}
+function validarDesafio(r, banco) {
+  const txt = (t, max) => (typeof t === 'string' && t.trim() && t.length <= max ? t.trim() : null);
+  if (!r || !Array.isArray(r.palavras)) return null;
+  const porNome = new Map(banco.map(w => [semAcento(w.palavra), w]));
+  const palavras = [...new Set(r.palavras.map(p => porNome.get(semAcento(String(p)))).filter(Boolean))].slice(0, 3);
+  const titulo = txt(r.titulo, 30), intro = txt(r.intro, 220), final = txt(r.final, 160);
+  if (palavras.length < 3 || !titulo || !intro || !final) return null;
+  return { titulo, intro, final, palavras, falas: (Array.isArray(r.falas) ? r.falas : []).map(f => txt(f, 120) || '').slice(0, 3) };
+}
+
 // ---- microfone na conversa com os NPCs: enquanto o NPC pergunta, ele também ouve (no Claude, ditado) ----
 const MIC = 'ui/microfone.png', MIC_OFF = 'ui/microfone_desligado.png';
 let micLigado = true; // a criança pode desligar clicando no ícone: aí o NPC só entende os cliques
@@ -885,7 +974,7 @@ function laco(agora) {
   // música: abertura no título (some em 1 s ao apertar Enter), trilha na fazenda e na cidade, silêncio na história e seleção
   const tela_ = indo ? proxima : atual;
   musica.tocar(tela_ === titulo ? 'abertura' : tela_ === modoFazenda || tela_?.trilhaFazenda ? 'fazenda' : null);
-  musica.atualizar(criancaFalando || ('speechSynthesis' in window && speechSynthesis.speaking));
+  musica.atualizar(criancaFalando || voz.estaFalando());
   const ctx = tela.ctx;
   ctx.clearRect(0, 0, tela.W, tela.H);
   atual.desenhar(ctx);

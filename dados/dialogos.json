@@ -223,5 +223,124 @@
     "texto": "A cesta está cheia! Leve tudo para a caixa de envio."
    }
   ]
+ },
+ "tio_david_menu": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Oi, meu amiguinho! O que você quer?"
+   }
+  ]
+ },
+ "tio_david_menu_nome": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "{apelido}! Oi, meu amiguinho! O que você quer?"
+   }
+  ],
+  "gravacao_depois_do_nome": "oi_amiguinho.mp3"
+ },
+ "tio_david_treinar": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Vamos treinar!"
+   }
+  ]
+ },
+ "tio_david_conversar": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Vamos conversar, então!"
+   }
+  ]
+ },
+ "tio_david_tipo": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Quer a busca de sempre ou um desafio novinho que eu invento agora?",
+    "escolhas": [
+     {
+      "rotulo": "BUSCA",
+      "valor": "busca"
+     },
+     {
+      "rotulo": "DESAFIO",
+      "valor": "desafio"
+     }
+    ]
+   }
+  ]
+ },
+ "desafio_som": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Desafio de qual som?",
+    "escolhas": "fonemas"
+   }
+  ]
+ },
+ "desafio_pensando": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "Hum... deixa eu inventar um desafio bem maluco..."
+   }
+  ]
+ },
+ "desafio_fim": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "{final}\nVocê ganhou {moedas} moedas!"
+   }
+  ]
+ },
+ "desafios_sem_ia": {
+  "_sobre": "Desafios prontos quando não há IA (o jogo sorteia 3 palavras do som). {p1} {p2} {p3} = as palavras.",
+  "lista": [
+   {
+    "titulo": "A vaca esquecida",
+    "intro": "A vaca Mimosa esqueceu três palavras e só lembra se você falar bem alto!",
+    "falas": [
+     "A primeira é...",
+     "Agora a segunda!",
+     "E a última!"
+    ],
+    "final": "A vaca lembrou tudo e deu um mugido de alegria! Muuu!"
+   },
+   {
+    "titulo": "O chapéu voador",
+    "intro": "O vento levou meu chapéu! Ele só volta se você falar três palavras mágicas.",
+    "falas": [
+     "Palavra mágica número um!",
+     "Número dois!",
+     "E a número três!"
+    ],
+    "final": "Olha o chapéu voltando! Pousou certinho na minha cabeça!"
+   },
+   {
+    "titulo": "Festa das galinhas",
+    "intro": "As galinhas vão dar uma festa e precisam de três palavras para a música!",
+    "falas": [
+     "Começa a música!",
+     "Mais uma!",
+     "A última, bem bonita!"
+    ],
+    "final": "Cocoricó! A festa das galinhas foi um sucesso!"
+   }
+  ]
+ },
+ "desafio_fale": {
+  "quem": "tio_david",
+  "falas": [
+   {
+    "texto": "{fala}\nFale: {palavra}!"
+   }
+  ]
  }
 }

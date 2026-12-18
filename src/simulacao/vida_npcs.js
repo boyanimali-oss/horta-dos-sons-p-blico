@@ -92,7 +92,7 @@ export function criarVidaNpcs(cfg, salvo = null, sortear = Math.random) {
     // o NPC disse que vai a um lugar: vai mesmo (agora, por algumas horas, ou amanhã de manhã)
     combinar(id, acao, dia, hora) {
       acao = validarAcao(acao);
-      if (!acao) return false;
+      if (!acao || def(id).fica_na_fazenda) return false; // o Tio David não sai da fazenda
       if (acao.quando === 'amanha') v(id).destinoAmanha = { lugar: acao.ir_para };
       else v(id).destino = { lugar: acao.ir_para, dia, ate: hora + V.horas_no_destino };
       return true;

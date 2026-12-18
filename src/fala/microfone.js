@@ -2,6 +2,7 @@
 // 1) No site com o modelo (phon.js + model/): IA de fonemas no navegador, compara com os erros típicos do som.
 // 2) No Claude (capacidade "dictation"): texto reconhecido comparado com a palavra inteira.
 // 3) Sem nenhum dos dois: null (o terapeuta aprova com a tecla 1).
+import { estaFalando } from './voz.js';
 let ditado = null, escuta = null; // escuta = quem está ouvindo agora { final, estado }
 (async () => {
   try {
@@ -82,7 +83,7 @@ export function escutarLivre({ aoEstado, silencio_ms = 900, max_ms = 20000 } = {
   const terminar = () => { if (acabou) return; acabou = true; if (escuta === minha) escuta = null; encerrar(); aoEstado?.('idle'); fim(texto.trim() || null); };
   const minha = {
     final({ text }) {
-      if (window.speechSynthesis?.speaking) return; // é a voz do NPC
+      if (estaFalando()) return; // é a voz do NPC (ou a gravação)
       texto += ' ' + text; clearTimeout(parar); parar = setTimeout(encerrar, silencio_ms);
     },
     estado({ state }) {
